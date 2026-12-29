@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-29T15:52:32.389Z",
+ "generado": "2026-12-29T15:58:26.980Z",
  "desde": "2026-12-29",
  "hasta": "2027-01-29",
  "fuentes": {
@@ -8,21 +8,21 @@
    "funciones": 0,
    "hasta": null,
    "ultimaPublicada": "2027-03-05",
-   "revisado": "2026-12-29T15:52:23.675Z"
+   "revisado": "2026-12-29T15:58:17.765Z"
   },
   "amorina": {
    "ok": true,
    "funciones": 2,
    "hasta": "2026-12-31",
    "ultimaPublicada": "2026-12-31",
-   "revisado": "2026-12-29T15:52:24.329Z"
+   "revisado": "2026-12-29T15:58:18.233Z"
   },
   "trilce": {
    "ok": true,
    "funciones": 6,
    "hasta": "2027-01-27",
    "ultimaPublicada": "2027-01-27",
-   "revisado": "2026-12-29T15:52:24.663Z"
+   "revisado": "2026-12-29T15:58:18.537Z"
   },
   "lugones": {
    "ok": false,
@@ -46,28 +46,28 @@
    "funciones": 61,
    "hasta": "2027-01-24",
    "ultimaPublicada": "2027-01-24",
-   "revisado": "2026-12-29T15:52:25.144Z"
+   "revisado": "2026-12-29T15:58:19.023Z"
   },
   "lucida": {
    "ok": true,
    "funciones": 1,
    "hasta": "2027-01-16",
    "ultimaPublicada": "2027-01-16",
-   "revisado": "2026-12-29T15:52:25.694Z"
+   "revisado": "2026-12-29T15:58:19.119Z"
   },
   "cosmos": {
    "ok": true,
    "funciones": 16,
    "hasta": "2026-12-30",
    "ultimaPublicada": "2026-12-30",
-   "revisado": "2026-12-29T15:52:25.828Z"
+   "revisado": "2026-12-29T15:58:19.602Z"
   },
   "arthaus": {
    "ok": true,
    "funciones": 0,
    "hasta": null,
    "ultimaPublicada": "2026-12-05",
-   "revisado": "2026-12-29T15:52:25.978Z",
+   "revisado": "2026-12-29T15:58:19.858Z",
    "aviso": "Reabre el 21 de enero"
   },
   "gaumont": {
@@ -75,14 +75,14 @@
    "funciones": 93,
    "hasta": "2027-01-06",
    "ultimaPublicada": "2027-01-06",
-   "revisado": "2026-12-29T15:52:29.105Z"
+   "revisado": "2026-12-29T15:58:20.387Z"
   },
   "cacodelphia": {
    "ok": true,
    "funciones": 64,
    "hasta": "2027-01-28",
    "ultimaPublicada": "2027-01-30",
-   "revisado": "2026-12-29T15:52:32.378Z"
+   "revisado": "2026-12-29T15:58:26.881Z"
   }
  },
  "pelis": {
