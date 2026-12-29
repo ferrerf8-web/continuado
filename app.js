@@ -217,11 +217,14 @@ function elegir(i) {
   const f = [['Dirección', p.dir], ['Duración', dura(p.dur)], ['Origen', origen(p)]].filter(x => x[1]);
   pintar(`<h2 class="${nombre(p).length > 26 ? 'largo' : ''}">${esc(nombre(p))}</h2>${castellano(p)}<dl class="ficha">${f.map(([a, b]) => `<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>${porCine(r.xs)}<div class="otras">${p.frase || otras || seguro(p.trailer) ? `<button type="button" data-mas="${esc(r.p)}">${otras ? `De qué trata y otros días (${otras})` : 'De qué trata'}</button>` : ''}${letterboxd(p)}</div>`, s);
 }
+const ANDROID = /Android/i.test(navigator.userAgent), IOS = !ANDROID && (/iPhone|iPad|iPod/.test(navigator.userAgent) || navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 // Ficha exacta si la conocemos; si no, la búsqueda por título. Los programas de cortos no llevan link.
 function letterboxd(p) {
   if (!p.lb && (!p.dir || /varios|presenta/i.test(p.dir) || /^(programa|cien años)/i.test(p.titulo))) return '';
-  const u = p.lb ? `film/${encodeURIComponent(p.lb)}/` : `search/films/${encodeURIComponent(nombre(p).replace(/, parte \d+$/i, '').replace(/[/·].*/, '').trim())}/`;
-  return `<a href="https://letterboxd.com/${u}" target="_blank" rel="noopener">${p.lb ? 'Ver en Letterboxd' : 'Buscar en Letterboxd'}</a>`;
+  // En el celular van a la app: las fichas con su link común (la app lo reclama) y las búsquedas con el link propio de la app, porque las de la web abren el navegador.
+  const q = encodeURIComponent(nombre(p).replace(/, parte \d+$/i, '').replace(/[/·].*/, '').trim()), web = `letterboxd.com/search/films/${q}/`;
+  const u = p.lb ? `https://letterboxd.com/film/${encodeURIComponent(p.lb)}/` : IOS ? `letterboxd://x-callback-url/search?query=${q}&type=film` : ANDROID ? `intent://${web}#Intent;scheme=https;package=com.letterboxd.letterboxd;S.browser_fallback_url=${encodeURIComponent('https://' + web)};end` : 'https://' + web;
+  return `<a class="lb" href="${esc(u)}"${IOS || ANDROID ? '' : ' target="_blank"'} rel="noopener"${IOS && !p.lb ? ` data-web="https://${esc(web)}"` : ''} aria-label="${esc(nombre(p))} en Letterboxd"><img src="letterboxd.svg" alt="Letterboxd" width="146" height="17"></a>`;
 }
 function abrir(d) { d.classList.remove('sale'); d.showModal(); d.scrollTop = 0; entrar([...d.children].flatMap(x => x.matches('ul') ? [...x.children].slice(0, 12) : x.matches('.cerrar') ? [] : x)); }
 function cerrar(d) { if (quieto) return d.close(); if (d.classList.contains('sale')) return; d.classList.add('sale'); setTimeout(() => { d.close(); d.classList.remove('sale'); }, 230); }
@@ -278,6 +281,12 @@ document.addEventListener('click', e => {
   else if (d.dia) saltar(d.dia); else if (d.filtro) { if (d.filtro !== filtro) { filtro = d.filtro; armar(2); } } else if (d.mas) verMas(d.mas); else cerrar(b.closest('dialog'));
 });
 document.querySelectorAll('dialog').forEach(d => { d.addEventListener('click', e => { if (e.target === d) cerrar(d); }); d.addEventListener('cancel', e => { e.preventDefault(); cerrar(d); }); });
+
+// Si no está instalada la app de Letterboxd, a los dos segundos aparece la salida por la web.
+document.addEventListener('click', e => {
+  const a = e.target.closest('.lb[data-web]'); if (!a) return; let salio = false; const v = () => { if (document.hidden) salio = true; }; document.addEventListener('visibilitychange', v);
+  setTimeout(() => { document.removeEventListener('visibilitychange', v); if (salio || !a.isConnected || a.nextElementSibling?.matches('.lb-web')) return; a.insertAdjacentHTML('afterend', `<a class="lb-web" href="${a.dataset.web}">Abrir en la web</a>`); entrar([a.nextElementSibling]); }, 2000);
+});
 
 /* ---------- arranque ---------- */
 function ruta() { const id = decodeURIComponent(location.hash.slice(1)).replace(/^peli-/, ''), x = id && vigentes().find(x => x.p === id); if (!x) return false; todo(); dia = x.f; armar(); viaje = null; pos = meta = rollo.findIndex(r => r.p === id); dibujar(); girar(); return true; }

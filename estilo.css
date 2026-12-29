@@ -101,3 +101,4 @@ dialog[open]{animation:sube .42s var(--suave)}dialog[open]::backdrop{animation:v
 @media(max-width:640px){.filtro .marca::before{inset:0 8px}.sede{position:static}#sedes{right:16px;min-width:0;top:58px;max-height:min(560px,100dvh - 76px)}#sedes button{min-height:44px}h1{font-size:25px}h1 svg{height:40px}h1 a{gap:7px}}
 #sedes{z-index:5}
 @media(max-width:640px){#sede{width:100%}}
+.lb img{display:block;width:146px;height:17px;margin-top:-4px;transition:transform .3s var(--suave),opacity .2s}.lb:hover img{transform:scale(1.05)}.lb:active img{transform:scale(.96)}.lb{text-decoration:none}
