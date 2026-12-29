@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-29T18:00:33.618Z",
+ "generado": "2026-12-29T18:04:08.380Z",
  "desde": "2026-12-29",
  "hasta": "2027-01-29",
  "fuentes": {
@@ -8,14 +8,21 @@
    "funciones": 0,
    "hasta": null,
    "ultimaPublicada": "2027-03-05",
-   "revisado": "2026-12-29T18:00:23.442Z"
+   "revisado": "2026-12-29T18:03:52.981Z"
   },
   "amorina": {
    "ok": true,
    "funciones": 2,
    "hasta": "2026-12-31",
    "ultimaPublicada": "2026-12-31",
-   "revisado": "2026-12-29T18:00:24.345Z"
+   "revisado": "2026-12-29T18:03:53.662Z"
+  },
+  "trilce": {
+   "ok": true,
+   "funciones": 6,
+   "hasta": "2027-01-27",
+   "ultimaPublicada": "2027-01-27",
+   "revisado": "2026-12-29T18:03:53.873Z"
   },
   "lugones": {
    "ok": false,
@@ -26,12 +33,12 @@
    "aviso": "Nos reencontramos con más cine en febrero de 2027",
    "error": "complejoteatral.gob.ar: HTTP 403"
   },
-  "trilce": {
+  "mado": {
    "ok": true,
-   "funciones": 6,
-   "hasta": "2027-01-27",
-   "ultimaPublicada": "2027-01-27",
-   "revisado": "2026-12-29T18:00:24.513Z"
+   "funciones": 61,
+   "hasta": "2027-01-24",
+   "ultimaPublicada": "2027-01-24",
+   "revisado": "2026-12-29T18:03:54.210Z"
   },
   "cc25": {
    "ok": false,
@@ -41,55 +48,48 @@
    "revisado": "2026-12-29T15:39:09.204Z",
    "error": "cc25.org: HTTP 403"
   },
-  "mado": {
-   "ok": true,
-   "funciones": 61,
-   "hasta": "2027-01-24",
-   "ultimaPublicada": "2027-01-24",
-   "revisado": "2026-12-29T18:00:24.688Z"
-  },
   "lucida": {
    "ok": true,
    "funciones": 1,
    "hasta": "2027-01-16",
    "ultimaPublicada": "2027-01-16",
-   "revisado": "2026-12-29T18:00:25.389Z"
+   "revisado": "2026-12-29T18:03:54.809Z"
   },
   "caligari": {
    "ok": true,
    "funciones": 21,
    "hasta": "2027-01-29",
    "ultimaPublicada": "2027-02-03",
-   "revisado": "2026-12-29T18:00:25.561Z"
-  },
-  "cosmos": {
-   "ok": true,
-   "funciones": 16,
-   "hasta": "2026-12-30",
-   "ultimaPublicada": "2026-12-30",
-   "revisado": "2026-12-29T18:00:25.919Z"
+   "revisado": "2026-12-29T18:03:54.977Z"
   },
   "arthaus": {
    "ok": true,
    "funciones": 0,
    "hasta": null,
    "ultimaPublicada": "2026-12-05",
-   "revisado": "2026-12-29T18:00:25.992Z",
+   "revisado": "2026-12-29T18:03:55.505Z",
    "aviso": "Reabre el 21 de enero"
   },
-  "gaumont": {
+  "cosmos": {
    "ok": true,
-   "funciones": 92,
-   "hasta": "2027-01-06",
-   "ultimaPublicada": "2027-01-06",
-   "revisado": "2026-12-29T18:00:26.031Z"
+   "funciones": 16,
+   "hasta": "2026-12-30",
+   "ultimaPublicada": "2026-12-30",
+   "revisado": "2026-12-29T18:03:55.641Z"
   },
   "cacodelphia": {
    "ok": true,
    "funciones": 64,
    "hasta": "2027-01-28",
    "ultimaPublicada": "2027-01-30",
-   "revisado": "2026-12-29T18:00:32.969Z"
+   "revisado": "2026-12-29T18:04:01.828Z"
+  },
+  "gaumont": {
+   "ok": true,
+   "funciones": 92,
+   "hasta": "2027-01-06",
+   "ultimaPublicada": "2027-01-06",
+   "revisado": "2026-12-29T18:04:07.655Z"
   }
  },
  "pelis": {
@@ -923,236 +923,6 @@
    "frase": "Una casa heredada en Normandía abre la puerta al París de los impresionistas.",
    "lb": "colours-of-time"
   },
-  "pinocho-sin-cuerdas": {
-   "titulo": "Pinocho sin cuerdas",
-   "orig": "Pinocchio: Unstrung",
-   "dir": "Rhys Frake-Waterfield",
-   "pais": "Reino Unido",
-   "anio": 2026,
-   "dur": 82,
-   "genero": "Terror",
-   "clasif": "R-17",
-   "poster": "posters/pinocho-sin-cuerdas.jpg",
-   "frase": "El muñeco quiere ser un nene de verdad y va a conseguir las partes que le faltan.",
-   "lb": "pinocchio-unstrung"
-  },
-  "el-ultimo-viaje-a-china": {
-   "titulo": "El último viaje a China",
-   "dir": "Alejandro Maci",
-   "pais": "Argentina",
-   "anio": 2024,
-   "dur": 81,
-   "genero": "Documental",
-   "clasif": "G",
-   "poster": "https://firebasestorage.googleapis.com/v0/b/cinexo-lastipas.appspot.com/o/Peliculas%2F372001%2F5285%2Fprimario.png?alt=media",
-   "frase": "Soledad Silveyra visita a Carlos Perciavalle para recordar juntos a China Zorrilla."
-  },
-  "prince": {
-   "titulo": "Prince",
-   "dir": "Federico Borgia",
-   "pais": "Argentina",
-   "anio": 2026,
-   "dur": 94,
-   "genero": "Comedia",
-   "clasif": "R-13",
-   "poster": "https://firebasestorage.googleapis.com/v0/b/cinexo-lastipas.appspot.com/o/Peliculas%2F372001%2F6441%2Fprimario.png?alt=media",
-   "frase": "Un mayordomo hereda la obligación de cuidar al perro, y con él, la casa.",
-   "lb": "prince-2026"
-  },
-  "recen-por-mi-la-historia-de-francisco": {
-   "titulo": "Recen por mí: la historia de Francisco",
-   "dir": "Facundo Bartucci",
-   "pais": "Argentina",
-   "anio": 2025,
-   "dur": 110,
-   "genero": "Documental",
-   "clasif": "G",
-   "poster": "https://firebasestorage.googleapis.com/v0/b/cinexo-lastipas.appspot.com/o/Peliculas%2F372001%2F6422%2Fprimario.png?alt=media",
-   "frase": "La vida del papa Francisco contada desde su trabajo con los más pobres."
-  },
-  "escritor": {
-   "titulo": "Escritor",
-   "dir": "Paula de Luque",
-   "pais": "Argentina",
-   "anio": 2025,
-   "dur": 94,
-   "genero": "Drama",
-   "clasif": "R-13",
-   "poster": "https://firebasestorage.googleapis.com/v0/b/cinexo-lastipas.appspot.com/o/Peliculas%2F372001%2F6468%2Fprimario.png?alt=media",
-   "frase": "«Hay un fusilado que vive»: Rodolfo Walsh investiga lo que va a ser Operación Masacre."
-  },
-  "la-navidad-de-la-familia-garcia": {
-   "titulo": "La Navidad de la familia García",
-   "dir": "Samir Bitar y Pablo Bustos Sack",
-   "pais": "Argentina",
-   "anio": 2026,
-   "dur": 70,
-   "genero": "Comedia",
-   "clasif": "SP",
-   "poster": "https://firebasestorage.googleapis.com/v0/b/cinexo-lastipas.appspot.com/o/Peliculas%2F372001%2F6469%2Fprimario.png?alt=media",
-   "frase": "Mabel no suelta las cenizas del marido, y la familia decide intervenir en Navidad."
-  },
-  "yendo": {
-   "titulo": "Yendo",
-   "dir": "Ezequiel Tronconi",
-   "pais": "Argentina",
-   "anio": 2026,
-   "dur": 82,
-   "genero": "Comedia",
-   "clasif": "SP",
-   "poster": "https://firebasestorage.googleapis.com/v0/b/cinexo-lastipas.appspot.com/o/Peliculas%2F372001%2F6456%2Fprimario.png?alt=media",
-   "frase": "Siete argentinos pasan las fiestas en Madrid. Nada sale como estaba planeado."
-  },
-  "el-agua-nunca-dolio": {
-   "titulo": "El agua nunca dolió",
-   "dir": "Ana Clara Bustelo",
-   "pais": "Argentina, Uruguay, España",
-   "anio": 2026,
-   "dur": 72,
-   "genero": "Drama",
-   "clasif": "G",
-   "poster": "https://firebasestorage.googleapis.com/v0/b/cinexo-lastipas.appspot.com/o/Peliculas%2F372001%2F6455%2Fprimario.png?alt=media",
-   "frase": "Juana tiene nueve años, es 2001 y está internada en un hospital donde falta todo."
-  },
-  "la-casa": {
-   "titulo": "La casa",
-   "anio": 2026,
-   "dur": 108,
-   "genero": "Suspenso",
-   "clasif": "R-13",
-   "poster": "https://firebasestorage.googleapis.com/v0/b/cinexo-lastipas.appspot.com/o/Peliculas%2F372001%2F6347%2Fprimario.png?alt=media",
-   "trailer": "https://www.youtube.com/watch?v=20B0K5FX4kE",
-   "frase": "Hugo vende su casa con la condición de vivir ahí hasta morir. Los compradores tienen apuro.",
-   "dir": "Gustavo Triviño",
-   "pais": "Argentina",
-   "lb": "la-casa-2025"
-  },
-  "canelones": {
-   "titulo": "Canelones",
-   "dir": "Christian Basilis, Ana Laura Gussoni",
-   "pais": "Argentina",
-   "anio": 2026,
-   "dur": 92,
-   "genero": "Comedia negra",
-   "clasif": "SP",
-   "poster": "https://firebasestorage.googleapis.com/v0/b/cinexo-lastipas.appspot.com/o/Peliculas%2F372001%2F508%2Fprimario.png?alt=media",
-   "frase": "El secuestro de la madre de Hernán Casciari, según una venganza que esperó veintiocho años."
-  },
-  "bichos-del-mar": {
-   "titulo": "Bichos del mar",
-   "dir": "Francisco Bendomir y Tatiana Lichtensztein",
-   "pais": "Argentina",
-   "anio": 2026,
-   "dur": 81,
-   "genero": "Documental",
-   "clasif": "G",
-   "poster": "https://firebasestorage.googleapis.com/v0/b/cinexo-lastipas.appspot.com/o/Peliculas%2F372001%2F6449%2Fprimario.png?alt=media",
-   "frase": "Veinte días en un barco científico, mirando el fondo del mar argentino por primera vez.",
-   "lb": "bichos-del-mar"
-  },
-  "una-cancion-para-mi-tierra": {
-   "titulo": "Una canción para mi tierra",
-   "dir": "Mauricio Albornoz",
-   "pais": "Argentina",
-   "dur": 96,
-   "genero": "Documental",
-   "clasif": "G",
-   "poster": "https://firebasestorage.googleapis.com/v0/b/cinexo-lastipas.appspot.com/o/Peliculas%2F372001%2F5267%2Fprimario.png?alt=media"
-  },
-  "el-ciudadano": {
-   "titulo": "El ciudadano",
-   "orig": "Citizen Kane",
-   "dir": "Orson Welles",
-   "pais": "Estados Unidos",
-   "anio": 1941,
-   "dur": 119,
-   "genero": "Clásico",
-   "clasif": "R-17",
-   "poster": "posters/el-ciudadano.jpg",
-   "frase": "«Rosebud»: el Festival Caligari proyecta la obra maestra de Welles.",
-   "lb": "citizen-kane"
-  },
-  "hangar-rojo": {
-   "titulo": "Hangar rojo",
-   "dir": "Juan Pablo Sallato",
-   "pais": "Chile y Argentina",
-   "anio": 2026,
-   "dur": 82,
-   "genero": "Suspenso",
-   "clasif": "R-13",
-   "poster": "https://firebasestorage.googleapis.com/v0/b/cinexo-lastipas.appspot.com/o/Peliculas%2F372001%2F18%2Fprimario.png?alt=media",
-   "frase": "Santiago, 11 de septiembre de 1973: un capitán recibe la orden de convertir su escuela en una cárcel.",
-   "lb": "the-red-hangar"
-  },
-  "el-partido": {
-   "titulo": "El partido",
-   "dir": "Juan Cabral y Santiago Franco",
-   "pais": "Argentina",
-   "anio": 2026,
-   "dur": 91,
-   "genero": "Documental",
-   "clasif": "G",
-   "poster": "https://firebasestorage.googleapis.com/v0/b/cinexo-lastipas.appspot.com/o/Peliculas%2F372001%2F435%2Fprimario.png?alt=media",
-   "frase": "Argentina-Inglaterra del 86, con los jugadores de los dos equipos en la misma pantalla.",
-   "lb": "the-match-2026"
-  },
-  "caballo-salvaje-nueve": {
-   "titulo": "Caballo salvaje nueve",
-   "orig": "Wild Horse Nine",
-   "dir": "Martin McDonagh",
-   "pais": "Reino Unido",
-   "anio": 2026,
-   "dur": 118,
-   "genero": "Comedia negra",
-   "clasif": "R-17",
-   "poster": "posters/caballo-salvaje-nueve.jpg",
-   "trailer": "https://www.youtube.com/watch?v=zsbdEFivPgo",
-   "frase": "Dos agentes de la CIA esperan en la Isla de Pascua lo que está por pasar en Chile.",
-   "lb": "wild-horse-nine"
-  },
-  "los-vencedores": {
-   "titulo": "Los vencedores",
-   "dir": "Pablo Aparo",
-   "pais": "Argentina",
-   "anio": 2026,
-   "dur": 100,
-   "genero": "Documental",
-   "clasif": "SP",
-   "poster": "https://firebasestorage.googleapis.com/v0/b/cinexo-lastipas.appspot.com/o/Peliculas%2F372001%2F6437%2Fprimario.png?alt=media",
-   "frase": "Un director argentino viaja a Malvinas y se hace amigo de quien no esperaba."
-  },
-  "rocambole": {
-   "titulo": "Rocambole",
-   "dir": "Marcia Paradiso y Matías González",
-   "pais": "Argentina",
-   "dur": 89,
-   "genero": "Documental",
-   "clasif": "G",
-   "poster": "https://firebasestorage.googleapis.com/v0/b/cinexo-lastipas.appspot.com/o/Peliculas%2F372001%2F520%2Fprimario.png?alt=media",
-   "frase": "El artista que le puso imagen a los Redondos."
-  },
-  "hijo-mayor": {
-   "titulo": "Hijo mayor",
-   "dir": "Cecilia Kang",
-   "pais": "Argentina y Francia",
-   "anio": 2025,
-   "dur": 113,
-   "genero": "Drama",
-   "clasif": "R-13",
-   "poster": "https://firebasestorage.googleapis.com/v0/b/cinexo-lastipas.appspot.com/o/Peliculas%2F372001%2F5284%2Fprimario.png?alt=media",
-   "lb": "elder-son"
-  },
-  "la-frecuencia-kirlian": {
-   "titulo": "La frecuencia Kirlian",
-   "dir": "Cristian Ponce",
-   "pais": "Argentina",
-   "dur": 94,
-   "genero": "Terror",
-   "clasif": "R-17",
-   "poster": "https://firebasestorage.googleapis.com/v0/b/cinexo-lastipas.appspot.com/o/Peliculas%2F372001%2F5272%2Fprimario.png?alt=media",
-   "frase": "Una radio de madrugada transmite desde un pueblo donde pasan cosas raras.",
-   "lb": "the-kirlian-frequency"
-  },
   "sanguine": {
    "titulo": "Sanguine",
    "dir": "Marion Le Corroller",
@@ -1284,6 +1054,20 @@
    "frase": "Cinco horas dentro de la cabeza, los papeles y las calles de Borges.",
    "lb": "life-of-jorge-luis-borges"
   },
+  "caballo-salvaje-nueve": {
+   "titulo": "Caballo salvaje nueve",
+   "orig": "Wild Horse Nine",
+   "dir": "Martin McDonagh",
+   "pais": "Reino Unido",
+   "anio": 2026,
+   "dur": 118,
+   "genero": "Comedia negra",
+   "clasif": "R-17",
+   "poster": "posters/caballo-salvaje-nueve.jpg",
+   "frase": "Dos agentes de la CIA esperan en la Isla de Pascua lo que está por pasar en Chile.",
+   "trailer": "https://www.youtube.com/watch?v=zsbdEFivPgo",
+   "lb": "wild-horse-nine"
+  },
   "tierra-de-mi-padre": {
    "titulo": "Tierra de mi padre",
    "orig": "Fatherland",
@@ -1298,6 +1082,19 @@
    "frase": "Thomas Mann y su hija Erika cruzan en auto una Alemania partida en dos.",
    "lb": "fatherland-3"
   },
+  "la-casa": {
+   "titulo": "La casa",
+   "dir": "Gustavo Triviño",
+   "pais": "Argentina",
+   "anio": 2026,
+   "dur": 107,
+   "genero": "Suspenso",
+   "clasif": "R-13",
+   "poster": "https://apiv2.gaf.adro.studio/uploads/86/poster/6acec91b0de2b4.25153338.webp",
+   "frase": "Hugo vende su casa con la condición de vivir ahí hasta morir. Los compradores tienen apuro.",
+   "trailer": "https://www.youtube.com/watch?v=20B0K5FX4kE",
+   "lb": "la-casa-2025"
+  },
   "la-odisea": {
    "titulo": "La Odisea",
    "orig": "The Odyssey",
@@ -1311,6 +1108,209 @@
    "trailer": "https://www.youtube.com/watch?v=-aaLCBhID7Y",
    "frase": "Odiseo quiere volver a casa. Los dioses tienen otros planes.",
    "lb": "the-odyssey-2026"
+  },
+  "pinocho-sin-cuerdas": {
+   "titulo": "Pinocho sin cuerdas",
+   "orig": "Pinocchio: Unstrung",
+   "dir": "Rhys Frake-Waterfield",
+   "pais": "Reino Unido",
+   "anio": 2026,
+   "dur": 82,
+   "genero": "Terror",
+   "clasif": "R-17",
+   "poster": "posters/pinocho-sin-cuerdas.jpg",
+   "frase": "El muñeco quiere ser un nene de verdad y va a conseguir las partes que le faltan.",
+   "lb": "pinocchio-unstrung"
+  },
+  "el-ultimo-viaje-a-china": {
+   "titulo": "El último viaje a China",
+   "dir": "Alejandro Maci",
+   "pais": "Argentina",
+   "anio": 2024,
+   "dur": 81,
+   "genero": "Documental",
+   "clasif": "G",
+   "poster": "https://firebasestorage.googleapis.com/v0/b/cinexo-lastipas.appspot.com/o/Peliculas%2F372001%2F5285%2Fprimario.png?alt=media",
+   "frase": "Soledad Silveyra visita a Carlos Perciavalle para recordar juntos a China Zorrilla."
+  },
+  "prince": {
+   "titulo": "Prince",
+   "dir": "Federico Borgia",
+   "pais": "Argentina",
+   "anio": 2026,
+   "dur": 94,
+   "genero": "Comedia",
+   "clasif": "R-13",
+   "poster": "https://firebasestorage.googleapis.com/v0/b/cinexo-lastipas.appspot.com/o/Peliculas%2F372001%2F6441%2Fprimario.png?alt=media",
+   "frase": "Un mayordomo hereda la obligación de cuidar al perro, y con él, la casa.",
+   "lb": "prince-2026"
+  },
+  "recen-por-mi-la-historia-de-francisco": {
+   "titulo": "Recen por mí: la historia de Francisco",
+   "dir": "Facundo Bartucci",
+   "pais": "Argentina",
+   "anio": 2025,
+   "dur": 110,
+   "genero": "Documental",
+   "clasif": "G",
+   "poster": "https://firebasestorage.googleapis.com/v0/b/cinexo-lastipas.appspot.com/o/Peliculas%2F372001%2F6422%2Fprimario.png?alt=media",
+   "frase": "La vida del papa Francisco contada desde su trabajo con los más pobres."
+  },
+  "escritor": {
+   "titulo": "Escritor",
+   "dir": "Paula de Luque",
+   "pais": "Argentina",
+   "anio": 2025,
+   "dur": 94,
+   "genero": "Drama",
+   "clasif": "R-13",
+   "poster": "https://firebasestorage.googleapis.com/v0/b/cinexo-lastipas.appspot.com/o/Peliculas%2F372001%2F6468%2Fprimario.png?alt=media",
+   "frase": "«Hay un fusilado que vive»: Rodolfo Walsh investiga lo que va a ser Operación Masacre."
+  },
+  "la-navidad-de-la-familia-garcia": {
+   "titulo": "La Navidad de la familia García",
+   "dir": "Samir Bitar y Pablo Bustos Sack",
+   "pais": "Argentina",
+   "anio": 2026,
+   "dur": 70,
+   "genero": "Comedia",
+   "clasif": "SP",
+   "poster": "https://firebasestorage.googleapis.com/v0/b/cinexo-lastipas.appspot.com/o/Peliculas%2F372001%2F6469%2Fprimario.png?alt=media",
+   "frase": "Mabel no suelta las cenizas del marido, y la familia decide intervenir en Navidad."
+  },
+  "yendo": {
+   "titulo": "Yendo",
+   "dir": "Ezequiel Tronconi",
+   "pais": "Argentina",
+   "anio": 2026,
+   "dur": 82,
+   "genero": "Comedia",
+   "clasif": "SP",
+   "poster": "https://firebasestorage.googleapis.com/v0/b/cinexo-lastipas.appspot.com/o/Peliculas%2F372001%2F6456%2Fprimario.png?alt=media",
+   "frase": "Siete argentinos pasan las fiestas en Madrid. Nada sale como estaba planeado."
+  },
+  "el-agua-nunca-dolio": {
+   "titulo": "El agua nunca dolió",
+   "dir": "Ana Clara Bustelo",
+   "pais": "Argentina, Uruguay, España",
+   "anio": 2026,
+   "dur": 72,
+   "genero": "Drama",
+   "clasif": "G",
+   "poster": "https://firebasestorage.googleapis.com/v0/b/cinexo-lastipas.appspot.com/o/Peliculas%2F372001%2F6455%2Fprimario.png?alt=media",
+   "frase": "Juana tiene nueve años, es 2001 y está internada en un hospital donde falta todo."
+  },
+  "canelones": {
+   "titulo": "Canelones",
+   "dir": "Christian Basilis, Ana Laura Gussoni",
+   "pais": "Argentina",
+   "anio": 2026,
+   "dur": 92,
+   "genero": "Comedia negra",
+   "clasif": "SP",
+   "poster": "https://firebasestorage.googleapis.com/v0/b/cinexo-lastipas.appspot.com/o/Peliculas%2F372001%2F508%2Fprimario.png?alt=media",
+   "frase": "El secuestro de la madre de Hernán Casciari, según una venganza que esperó veintiocho años."
+  },
+  "bichos-del-mar": {
+   "titulo": "Bichos del mar",
+   "dir": "Francisco Bendomir y Tatiana Lichtensztein",
+   "pais": "Argentina",
+   "anio": 2026,
+   "dur": 81,
+   "genero": "Documental",
+   "clasif": "G",
+   "poster": "https://firebasestorage.googleapis.com/v0/b/cinexo-lastipas.appspot.com/o/Peliculas%2F372001%2F6449%2Fprimario.png?alt=media",
+   "frase": "Veinte días en un barco científico, mirando el fondo del mar argentino por primera vez.",
+   "lb": "bichos-del-mar"
+  },
+  "una-cancion-para-mi-tierra": {
+   "titulo": "Una canción para mi tierra",
+   "dir": "Mauricio Albornoz",
+   "pais": "Argentina",
+   "dur": 96,
+   "genero": "Documental",
+   "clasif": "G",
+   "poster": "https://firebasestorage.googleapis.com/v0/b/cinexo-lastipas.appspot.com/o/Peliculas%2F372001%2F5267%2Fprimario.png?alt=media"
+  },
+  "el-ciudadano": {
+   "titulo": "El ciudadano",
+   "orig": "Citizen Kane",
+   "dir": "Orson Welles",
+   "pais": "Estados Unidos",
+   "anio": 1941,
+   "dur": 119,
+   "genero": "Clásico",
+   "clasif": "R-17",
+   "poster": "posters/el-ciudadano.jpg",
+   "frase": "«Rosebud»: el Festival Caligari proyecta la obra maestra de Welles.",
+   "lb": "citizen-kane"
+  },
+  "hangar-rojo": {
+   "titulo": "Hangar rojo",
+   "dir": "Juan Pablo Sallato",
+   "pais": "Chile y Argentina",
+   "anio": 2026,
+   "dur": 82,
+   "genero": "Suspenso",
+   "clasif": "R-13",
+   "poster": "https://firebasestorage.googleapis.com/v0/b/cinexo-lastipas.appspot.com/o/Peliculas%2F372001%2F18%2Fprimario.png?alt=media",
+   "frase": "Santiago, 11 de septiembre de 1973: un capitán recibe la orden de convertir su escuela en una cárcel.",
+   "lb": "the-red-hangar"
+  },
+  "el-partido": {
+   "titulo": "El partido",
+   "dir": "Juan Cabral y Santiago Franco",
+   "pais": "Argentina",
+   "anio": 2026,
+   "dur": 91,
+   "genero": "Documental",
+   "clasif": "G",
+   "poster": "https://firebasestorage.googleapis.com/v0/b/cinexo-lastipas.appspot.com/o/Peliculas%2F372001%2F435%2Fprimario.png?alt=media",
+   "frase": "Argentina-Inglaterra del 86, con los jugadores de los dos equipos en la misma pantalla.",
+   "lb": "the-match-2026"
+  },
+  "los-vencedores": {
+   "titulo": "Los vencedores",
+   "dir": "Pablo Aparo",
+   "pais": "Argentina",
+   "anio": 2026,
+   "dur": 100,
+   "genero": "Documental",
+   "clasif": "SP",
+   "poster": "https://firebasestorage.googleapis.com/v0/b/cinexo-lastipas.appspot.com/o/Peliculas%2F372001%2F6437%2Fprimario.png?alt=media",
+   "frase": "Un director argentino viaja a Malvinas y se hace amigo de quien no esperaba."
+  },
+  "rocambole": {
+   "titulo": "Rocambole",
+   "dir": "Marcia Paradiso y Matías González",
+   "pais": "Argentina",
+   "dur": 89,
+   "genero": "Documental",
+   "clasif": "G",
+   "poster": "https://firebasestorage.googleapis.com/v0/b/cinexo-lastipas.appspot.com/o/Peliculas%2F372001%2F520%2Fprimario.png?alt=media",
+   "frase": "El artista que le puso imagen a los Redondos."
+  },
+  "hijo-mayor": {
+   "titulo": "Hijo mayor",
+   "dir": "Cecilia Kang",
+   "pais": "Argentina y Francia",
+   "anio": 2025,
+   "dur": 113,
+   "genero": "Drama",
+   "clasif": "R-13",
+   "poster": "https://firebasestorage.googleapis.com/v0/b/cinexo-lastipas.appspot.com/o/Peliculas%2F372001%2F5284%2Fprimario.png?alt=media",
+   "lb": "elder-son"
+  },
+  "la-frecuencia-kirlian": {
+   "titulo": "La frecuencia Kirlian",
+   "dir": "Cristian Ponce",
+   "pais": "Argentina",
+   "dur": 94,
+   "genero": "Terror",
+   "clasif": "R-17",
+   "poster": "https://firebasestorage.googleapis.com/v0/b/cinexo-lastipas.appspot.com/o/Peliculas%2F372001%2F5272%2Fprimario.png?alt=media",
+   "frase": "Una radio de madrugada transmite desde un pueblo donde pasan cosas raras.",
+   "lb": "the-kirlian-frequency"
   }
  },
  "funciones": [
