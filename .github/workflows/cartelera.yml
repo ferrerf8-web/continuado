@@ -1,0 +1,53 @@
+name: Cartelera
+# Todos los días a las 8:23 de Buenos Aires junta las funciones y publica el sitio.
+on:
+  schedule:
+    - cron: '23 11 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: cartelera
+  cancel-in-progress: false
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.subir.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - id: paginas
+        uses: actions/configure-pages@v6
+      - name: Juntar funciones
+        env:
+          SITIO: ${{ steps.paginas.outputs.base_url }}
+        run: node scripts/actualizar.mjs
+      - name: Avisar si alguna sala no respondió
+        run: |
+          node -e 'const f=require("./datos/cartelera.json").fuentes;for(const k in f)if(!f[k].ok)console.log(`::warning title=${k}::${f[k].error}. Se conservan ${f[k].funciones} funciones anteriores.`)'
+      - name: Armar el sitio
+        env:
+          SITIO: ${{ steps.paginas.outputs.base_url }}
+          AVISOS: https://github.com/${{ github.repository }}/issues/new
+        run: node scripts/armar.mjs
+      - name: Guardar los datos del día
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add datos/cartelera.json datos/cartelera.js
+          git diff --cached --quiet || git commit -m "Cartelera del $(TZ=America/Argentina/Buenos_Aires date +%d/%m/%Y)"
+          git push
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+      - id: subir
+        uses: actions/deploy-pages@v5
