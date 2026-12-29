@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-29T23:21:25.122Z",
+ "generado": "2026-12-29T23:24:21.840Z",
  "desde": "2026-12-29",
  "hasta": "2027-01-29",
  "fuentes": {
@@ -8,7 +8,28 @@
    "funciones": 0,
    "hasta": null,
    "ultimaPublicada": "2027-03-05",
-   "revisado": "2026-12-29T23:20:51.030Z"
+   "revisado": "2026-12-29T23:23:47.339Z"
+  },
+  "amorina": {
+   "ok": true,
+   "funciones": 2,
+   "hasta": "2026-12-31",
+   "ultimaPublicada": "2026-12-31",
+   "revisado": "2026-12-29T23:23:48.849Z"
+  },
+  "recoleta": {
+   "ok": true,
+   "funciones": 0,
+   "hasta": null,
+   "ultimaPublicada": null,
+   "revisado": "2026-12-29T23:23:48.873Z"
+  },
+  "trilce": {
+   "ok": true,
+   "funciones": 6,
+   "hasta": "2027-01-27",
+   "ultimaPublicada": "2027-01-27",
+   "revisado": "2026-12-29T23:23:48.942Z"
   },
   "lugones": {
    "ok": false,
@@ -19,34 +40,6 @@
    "aviso": "Nos reencontramos con más cine en febrero de 2027",
    "error": "complejoteatral.gob.ar: HTTP 403"
   },
-  "amorina": {
-   "ok": true,
-   "funciones": 2,
-   "hasta": "2026-12-31",
-   "ultimaPublicada": "2026-12-31",
-   "revisado": "2026-12-29T23:20:52.042Z"
-  },
-  "recoleta": {
-   "ok": true,
-   "funciones": 0,
-   "hasta": null,
-   "ultimaPublicada": null,
-   "revisado": "2026-12-29T23:20:52.140Z"
-  },
-  "mado": {
-   "ok": true,
-   "funciones": 61,
-   "hasta": "2027-01-24",
-   "ultimaPublicada": "2027-01-24",
-   "revisado": "2026-12-29T23:20:52.308Z"
-  },
-  "trilce": {
-   "ok": true,
-   "funciones": 6,
-   "hasta": "2027-01-27",
-   "ultimaPublicada": "2027-01-27",
-   "revisado": "2026-12-29T23:20:52.621Z"
-  },
   "cc25": {
    "ok": false,
    "funciones": 0,
@@ -54,6 +47,13 @@
    "ultimaPublicada": null,
    "revisado": "2026-12-29T15:39:09.204Z",
    "error": "cc25.org: HTTP 403"
+  },
+  "mado": {
+   "ok": true,
+   "funciones": 61,
+   "hasta": "2027-01-24",
+   "ultimaPublicada": "2027-01-24",
+   "revisado": "2026-12-29T23:23:49.501Z"
   },
   "palacio": {
    "ok": false,
@@ -65,43 +65,43 @@
    "funciones": 26,
    "hasta": "2027-02-03",
    "ultimaPublicada": "2027-02-03",
-   "revisado": "2026-12-29T23:20:53.053Z"
+   "revisado": "2026-12-29T23:23:49.871Z"
   },
   "lucida": {
    "ok": true,
    "funciones": 1,
    "hasta": "2027-01-16",
    "ultimaPublicada": "2027-01-16",
-   "revisado": "2026-12-29T23:20:53.162Z"
-  },
-  "cosmos": {
-   "ok": true,
-   "funciones": 16,
-   "hasta": "2026-12-30",
-   "ultimaPublicada": "2026-12-30",
-   "revisado": "2026-12-29T23:20:53.238Z"
+   "revisado": "2026-12-29T23:23:50.034Z"
   },
   "arthaus": {
    "ok": true,
    "funciones": 0,
    "hasta": null,
    "ultimaPublicada": "2026-12-05",
-   "revisado": "2026-12-29T23:20:53.474Z",
+   "revisado": "2026-12-29T23:23:50.230Z",
    "aviso": "Reabre el 21 de enero"
+  },
+  "cosmos": {
+   "ok": true,
+   "funciones": 16,
+   "hasta": "2026-12-30",
+   "ultimaPublicada": "2026-12-30",
+   "revisado": "2026-12-29T23:23:50.884Z"
   },
   "gaumont": {
    "ok": true,
    "funciones": 87,
    "hasta": "2027-01-06",
    "ultimaPublicada": "2027-01-06",
-   "revisado": "2026-12-29T23:20:54.380Z"
+   "revisado": "2026-12-29T23:23:53.068Z"
   },
   "cacodelphia": {
    "ok": true,
    "funciones": 66,
    "hasta": "2027-01-28",
    "ultimaPublicada": "2027-01-30",
-   "revisado": "2026-12-29T23:21:24.796Z"
+   "revisado": "2026-12-29T23:24:21.338Z"
   }
  },
  "pelis": {
@@ -125,6 +125,13 @@
    "poster": "posters/el-hilo-fantasma.jpg",
    "frase": "Un modisto obsesivo, una musa que no obedece y un amor servido con hongos.",
    "lb": "phantom-thread"
+  },
+  "pena-sin-cadenas-pelicula-sorpresa": {
+   "titulo": "Peña sin cadenas: película sorpresa",
+   "dir": "Presenta Fernando Martín Peña",
+   "dur": 120,
+   "genero": "Sorpresa",
+   "frase": "Una película en fílmico que nadie sabe cuál es hasta que se apaga la luz."
   },
   "ciudad-de-maria": {
    "titulo": "Ciudad de María",
@@ -656,13 +663,6 @@
    "genero": "Cine mudo",
    "frase": "Cien años de una de las películas más hermosas del mundo, restaurada y con música en vivo.",
    "lb": "sunrise-a-song-of-two-humans"
-  },
-  "pena-sin-cadenas-pelicula-sorpresa": {
-   "titulo": "Peña sin cadenas: película sorpresa",
-   "dir": "Presenta Fernando Martín Peña",
-   "dur": 120,
-   "genero": "Sorpresa",
-   "frase": "Una película en fílmico que nadie sabe cuál es hasta que se apaga la luz."
   },
   "intriga-internacional": {
    "titulo": "Intriga internacional",
