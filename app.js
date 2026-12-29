@@ -133,14 +133,22 @@ const cerca = u => { let a = 0, b = rollo.length - 1; while (a < b) { const m = 
 // corte: en un salto largo, dónde termina la película que se estaba viendo y empieza la nueva. corrida: cuánto se renumeró la cinta, para que las perforaciones no salten.
 let corte = null, corrida = 0, rebobina = false, corre = 0, antes = 0, ultimo = 0, drag = null, rueda = false;
 // La cinta sigue a una guía que va hacia la meta y frena sola: arranca y llega suave, y si cambia el destino en el camino conserva el envión.
-let guia = 0, vel = 0, fuerza = 9; const TIRO = 24;
+// mano: hasta dónde llevan la cinta el dedo, la rueda o la guía. Entre un día y otro la cinta se traba apenas y después cede, como un diente.
+let guia = 0, vel = 0, fuerza = 12, mano = 0, roce = true; const TIRO = 34, DIENTE = .7;
+function tope(m) {
+  if (!roce || rollo.length < 2) return m; let j = cerca(m); if (m < rollo[j].u) j--; const a = rollo[j], b = rollo[j + 1];
+  if (!a || !b || a.f === b.f) return m;
+  const l = (b.u - a.u) / 2, y = Math.PI * (m - a.u - l) / l; return m - DIENTE * l * Math.sin(y) * (1 + Math.cos(y)) / (2 * Math.PI);
+}
+// Pone o saca el diente sin que la cinta se mueva de donde está.
+function trabar(si) { if (roce === si) return; roce = si; let m = pos; if (si) { let a = pos - 1, b = pos + 1; for (let k = 0; k < 24; k++) { m = (a + b) / 2; if (tope(m) < pos) a = m; else b = m; } } guia += m - mano; mano = m; }
 function frenar() { cancelAnimationFrame(corre); corre = 0; }
-function quedar() { frenar(); vel = 0; pos = guia = rollo[meta]?.u ?? 0; $('viejos').replaceChildren(); corte = null; dibujar(); }
+function quedar() { frenar(); vel = 0; pos = mano = guia = rollo[meta]?.u ?? 0; roce = true; $('viejos').replaceChildren(); corte = null; dibujar(); }
 function mover(t) {
   const dt = Math.min(.034, Math.max(0, (t - antes) / 1000)); antes = ultimo = t;
   const u = rollo[meta]?.u ?? 0, d = guia - u, c = vel + fuerza * d, e = Math.exp(-fuerza * dt);
-  guia = u + (d + c * dt) * e; vel = (vel - fuerza * c * dt) * e; pos += (guia - pos) * (1 - Math.exp(-TIRO * dt));
-  if (Math.abs(pos - u) < .001 && Math.abs(vel) < .01) return quedar();
+  guia = u + (d + c * dt) * e; vel = (vel - fuerza * c * dt) * e; mano += (guia - mano) * (1 - Math.exp(-TIRO * dt)); pos = tope(mano);
+  if (Math.abs(mano - u) < .001 && Math.abs(vel) < .01) return quedar();
   dibujar(); corre = requestAnimationFrame(mover);
 }
 const girar = () => { if (quieto) return quedar(); if (!corre) { antes = performance.now(); corre = requestAnimationFrame(mover); } const d = meta; setTimeout(() => { if (corre && !drag && !rebobina && meta === d && performance.now() - ultimo > 900) quedar(); }, 1400); };
@@ -148,17 +156,17 @@ const ponerDia = f => { if (f !== dia) { dia = f; pestanas(); } };
 const primera = f => Math.max(0, rollo.findIndex(r => r.f === f));
 function ir(i) {
   if (rebobina || !rollo.length) return; i = Math.max(0, Math.min(rollo.length - 1, i)); rueda = false;
-  const r = rollo[i], lejos = Math.abs(r.u - pos), otro = r.f !== rollo[cerca(pos)].f; meta = i; ponerDia(r.f);
+  const r = rollo[i], lejos = Math.abs(r.u - pos), otro = r.f !== rollo[cerca(pos)].f; meta = i; ponerDia(r.f); trabar(lejos <= 3);
   if (!quieto && (lejos > 3 * alcance() || !vale(r.u))) empalmar(Math.sign(r.u - pos) || 1);
-  // En el cambio de día frena apenas más despacio: es la pausa entre un rollo y el otro.
-  fuerza = lejos > 3 ? 5.5 : otro ? 7 : 9; girar();
+  fuerza = lejos > 3 ? 6 : otro ? 9 : 12; girar();
 }
 // Un salto largo no recorre todo: a lo que está a la vista se le pega la película que rodea al destino, y la cinta gira de corrido.
 function empalmar(s, largo = alcance() + 1, viejos = [...nodos].map(([i, el]) => [el, rollo[i].u])) {
+  trabar(false);
   const L = alcance(), todos = [...viejos, ...[...$('viejos').children].map(el => [el, +el.dataset.u])].filter(([, u]) => Math.abs(u - pos) <= L);
   const borde = todos.length ? s * Math.max(...todos.map(([, u]) => s * u)) : pos, desde = rollo[meta].u - s * largo;
   const us = rollo.map(r => r.u).filter(u => s * (u - desde) >= 0 && s * (rollo[meta].u - u) >= 0), ancla = us.length ? s * Math.min(...us.map(u => s * u)) : desde, u0 = Math.abs(ancla - desde) < 1.5 ? ancla : desde;
-  const salto = u0 - s - borde; pos += salto; guia += salto; corrida += salto; corte = { s, u: u0 };
+  const salto = u0 - s - borde; pos += salto; mano += salto; guia += salto; corrida += salto; corte = { s, u: u0 };
   for (const el of nodos.values()) el.remove(); nodos.clear();
   $('viejos').replaceChildren(...todos.map(([el, u]) => { el.dataset.u = u + salto; el.removeAttribute('data-i'); el.classList.remove('on'); el.tabIndex = -1; return el; }));
   actual = -1;
@@ -171,10 +179,10 @@ function rebobinar() {
   const viejos = [...nodos].map(([i, el]) => [el, rollo[i].u]), limpio = filtro === 'todo' && !sede; todo(); juntar(); if (!rollo.length) return armar();
   meta = 0; dia = rollo[0].f; pestanas(); if (quieto) { limpiar(); actual = -1; return quedar(); }
   if (!limpio || pos > 32) empalmar(-1, Math.min(28, rollo.at(-1).u), viejos);
-  const de = pos, dura = 550 + Math.min(1150, Math.abs(de) * 45), t0 = performance.now(); if (Math.abs(de) < .01) return quedar();
+  roce = false; const de = pos, dura = 550 + Math.min(1150, Math.abs(de) * 45), t0 = performance.now(); if (Math.abs(de) < .01) return quedar();
   rebobina = true; $('cuadros').classList.add('rapido'); $('detalle').classList.add('pasa');
   const listo = () => { if (!rebobina) return; rebobina = false; $('detalle').classList.remove('pasa'); $('cuadros').classList.remove('rapido'); actual = -1; quedar(); };
-  const cuadroAtras = t => { const u = Math.min(1, Math.max(0, (t - t0) / dura)); pos = guia = de * (1 - curva(u)); dibujar(); if (u < 1) corre = requestAnimationFrame(cuadroAtras); else listo(); };
+  const cuadroAtras = t => { const u = Math.min(1, Math.max(0, (t - t0) / dura)); pos = mano = guia = de * (1 - curva(u)); dibujar(); if (u < 1) corre = requestAnimationFrame(cuadroAtras); else listo(); };
   dibujar(); corre = requestAnimationFrame(cuadroAtras); setTimeout(listo, dura + 500);
 }
 
@@ -229,16 +237,16 @@ function pestanas(dias = [...new Set(rollo.map(r => r.f))]) {
 }
 function juntar() {
   const m = new Map(); for (const x of disponibles()) { const k = x.f + x.p; (m.get(k) || m.set(k, { f: x.f, p: x.p, xs: [] }).get(k)).xs.push(x); }
-  rollo = [...m.values()].sort((a, b) => a.f < b.f ? -1 : a.f > b.f ? 1 : 0); let u = 0; rollo.forEach((r, i) => { if (i) u += r.f === rollo[i - 1].f ? 1 : 1.3; r.u = u; });
+  rollo = [...m.values()].sort((a, b) => a.f < b.f ? -1 : a.f > b.f ? 1 : 0); let u = 0; rollo.forEach((r, i) => { if (i) u += r.f === rollo[i - 1].f ? 1 : 1.4; r.u = u; });
 }
 function limpiar() { for (const el of nodos.values()) el.remove(); nodos.clear(); $('viejos').replaceChildren(); corte = null; }
 function armar(anima) {
   frenar(); rueda = false; const viejos = [...nodos].map(([i, el]) => [el, rollo[i].u]); juntar(); actual = -1; vel = 0;
-  if (!rollo.length) { limpiar(); pestanas(); pos = guia = meta = 0; dibujar(); pintar('<div class="vacio"><h2>No hay funciones para mostrar</h2><button type="button" class="boton" data-todo>Ver todas las películas</button></div>'); $('ant').disabled = $('sig').disabled = true; return; }
+  if (!rollo.length) { limpiar(); pestanas(); pos = mano = guia = meta = 0; dibujar(); pintar('<div class="vacio"><h2>No hay funciones para mostrar</h2><button type="button" class="boton" data-todo>Ver todas las películas</button></div>'); $('ant').disabled = $('sig').disabled = true; return; }
   if (!rollo.some(r => r.f === dia)) dia = rollo.find(r => r.f >= dia)?.f || rollo.at(-1).f;
-  meta = primera(dia); pestanas(); guia = pos;
-  if (anima && !quieto) empalmar(1, undefined, viejos); else { limpiar(); pos = guia = rollo[Math.min(meta + 3, rollo.length - 1)].u; }
-  fuerza = 5.5; dibujar(); girar();
+  meta = primera(dia); pestanas(); roce = false; mano = guia = pos;
+  if (anima && !quieto) empalmar(1, undefined, viejos); else { limpiar(); pos = mano = guia = rollo[Math.min(meta + 3, rollo.length - 1)].u; }
+  fuerza = 6; dibujar(); girar();
 }
 // Siempre se dice algo del precio: el que publica la sala, que es gratis o que todavía no se sabe.
 const precio = x => x.gratis || x.cine.entradas === 'gratis' ? 'Entrada gratuita' : x.precio ? x.precio[0].toUpperCase() + x.precio.slice(1) : 'Precio a confirmar';
@@ -304,21 +312,21 @@ $('sede-caja').addEventListener('keydown', e => { if (e.key === 'Escape') { menu
 $('sede-caja').addEventListener('focusout', e => { if (e.relatedTarget && !e.relatedTarget.closest('#sede-caja')) menu(false); });
 
 /* ---------- gestos ---------- */
-mesa.addEventListener('pointerdown', e => { if (rebobina || corte || e.button || e.target.closest('#detalle,.flecha')) return; frenar(); drag = { x: e.clientX, y: e.clientY, p: pos, v: 0, ux: e.clientX, ut: e.timeStamp, lejos: false, id: e.pointerId }; });
+mesa.addEventListener('pointerdown', e => { if (rebobina || corte || e.button || e.target.closest('#detalle,.flecha')) return; frenar(); trabar(true); drag = { x: e.clientX, y: e.clientY, p: mano, v: 0, ux: e.clientX, ut: e.timeStamp, lejos: false, id: e.pointerId }; });
 addEventListener('pointermove', e => {
   if (!drag || e.pointerId !== drag.id) return; const dx = e.clientX - drag.x;
   if (!drag.lejos) { if (Math.abs(dx) < 6) return; drag.lejos = true; mesa.classList.add('arrastra'); }
   const largo = G.w + 20, dt = Math.max(1, e.timeStamp - drag.ut); drag.v = .7 * (e.clientX - drag.ux) / dt + .3 * drag.v; drag.ux = e.clientX; drag.ut = e.timeStamp;
-  let p = drag.p - dx / largo; const max = rollo.at(-1)?.u ?? 0; if (p < 0) p *= .3; if (p > max) p = max + (p - max) * .3; pos = guia = p; dibujar();
+  let p = drag.p - dx / largo; const max = rollo.at(-1)?.u ?? 0; if (p < 0) p *= .3; if (p > max) p = max + (p - max) * .3; mano = guia = p; pos = tope(p); dibujar();
 });
 let arrastro = false;
 const soltar = e => { if (!drag || e.pointerId !== drag.id) return; const d = drag; drag = null; mesa.classList.remove('arrastra'); arrastro = d.lejos; setTimeout(() => arrastro = false, 0); if (e.timeStamp - d.ut > 90) d.v = 0; 
   // Al soltar sigue con el envión que traía el dedo.
-  if (!d.lejos) return ir(meta); vel = Math.max(-14, Math.min(14, -d.v * 1000 / (G.w + 20))); guia = pos + vel / TIRO;
-  ir(cerca(pos + Math.max(-3, Math.min(3, vel * .2))));
+  if (!d.lejos) return ir(meta); vel = Math.max(-14, Math.min(14, -d.v * 1000 / (G.w + 20))); guia = mano + vel / TIRO;
+  ir(cerca(mano + Math.max(-3, Math.min(3, vel * .2))));
 };
 addEventListener('pointerup', soltar); addEventListener('pointercancel', soltar);
-let tr; mesa.addEventListener('wheel', e => { const alto = document.documentElement.scrollHeight > innerHeight + 4, d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : alto || e.target.closest('#detalle') ? 0 : e.deltaY; if (!d) return; e.preventDefault(); if (rebobina || corte || !rollo.length) return; frenar(); vel = 0; rueda = true; pos = guia = Math.max(-.4, Math.min(rollo.at(-1).u + .4, pos + d / (G.w + 20))); dibujar(); clearTimeout(tr); tr = setTimeout(() => { if (rueda) ir(cerca(pos)); }, 130); }, { passive: false });
+let tr; mesa.addEventListener('wheel', e => { const alto = document.documentElement.scrollHeight > innerHeight + 4, d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : alto || e.target.closest('#detalle') ? 0 : e.deltaY; if (!d) return; e.preventDefault(); if (rebobina || corte || !rollo.length) return; frenar(); trabar(true); vel = 0; rueda = true; mano = guia = Math.max(-.4, Math.min(rollo.at(-1).u + .4, mano + d / (G.w + 20))); pos = tope(mano); dibujar(); clearTimeout(tr); tr = setTimeout(() => { if (rueda) ir(cerca(pos)); }, 130); }, { passive: false });
 addEventListener('keydown', e => { if (document.querySelector('dialog[open]') || e.target.closest('#dias,#filtro,#sede-caja')) return; if (e.key === 'ArrowRight') ir(meta + 1); else if (e.key === 'ArrowLeft') ir(meta - 1); else return; e.preventDefault(); });
 $('ant').onclick = () => ir(meta - 1); $('sig').onclick = () => ir(meta + 1);
 $('inicio').onclick = e => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); history.replaceState(null, '', location.pathname); rebobinar(); scrollTo({ top: 0, behavior: quieto ? 'auto' : 'smooth' }); };
