@@ -227,7 +227,9 @@ function pestanas(dias = [...new Set(rollo.map(r => r.f))]) {
   if (nuevos) {
     for (const b of q.querySelectorAll('button')) antes.set(b.dataset.dia, b.offsetLeft - q.scrollLeft);
     const m = q.querySelector('.marca') || Object.assign(document.createElement('i'), { className: 'marca', innerHTML: CARRETE });
-    q.innerHTML = dias.map(f => `<button type="button" data-dia="${f}">${rel(f) ? `<b>${rel(f)}</b>` : `${esc(fmt(f, { weekday: 'short' }).replace('.', ''))} <b>${dd(f).getUTCDate()}${dd(f).getUTCDate() === 1 || f === dias[0] ? ' ' + esc(fmt(f, { month: 'short' }).replace('.', '')) : ''}</b>`}</button>`).join(''); q.prepend(m); diasPuestos = dias.join();
+    // Cada mes lleva su nombre arriba; mientras se recorre, queda a la vista hasta que lo empuja el siguiente.
+    const boton = f => `<button type="button" data-dia="${f}">${rel(f) ? `<b>${rel(f)}</b>` : `${esc(fmt(f, { weekday: 'short' }).replace('.', ''))} <b>${dd(f).getUTCDate()}</b>`}</button>`;
+    q.innerHTML = [...new Set(dias.map(f => f.slice(0, 7)))].map(m => { const n = esc(fmt(m + '-01', { month: 'long' })); return `<div class="mes" role="group" aria-label="${n}"><span aria-hidden="true">${n[0].toUpperCase() + n.slice(1)}</span><div>${dias.filter(f => f.startsWith(m)).map(boton).join('')}</div></div>`; }).join(''); q.prepend(m); diasPuestos = dias.join();
   }
   for (const b of q.querySelectorAll('button')) b.setAttribute('aria-pressed', b.dataset.dia === dia);
   for (const b of $('filtro').querySelectorAll('button')) b.setAttribute('aria-pressed', b.dataset.filtro === filtro);

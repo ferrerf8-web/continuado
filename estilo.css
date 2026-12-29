@@ -106,3 +106,4 @@ dialog[open]{animation:sube .42s var(--suave)}dialog[open]::backdrop{animation:v
 header{background:var(--brillo);border-bottom:1px solid var(--linea);box-shadow:0 6px 22px #0005;padding-block:12px}
 #dias{margin-top:12px;padding-block:0 10px}#dias button{border-radius:22px}#dias button:hover{background:none}#dias button:hover,#dias button:hover b{color:var(--ambar)}#dias [aria-pressed=true]:hover,#dias [aria-pressed=true]:hover b{color:var(--noche)}#dias [aria-pressed=true],#dias [aria-pressed=true] b{transition-delay:var(--llega,.38s)}
 @media(max-width:640px){header{padding-block:10px 4px}#dias{margin-top:10px}}
+.mes{flex:none;display:flex;flex-direction:column;align-items:flex-start}.mes>div{display:flex;gap:2px}.mes>span{position:sticky;left:0;height:20px;padding:0 13px;font-size:14px;line-height:20px;color:var(--gris);transition:color .35s}.mes:has([aria-pressed=true])>span{color:var(--ambar)}#dias .marca{top:26px}
