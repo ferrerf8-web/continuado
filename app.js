@@ -15,7 +15,6 @@ const fmt = (f, o) => new Intl.DateTimeFormat('es-AR', { timeZone: 'UTC', ...o }
 const mins = (f, h) => dd(f) / 6e4 + +h.slice(0, 2) * 60 + +h.slice(3);
 const HOY = reloj().f, ahora = () => { const r = reloj(); return mins(r.f, r.h); };
 const rel = f => f === HOY ? 'Hoy' : null;
-const diaLargo = f => { const s = fmt(f, { weekday: 'long', day: 'numeric', month: 'long' }).replace(',', ''); return s[0].toUpperCase() + s.slice(1); };
 const diaCorto = f => rel(f) || fmt(f, { weekday: 'short', day: 'numeric', month: 'numeric' }).replace(',', '');
 
 /* ---------- datos ---------- */
@@ -72,12 +71,14 @@ document.addEventListener('error', e => { if (e.target.matches?.('.afiche img'))
 
 /* ---------- estado ---------- */
 const FILTROS = { todo: ['Todas', () => true], arg: ['Argentinas', x => /argentina/i.test(x.peli.pais || '')], inter: ['Internacionales', x => x.peli.pais && !/argentina/i.test(x.peli.pais)] };
-let dia = HOY, filtro = 'todo', sede = '', previo = null, bloqueo = 0, rollo = [], pos = 0, meta = 0, actual = -1, G = {};
+let dia = HOY, filtro = 'todo', sede = '', rollo = [], pos = 0, meta = 0, actual = -1, G = {};
 const disponibles = () => vigentes().filter(x => (!sede || x.c === sede) && FILTROS[filtro][1](x));
 const mesa = $('mesa'), cv = $('film'), cx = cv.getContext('2d');
 
 /* ---------- el carrete ---------- */
 // Los cuadros van sobre el borde de una rueda enorme: arrastrar la hace girar.
+// Es una sola cinta con todos los días seguidos; entre un día y otro queda un poco más de película.
+// rollo: los cuadros, cada uno con su lugar en la cinta (u). pos: el lugar que está al centro. meta: el cuadro elegido.
 function medir() {
   const W = mesa.clientWidth, arriba = mesa.getBoundingClientRect().top + scrollY, libre = innerHeight - arriba, chico = W < 640;
   const h = Math.round(Math.max(210, Math.min(560, libre - (chico ? 372 : 396)))), w = Math.round(h * 2 / 3), banda = h + 96, R = Math.max(1000, W * 1.15);
@@ -96,65 +97,89 @@ function dibujar() {
   // vueltas de película enrolladas debajo
   for (let i = 1; i < 5; i++) arco(R - banda / 2 - i * 6, 2.5, `rgba(214,190,158,${.3 - i * .06})`);
   arco(R, banda, '#090605'); arco(R + banda / 2 - 1, 1.5, '#5a4535'); arco(R - banda / 2 + 1, 1.5, '#5a4535');
-  // fotogramas sin exponer antes y después de las películas
-  cx.fillStyle = '#17100c'; const m0 = Math.asin(Math.min(1, (W / 2 + 60) / R)) / paso + 1;
-  for (let k = Math.floor(pos - m0); k <= pos + m0; k++) if (k < 0 || k >= rollo.length) { cx.save(); cx.translate(x, cy); cx.rotate((k - pos) * paso); cx.beginPath(); cx.roundRect(-w / 2, -R - h / 2, w, h, 3); cx.fill(); cx.restore(); }
+  // fotogramas sin exponer antes de la primera película y después de la última
+  cx.fillStyle = '#17100c'; const m0 = Math.asin(Math.min(1, (W / 2 + 60) / R)) / paso + 1, fin = rollo.at(-1)?.u ?? -1, blancos = [];
+  for (let k = -1; k >= pos - m0; k--) blancos.push(k); for (let k = fin + 1; k <= pos + m0; k++) blancos.push(k);
+  for (const k of blancos) if (Math.abs(k - pos) <= m0 && vale(k)) { cx.save(); cx.translate(x, cy); cx.rotate((k - pos) * paso); cx.beginPath(); cx.roundRect(-w / 2, -R - h / 2, w, h, 3); cx.fill(); cx.restore(); }
   // perforaciones
   const n = Math.max(5, Math.round((w + 20) / 34)), pa = paso / n, medio = Math.asin(Math.min(1, (W / 2 + 60) / R));
   cx.fillStyle = '#d8c7ac'; cx.beginPath();
-  for (let k = Math.floor((pos * paso - medio) / pa); k * pa <= pos * paso + medio; k++) {
-    const a = (k + .5) * pa - pos * paso, s = Math.sin(a), c = Math.cos(a);
+  const va = pos - corrida;
+  for (let k = Math.floor((va * paso - medio) / pa); k * pa <= va * paso + medio; k++) {
+    const a = (k + .5) * pa - va * paso, s = Math.sin(a), c = Math.cos(a);
     for (const r of [R + banda / 2 - 14, R - banda / 2 + 14]) { const px = x + r * s, py = cy - r * c; cx.save(); cx.translate(px, py); cx.rotate(a); cx.roundRect(-8, -6.5, 16, 13, 3.5); cx.restore(); }
   }
   cx.fill();
-  const cs = $('cuadros').children, poner = (el, i) => { const a = (i - pos) * paso, ve = Math.abs(a) < medio + paso; el.style.visibility = ve ? '' : 'hidden'; if (ve) el.style.transform = `translate(${(x + R * Math.sin(a)).toFixed(2)}px,${(cy - R * Math.cos(a)).toFixed(2)}px) rotate(${a.toFixed(5)}rad)`; };
-  for (let i = 0; i < cs.length; i++) poner(cs[i], i);
-  for (const v of $('viejos').children) poner(v, +v.dataset.k);
-  if (!quieto) $('logo-rollo').style.transform = `rotate(${(-pos * 72).toFixed(1)}deg)`;
-  const c = Math.max(0, Math.min(cs.length - 1, Math.round(pos))); if (c !== actual && !rebobina && (!viaje || c === viaje.a)) elegir(c);
+  const poner = (el, u) => { const a = (u - pos) * paso, ve = Math.abs(a) < medio + paso; el.style.visibility = ve ? '' : 'hidden'; if (ve) el.style.transform = `translate(${(x + R * Math.sin(a)).toFixed(2)}px,${(cy - R * Math.cos(a)).toFixed(2)}px) rotate(${a.toFixed(5)}rad)`; return ve; };
+  surtir(); for (const [i, el] of nodos) poner(el, rollo[i].u);
+  for (const v of [...$('viejos').children]) if (!poner(v, +v.dataset.u) && corte.s * (pos - v.dataset.u) > 0) v.remove();
+  if (corte && !$('viejos').firstChild) corte = null;
+  if (!quieto) $('logo-rollo').style.transform = `rotate(${(-va * 72).toFixed(1)}deg)`;
+  if (rebobina || !rollo.length) return;
+  const c = cerca(pos), suelta = drag || rueda; if (suelta) ponerDia(rollo[c].f);
+  if (c !== actual && (suelta || c === meta)) elegir(c);
 }
-let viaje = null, rebobina = false, corre = 0, antes = 0, ultimo = 0, drag = null;
+// Solo existen los cuadros que se ven, los que están por entrar y los del lugar adonde va la cinta: así llegan con el póster cargado.
+const nodos = new Map(), alcance = () => Math.asin(Math.min(1, (G.W / 2 + 60) / G.R)) / G.paso + 1;
+const vale = u => !corte || corte.s * (u - corte.u) > -.01;
+function surtir() {
+  const l = rebobina ? 40 : alcance() + 2, um = rollo[meta]?.u ?? 0, sirve = r => r && vale(r.u) && (Math.abs(r.u - pos) <= l || Math.abs(r.u - um) <= l);
+  for (const [i, el] of nodos) if (!sirve(rollo[i])) { el.remove(); nodos.delete(i); }
+  const nuevos = []; rollo.forEach((r, i) => { if (!nodos.has(i) && sirve(r)) nuevos.push(i); }); if (!nuevos.length) return;
+  const t = document.createElement('template'); t.innerHTML = nuevos.map(i => cuadro(rollo[i], i)).join('');
+  [...t.content.children].forEach((el, k) => { const i = nuevos[k]; el.tabIndex = i === actual ? 0 : -1; el.classList.toggle('on', i === actual); nodos.set(i, el); }); $('cuadros').append(t.content);
+}
+const cerca = u => { let a = 0, b = rollo.length - 1; while (a < b) { const m = a + b >> 1; if ((rollo[m].u + rollo[m + 1].u) / 2 < u) a = m + 1; else b = m; } return a; };
+// corte: en un salto largo, dónde termina la película que se estaba viendo y empieza la nueva. corrida: cuánto se renumeró la cinta, para que las perforaciones no salten.
+let corte = null, corrida = 0, rebobina = false, corre = 0, antes = 0, ultimo = 0, drag = null, rueda = false;
+// La cinta sigue a una guía que va hacia la meta y frena sola: arranca y llega suave, y si cambia el destino en el camino conserva el envión.
+let guia = 0, vel = 0, fuerza = 9; const TIRO = 24;
+function frenar() { cancelAnimationFrame(corre); corre = 0; }
+function quedar() { frenar(); vel = 0; pos = guia = rollo[meta]?.u ?? 0; $('viejos').replaceChildren(); corte = null; dibujar(); }
 function mover(t) {
-  const dt = Math.min(.05, (t - antes) / 1000 || .016); antes = ultimo = t;
-  if (viaje) {
-    const u = Math.min(1, Math.max(0, (t - viaje.t0) / viaje.dura)), e = u < .5 ? 4 * u ** 3 : 1 - (2 - 2 * u) ** 3 / 2;
-    pos = viaje.de + (viaje.a - viaje.de) * e; if (u < 1) { dibujar(); corre = requestAnimationFrame(mover); return; }
-    viaje = null; pos = meta;
-  }
-  if (!drag && rollo[meta]?.sig && Math.abs(meta - pos) < .12) { corre = 0; return llego(); }
-  if (!drag) { pos += (meta - pos) * (1 - Math.exp(-dt * 7)); if (Math.abs(meta - pos) < .0015) { pos = meta; corre = 0; dibujar(); despedir(); return; } }
-  dibujar(); corre = drag ? 0 : requestAnimationFrame(mover);
+  const dt = Math.min(.034, Math.max(0, (t - antes) / 1000)); antes = ultimo = t;
+  const u = rollo[meta]?.u ?? 0, d = guia - u, c = vel + fuerza * d, e = Math.exp(-fuerza * dt);
+  guia = u + (d + c * dt) * e; vel = (vel - fuerza * c * dt) * e; pos += (guia - pos) * (1 - Math.exp(-TIRO * dt));
+  if (Math.abs(pos - u) < .001 && Math.abs(vel) < .01) return quedar();
+  dibujar(); corre = requestAnimationFrame(mover);
 }
-// Al pasar el último fotograma sigue el rollo del día siguiente; antes del primero, el del anterior.
-function llego() { const r = rollo[meta]; if (!drag && r?.sig) pasar(r.sig, 1); }
-// Los fotogramas del rollo anterior salen de cuadro girando con la rueda y se borran al frenar.
-function despedir() { const v = [...$('viejos').children]; if (!v.length) return; v.forEach(x => x.classList.add('fuera')); setTimeout(() => v.forEach(x => x.remove()), 450); }
-// Un salto a otro día o filtro: la rueda gira hacia adelante o hacia atrás hasta el rollo nuevo.
-const saltar = f => { if (f === dia) return ir(0); const s = f > dia ? 2 : -2; dia = f; armar(s); };
-function pasar(f, s) { dia = f; bloqueo = performance.now(); armar(s); }
-const peliFinal = () => rollo.length - (rollo.at(-1)?.sig ? 2 : 1);
-const girar = () => { if (quieto) { pos = meta; dibujar(); return llego(); } if (!corre) { antes = performance.now(); corre = requestAnimationFrame(mover); } const d = meta; setTimeout(() => { if (!drag && meta === d && performance.now() - ultimo > 900 && pos !== meta) { cancelAnimationFrame(corre); corre = 0; viaje = null; pos = meta; dibujar(); despedir(); llego(); } }, 1400); };
-const ir = i => { if (rebobina) return; if (i < 0 && previo) return pasar(previo, -1); viaje = null; meta = Math.max(0, Math.min(rollo.length - 1, i)); girar(); };
+const girar = () => { if (quieto) return quedar(); if (!corre) { antes = performance.now(); corre = requestAnimationFrame(mover); } const d = meta; setTimeout(() => { if (corre && !drag && !rebobina && meta === d && performance.now() - ultimo > 900) quedar(); }, 1400); };
+const ponerDia = f => { if (f !== dia) { dia = f; pestanas(); } };
+const primera = f => Math.max(0, rollo.findIndex(r => r.f === f));
+function ir(i) {
+  if (rebobina || !rollo.length) return; i = Math.max(0, Math.min(rollo.length - 1, i)); rueda = false;
+  const r = rollo[i], lejos = Math.abs(r.u - pos), otro = r.f !== rollo[cerca(pos)].f; meta = i; ponerDia(r.f);
+  if (!quieto && (lejos > 3 * alcance() || !vale(r.u))) empalmar(Math.sign(r.u - pos) || 1);
+  // En el cambio de día frena apenas más despacio: es la pausa entre un rollo y el otro.
+  fuerza = lejos > 3 ? 5.5 : otro ? 7 : 9; girar();
+}
+// Un salto largo no recorre todo: a lo que está a la vista se le pega la película que rodea al destino, y la cinta gira de corrido.
+function empalmar(s, largo = alcance() + 1, viejos = [...nodos].map(([i, el]) => [el, rollo[i].u])) {
+  const L = alcance(), todos = [...viejos, ...[...$('viejos').children].map(el => [el, +el.dataset.u])].filter(([, u]) => Math.abs(u - pos) <= L);
+  const borde = todos.length ? s * Math.max(...todos.map(([, u]) => s * u)) : pos, desde = rollo[meta].u - s * largo;
+  const us = rollo.map(r => r.u).filter(u => s * (u - desde) >= 0 && s * (rollo[meta].u - u) >= 0), ancla = us.length ? s * Math.min(...us.map(u => s * u)) : desde, u0 = Math.abs(ancla - desde) < 1.5 ? ancla : desde;
+  const salto = u0 - s - borde; pos += salto; guia += salto; corrida += salto; corte = { s, u: u0 };
+  for (const el of nodos.values()) el.remove(); nodos.clear();
+  $('viejos').replaceChildren(...todos.map(([el, u]) => { el.dataset.u = u + salto; el.removeAttribute('data-i'); el.classList.remove('on'); el.tabIndex = -1; return el; }));
+  actual = -1;
+}
+const saltar = f => ir(primera(f));
 
-// Brandy rebobina: pasan hacia atrás los fotogramas de los días del medio (hasta 30) y frena en la primera de hoy.
+// Brandy rebobina: la cinta corre hacia atrás, hasta 30 cuadros, y frena en la primera de hoy.
 function rebobinar() {
-  if (rebobina) return;
-  const ahora = rollo[Math.round(meta)], desdeDia = dia, i0 = actual, limpio = filtro === 'todo' && !sede; todo();
-  const porDia = f => { const v = new Set(); return vigentes().filter(x => x.f === f && !v.has(x.p) && v.add(x.p)).map(x => ({ p: x.p, xs: [x] })); };
-  const dias = [...new Set(vigentes().map(x => x.f))], hoy = dias[0]; if (!hoy) return armar();
-  const lista = porDia(hoy); let fin = lista.length - 1;
-  if (desdeDia === hoy && limpio) fin = Math.max(0, Math.min(fin, i0));
-  else { const medio = dias.filter(f => f > hoy && f <= desdeDia).flatMap(porDia), paso = Math.max(1, medio.length / 30); for (let k = 0; k < medio.length; k += paso) lista.push(medio[Math.floor(k)]); if (ahora?.p) lista.push(ahora); fin = lista.length - 1; }
-  const listo = () => { if (!rebobina) return; cancelAnimationFrame(corre); corre = 0; rebobina = false; $('detalle').classList.remove('pasa'); $('cuadros').classList.remove('rapido'); dia = hoy; armar(0, true); pos = 0; dibujar(); };
-  cancelAnimationFrame(corre); corre = 0; viaje = null; drag = null; rebobina = true; $('viejos').replaceChildren(); $('cuadros').classList.add('rapido'); $('detalle').classList.add('pasa'); dia = hoy; pestanas(dias);
-  rollo = lista; $('cuadros').innerHTML = lista.map(cuadro).join(''); if (quieto || !fin) return listo();
-  pos = fin; meta = 0; const t0 = performance.now(), dura = 550 + Math.min(1150, fin * 45);
-  const cuadroAtras = t => { const u = Math.min(1, Math.max(0, (t - t0) / dura)), e = u < .5 ? 4 * u ** 3 : 1 - (2 - 2 * u) ** 3 / 2; pos = fin * (1 - e); dibujar(); if (u < 1) corre = requestAnimationFrame(cuadroAtras); else listo(); };
+  if (rebobina) return; frenar(); drag = null; rueda = false; vel = 0;
+  const viejos = [...nodos].map(([i, el]) => [el, rollo[i].u]), limpio = filtro === 'todo' && !sede; todo(); juntar(); if (!rollo.length) return armar();
+  meta = 0; dia = rollo[0].f; pestanas(); if (quieto) { limpiar(); actual = -1; return quedar(); }
+  if (!limpio || pos > 32) empalmar(-1, Math.min(28, rollo.at(-1).u), viejos);
+  const de = pos, dura = 550 + Math.min(1150, Math.abs(de) * 45), t0 = performance.now(); if (Math.abs(de) < .01) return quedar();
+  rebobina = true; $('cuadros').classList.add('rapido'); $('detalle').classList.add('pasa');
+  const listo = () => { if (!rebobina) return; rebobina = false; $('detalle').classList.remove('pasa'); $('cuadros').classList.remove('rapido'); actual = -1; quedar(); };
+  const cuadroAtras = t => { const u = Math.min(1, Math.max(0, (t - t0) / dura)); pos = guia = de * (1 - curva(u)); dibujar(); if (u < 1) corre = requestAnimationFrame(cuadroAtras); else listo(); };
   dibujar(); corre = requestAnimationFrame(cuadroAtras); setTimeout(listo, dura + 500);
 }
 
 /* ---------- contenido ---------- */
-const cuadro = (r, i) => r.sig ? `<button type="button" class="cuadro cola" data-i="${i}"><span class="afiche"><i>${esc(rel(r.sig) || diaLargo(r.sig))}</i><span aria-hidden="true">→</span></span></button>` : `<button type="button" class="cuadro" data-i="${i}" aria-label="${esc(nombre(D.pelis[r.p]))}, ${esc(r.xs[0].h)}"><span class="hora"><span>${esc(r.xs[0].h)}</span><span>${esc(r.xs[0].cine.corto)}</span></span>${afiche(r.p)}</button>`;
+const cuadro = (r, i) => `<button type="button" class="cuadro" data-i="${i}" aria-label="${esc(nombre(D.pelis[r.p]))}, ${esc(r.xs[0].h)}"><span class="hora"><span>${esc(r.xs[0].h)}</span><span>${esc(r.xs[0].cine.corto)}</span></span>${afiche(r.p)}</button>`;
 $('filtro').innerHTML = '<i class="marca"></i>' + Object.entries(FILTROS).map(([k, [t]]) => `<button type="button" id="f-${k}" data-filtro="${k}">${t}</button>`).join('');
 // La marca de lo elegido se desliza de un botón a otro.
 function marcar(caja) {
@@ -189,7 +214,7 @@ function rodar(m, fin, anima) {
   m.viaje = { k: ks[0], dura, en, fin }; m.parentNode.style.setProperty('--llega', dura * .5 + 'ms');
 }
 let diasPuestos = '';
-function pestanas(dias) {
+function pestanas(dias = [...new Set(rollo.map(r => r.f))]) {
   const q = $('dias'), nuevos = dias.join() !== diasPuestos, antes = new Map();
   if (nuevos) {
     for (const b of q.querySelectorAll('button')) antes.set(b.dataset.dia, b.offsetLeft - q.scrollLeft);
@@ -202,27 +227,18 @@ function pestanas(dias) {
   // Los días que siguen se corren a su lugar nuevo; los que aparecen, entran.
   if (nuevos && antes.size && !quieto) for (const b of q.querySelectorAll('button')) { const x = b.offsetLeft - q.scrollLeft, v = antes.get(b.dataset.dia); if (x > q.clientWidth) break; b.animate(v == null ? [{ opacity: 0, transform: 'translateY(-14px)' }, { opacity: 1, transform: 'none' }] : [{ transform: `translateX(${v - x}px)` }, { transform: 'none' }], { duration: 480, easing: 'cubic-bezier(.2,.8,.2,1)' }); }
 }
-function armar(desde = 0, dejar = false) {
-  const todas = disponibles(), dias = [...new Set(todas.map(x => x.f))]; if (!dias.includes(dia)) dia = dias.find(f => f >= dia) || dias.at(-1) || HOY;
-  const m = new Map(); todas.filter(x => x.f === dia).forEach(x => (m.get(x.p) || m.set(x.p, []).get(x.p)).push(x));
-  rollo = [...m].map(([p, xs]) => ({ p, xs })); const sig = dias.find(f => f > dia); previo = dias.filter(f => f < dia).at(-1) || null; if (sig) rollo.push({ sig });
-  pestanas(dias);
-  if (dejar) { const q = $('cuadros'), n = peliFinal() + 1; while (q.children.length > n) q.lastChild.remove(); if (rollo[n]) q.insertAdjacentHTML('beforeend', cuadro(rollo[n], n)); }
-  else {
-    // Empalme: los fotogramas que estaban a la vista quedan de un lado de la cinta y el rollo nuevo entra del otro.
-    const c0 = Math.round(pos), lejos = Math.ceil(Math.asin(Math.min(1, (G.W / 2 + 60) / G.R)) / G.paso) + 1, n = rollo.length;
-    const corrido = desde === 1 ? -meta - 1 : desde === -1 ? peliFinal() + 2 : desde > 0 ? -c0 - lejos : n - 1 + lejos - c0;
-    if (quieto || !desde) $('viejos').replaceChildren();
-    else $('viejos').replaceChildren(...[...$('cuadros').children].filter((x, i) => { const k = i + corrido; x.dataset.k = k; return Math.abs(i - pos) <= lejos && (k < 0 || k >= n); }));
-    for (const v of $('viejos').children) { v.removeAttribute('data-i'); v.classList.remove('on'); v.tabIndex = -1; }
-    $('cuadros').innerHTML = rollo.map(cuadro).join('');
-    if (desde && !quieto) pos += corrido;
-  }
-  cancelAnimationFrame(corre); corre = 0; viaje = null; actual = -1; meta = desde === -1 ? peliFinal() : 0; bloqueo = performance.now();
-  if (quieto) pos = meta; else if (!desde) pos = Math.min(3, peliFinal());
-  else if (Math.abs(desde) > 1) viaje = { de: pos, a: meta, t0: performance.now(), dura: 620 + Math.min(700, Math.abs(pos - meta) * 32) };
-  if (!rollo.length) { pintar('<div class="vacio"><h2>No hay funciones para mostrar</h2><button type="button" class="boton" data-todo>Ver todas las películas</button></div>'); $('ant').disabled = $('sig').disabled = true; }
-  dibujar(); girar();
+function juntar() {
+  const m = new Map(); for (const x of disponibles()) { const k = x.f + x.p; (m.get(k) || m.set(k, { f: x.f, p: x.p, xs: [] }).get(k)).xs.push(x); }
+  rollo = [...m.values()].sort((a, b) => a.f < b.f ? -1 : a.f > b.f ? 1 : 0); let u = 0; rollo.forEach((r, i) => { if (i) u += r.f === rollo[i - 1].f ? 1 : 1.3; r.u = u; });
+}
+function limpiar() { for (const el of nodos.values()) el.remove(); nodos.clear(); $('viejos').replaceChildren(); corte = null; }
+function armar(anima) {
+  frenar(); rueda = false; const viejos = [...nodos].map(([i, el]) => [el, rollo[i].u]); juntar(); actual = -1; vel = 0;
+  if (!rollo.length) { limpiar(); pestanas(); pos = guia = meta = 0; dibujar(); pintar('<div class="vacio"><h2>No hay funciones para mostrar</h2><button type="button" class="boton" data-todo>Ver todas las películas</button></div>'); $('ant').disabled = $('sig').disabled = true; return; }
+  if (!rollo.some(r => r.f === dia)) dia = rollo.find(r => r.f >= dia)?.f || rollo.at(-1).f;
+  meta = primera(dia); pestanas(); guia = pos;
+  if (anima && !quieto) empalmar(1, undefined, viejos); else { limpiar(); pos = guia = rollo[Math.min(meta + 3, rollo.length - 1)].u; }
+  fuerza = 5.5; dibujar(); girar();
 }
 // Siempre se dice algo del precio: el que publica la sala, que es gratis o que todavía no se sabe.
 const precio = x => x.gratis || x.cine.entradas === 'gratis' ? 'Entrada gratuita' : x.precio ? x.precio[0].toUpperCase() + x.precio.slice(1) : 'Precio a confirmar';
@@ -241,12 +257,11 @@ function pintar(html, s = 1) {
 }
 function entrar(xs, s = 0) { if (!quieto) xs.forEach((x, k) => x.animate([{ opacity: 0, transform: s ? `translateX(${s * 34}px)` : 'translateY(16px)' }, { opacity: 1, transform: 'none' }], { duration: 420, delay: Math.min(k, 9) * 38, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards' })); }
 function elegir(i) {
-  const s = viaje ? Math.sign(viaje.a - viaje.de) : i < actual ? -1 : 1;
+  const s = vel < 0 || (!vel && i < actual) ? -1 : 1;
   actual = i; const r = rollo[i]; if (!r) return;
-  [...$('cuadros').children].forEach((c, k) => { c.classList.toggle('on', k === i); c.tabIndex = k === i ? 0 : -1; });
-  $('ant').disabled = i === 0 && !previo; $('sig').disabled = i === rollo.length - 1;
-  if (r.sig) { pintar(`<div class="vacio"><h2>${esc(diaLargo(r.sig))}</h2></div>`, s); return; }
-  const p = D.pelis[r.p], otras = vigentes().filter(x => x.p === r.p && x.f !== dia).length;
+  nodos.forEach((c, k) => { c.classList.toggle('on', k === i); c.tabIndex = k === i ? 0 : -1; });
+  $('ant').disabled = i === 0; $('sig').disabled = i === rollo.length - 1;
+  const p = D.pelis[r.p], otras = vigentes().filter(x => x.p === r.p && x.f !== r.f).length;
   const f = [['Dirección', p.dir], ['Duración', dura(p.dur)], ['Origen', origen(p)]].filter(x => x[1]);
   pintar(`<h2 class="${nombre(p).length > 26 ? 'largo' : ''}">${esc(nombre(p))}</h2>${castellano(p)}<dl class="ficha">${f.map(([a, b]) => `<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>${porCine(r.xs)}<div class="otras">${p.frase || otras || seguro(p.trailer) ? `<button type="button" data-mas="${esc(r.p)}">${otras ? `De qué trata y otros días (${otras})` : 'De qué trata'}</button>` : ''}${letterboxd(p)}</div>`, s);
 }
@@ -289,30 +304,31 @@ $('sede-caja').addEventListener('keydown', e => { if (e.key === 'Escape') { menu
 $('sede-caja').addEventListener('focusout', e => { if (e.relatedTarget && !e.relatedTarget.closest('#sede-caja')) menu(false); });
 
 /* ---------- gestos ---------- */
-mesa.addEventListener('pointerdown', e => { if (rebobina || viaje || e.button || e.target.closest('#detalle,.flecha')) return; cancelAnimationFrame(corre); corre = 0; drag = { x: e.clientX, y: e.clientY, p: pos, v: 0, ux: e.clientX, ut: e.timeStamp, lejos: false, id: e.pointerId }; });
+mesa.addEventListener('pointerdown', e => { if (rebobina || corte || e.button || e.target.closest('#detalle,.flecha')) return; frenar(); drag = { x: e.clientX, y: e.clientY, p: pos, v: 0, ux: e.clientX, ut: e.timeStamp, lejos: false, id: e.pointerId }; });
 addEventListener('pointermove', e => {
   if (!drag || e.pointerId !== drag.id) return; const dx = e.clientX - drag.x;
   if (!drag.lejos) { if (Math.abs(dx) < 6) return; drag.lejos = true; mesa.classList.add('arrastra'); }
   const largo = G.w + 20, dt = Math.max(1, e.timeStamp - drag.ut); drag.v = .7 * (e.clientX - drag.ux) / dt + .3 * drag.v; drag.ux = e.clientX; drag.ut = e.timeStamp;
-  let p = drag.p - dx / largo; const max = rollo.length - 1; if (p < 0) p *= .3; if (p > max) p = max + (p - max) * .3; pos = p; dibujar();
+  let p = drag.p - dx / largo; const max = rollo.at(-1)?.u ?? 0; if (p < 0) p *= .3; if (p > max) p = max + (p - max) * .3; pos = guia = p; dibujar();
 });
 let arrastro = false;
 const soltar = e => { if (!drag || e.pointerId !== drag.id) return; const d = drag; drag = null; mesa.classList.remove('arrastra'); arrastro = d.lejos; setTimeout(() => arrastro = false, 0); if (e.timeStamp - d.ut > 90) d.v = 0; 
-  if (!d.lejos) return ir(meta); if (pos < -.1 && d.p > -.1) return ir(-1);
-  const n = Math.max(0, Math.round(pos - Math.max(-3, Math.min(3, d.v * 200 / (G.w + 20))))); ir(pos < peliFinal() - .6 ? Math.min(n, peliFinal()) : n);
+  // Al soltar sigue con el envión que traía el dedo.
+  if (!d.lejos) return ir(meta); vel = Math.max(-14, Math.min(14, -d.v * 1000 / (G.w + 20))); guia = pos + vel / TIRO;
+  ir(cerca(pos + Math.max(-3, Math.min(3, vel * .2))));
 };
 addEventListener('pointerup', soltar); addEventListener('pointercancel', soltar);
-let tr; mesa.addEventListener('wheel', e => { const alto = document.documentElement.scrollHeight > innerHeight + 4, d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : alto || e.target.closest('#detalle') ? 0 : e.deltaY; if (!d) return; e.preventDefault(); if (rebobina || viaje || performance.now() - bloqueo < 700) return; cancelAnimationFrame(corre); corre = 0; pos = Math.max(-.4, Math.min(rollo.length - .8, pos + d / (G.w + 20))); dibujar(); clearTimeout(tr); tr = setTimeout(() => ir(pos < -.25 ? -1 : Math.max(0, Math.round(pos))), 130); }, { passive: false });
-addEventListener('keydown', e => { if (document.querySelector('dialog[open]') || e.target.closest('#dias,#filtro,#sede-caja')) return; if (e.key === 'ArrowRight') ir(Math.round(meta) + 1); else if (e.key === 'ArrowLeft') ir(Math.round(meta) - 1); else return; e.preventDefault(); });
-$('ant').onclick = () => ir(Math.round(meta) - 1); $('sig').onclick = () => ir(Math.round(meta) + 1);
+let tr; mesa.addEventListener('wheel', e => { const alto = document.documentElement.scrollHeight > innerHeight + 4, d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : alto || e.target.closest('#detalle') ? 0 : e.deltaY; if (!d) return; e.preventDefault(); if (rebobina || corte || !rollo.length) return; frenar(); vel = 0; rueda = true; pos = guia = Math.max(-.4, Math.min(rollo.at(-1).u + .4, pos + d / (G.w + 20))); dibujar(); clearTimeout(tr); tr = setTimeout(() => { if (rueda) ir(cerca(pos)); }, 130); }, { passive: false });
+addEventListener('keydown', e => { if (document.querySelector('dialog[open]') || e.target.closest('#dias,#filtro,#sede-caja')) return; if (e.key === 'ArrowRight') ir(meta + 1); else if (e.key === 'ArrowLeft') ir(meta - 1); else return; e.preventDefault(); });
+$('ant').onclick = () => ir(meta - 1); $('sig').onclick = () => ir(meta + 1);
 $('inicio').onclick = e => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); history.replaceState(null, '', location.pathname); rebobinar(); scrollTo({ top: 0, behavior: quieto ? 'auto' : 'smooth' }); };
 $('ver-salas').onclick = () => abrir($('salas'));
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-i],[data-dia],[data-todo],[data-sede],[data-filtro],[data-mas],[data-cerrar]'); if (!b || rebobina) return; const d = b.dataset;
-  if (d.i) { if (arrastro) return; const r = rollo[+d.i]; if (+d.i !== Math.round(meta)) ir(+d.i); else if (!r.sig) verMas(r.p); }
-  else if ('todo' in d) { todo(); armar(2); }
-  else if ('sede' in d) { menu(false); $('sede').focus(); if (d.sede !== sede) { ponerSede(d.sede); armar(2); } }
-  else if (d.dia) saltar(d.dia); else if (d.filtro) { if (d.filtro !== filtro) { filtro = d.filtro; armar(2); } } else if (d.mas) verMas(d.mas); else cerrar(b.closest('dialog'));
+  if (d.i) { if (arrastro) return; const r = rollo[+d.i]; if (+d.i !== meta) ir(+d.i); else verMas(r.p); }
+  else if ('todo' in d) { todo(); armar(true); }
+  else if ('sede' in d) { menu(false); $('sede').focus(); if (d.sede !== sede) { ponerSede(d.sede); armar(true); } }
+  else if (d.dia) saltar(d.dia); else if (d.filtro) { if (d.filtro !== filtro) { filtro = d.filtro; armar(true); } } else if (d.mas) verMas(d.mas); else cerrar(b.closest('dialog'));
 });
 document.querySelectorAll('dialog').forEach(d => { d.addEventListener('click', e => { if (e.target === d) cerrar(d); }); d.addEventListener('cancel', e => { e.preventDefault(); cerrar(d); }); });
 
@@ -323,7 +339,7 @@ document.addEventListener('click', e => {
 });
 
 /* ---------- arranque ---------- */
-function ruta() { const id = decodeURIComponent(location.hash.slice(1)).replace(/^peli-/, ''), x = id && vigentes().find(x => x.p === id); if (!x) return false; todo(); dia = x.f; armar(); viaje = null; pos = meta = rollo.findIndex(r => r.p === id); dibujar(); girar(); return true; }
+function ruta() { const id = decodeURIComponent(location.hash.slice(1)).replace(/^peli-/, ''), x = id && vigentes().find(x => x.p === id); if (!x) return false; todo(); dia = x.f; armar(); meta = rollo.findIndex(r => r.p === id); ponerDia(rollo[meta].f); quedar(); return true; }
 addEventListener('hashchange', ruta);
 medir(); if (!ruta()) armar(); document.fonts?.ready.then(medir);
 const ro = new ResizeObserver(() => { const w = mesa.clientWidth, h = mesa.clientHeight; if (w !== G.W || h !== G.H) medir(); }); ro.observe(mesa); addEventListener('resize', medir);
