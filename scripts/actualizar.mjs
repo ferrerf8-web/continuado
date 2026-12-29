@@ -1,0 +1,257 @@
+// Junta la programación desde las fuentes oficiales y escribe datos/cartelera.json
+// Uso: node scripts/actualizar.mjs      (sin dependencias, Node 18+)
+import { readFile, writeFile } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
+import path from 'node:path';
+
+const RAIZ = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
+const D = f => path.join(RAIZ, 'datos', f);
+const leer = async (f, def) => { try { return JSON.parse(await readFile(D(f), 'utf8')); } catch (e) { if (def !== undefined && e.code === 'ENOENT') return def; throw e; } };
+const DIAS = 31;
+const hoy = process.env.HOY || new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Argentina/Buenos_Aires' }).format(new Date());
+const masDias = (f, n) => { const d = new Date(f + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+const hasta = masDias(hoy, DIAS);
+const diaSem = f => new Date(f + 'T12:00:00Z').getUTCDay();
+
+// El colector se presenta con su nombre y respeta el robots.txt de cada sitio.
+const BOT = `ContinuadoBot/1.0 (cartelera de cines de Buenos Aires${process.env.SITIO ? '; +' + process.env.SITIO : ''})`;
+const PEDIDO = () => ({ signal: AbortSignal.timeout(15000), headers: { 'user-agent': BOT, 'accept-language': 'es-AR' } });
+const robots = {};
+function reglas(txt) {
+  const g = []; let act = null, enAgentes = false;
+  for (const l of txt.split(/\r?\n/)) {
+    const m = l.replace(/#.*/, '').match(/^\s*([\w-]+)\s*:\s*(.*?)\s*$/); if (!m) continue;
+    const k = m[1].toLowerCase(), v = m[2];
+    if (k === 'user-agent') { if (!enAgentes) g.push(act = { ag: [], r: [] }); act.ag.push(v.toLowerCase()); enAgentes = true; }
+    else { enAgentes = false; if (act && v && (k === 'disallow' || k === 'allow')) act.r.push([k === 'allow', v]); }
+  }
+  const mio = g.filter(x => x.ag.includes('continuadobot'));
+  return (mio.length ? mio : g.filter(x => x.ag.includes('*'))).flatMap(x => x.r);
+}
+async function permitido(url) {
+  const u = new URL(url), ruta = u.pathname + u.search;
+  const rs = await (robots[u.origin] ??= fetch(u.origin + '/robots.txt', PEDIDO()).then(async r => r.ok && !/html/.test(r.headers.get('content-type') || '') ? reglas(await r.text()) : []).catch(() => []));
+  const va = rs.filter(([, p]) => new RegExp('^' + p.replace(/[.+?^{}()|[\]\\]/g, '\\$&').replace(/\*/g, '.*')).test(ruta)).sort((x, y) => y[1].length - x[1].length || y[0] - x[0])[0];
+  return !va || va[0];
+}
+async function bajar(url, tipo = 'text') {
+  if (!await permitido(url)) throw new Error(`${new URL(url).host}: su robots.txt no permite leer esta página`);
+  for (let i = 0; ; i++) {
+    try {
+      const r = await fetch(url, PEDIDO());
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return await r[tipo]();
+    } catch (e) { if (i) throw new Error(`${new URL(url).host}: ${e.message}`); await new Promise(s => setTimeout(s, 800)); }
+  }
+}
+async function enTandas(xs, fn, n = 5) { const out = []; for (let i = 0; i < xs.length; i += n) out.push(...await Promise.all(xs.slice(i, i + n).map(fn))); return out; }
+
+const ENT = { amp: '&', lt: '<', gt: '>', quot: '"', nbsp: ' ', ndash: '–', mdash: '—', hellip: '…', laquo: '«', raquo: '»', iexcl: '¡', iquest: '¿', rsquo: '’', lsquo: '‘', rdquo: '”', ldquo: '“', deg: '°', middot: '·', aacute: 'á', eacute: 'é', iacute: 'í', oacute: 'ó', uacute: 'ú', ntilde: 'ñ', uuml: 'ü' };
+const TILDE = { acute: '\u0301', grave: '\u0300', circ: '\u0302', tilde: '\u0303', uml: '\u0308', cedil: '\u0327', caron: '\u030c', ring: '\u030a' };
+const deco = s => s.replace(/&#x([\da-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16))).replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n)).replace(/&([A-Za-z])(acute|grave|circ|tilde|uml|cedil|caron|ring);/g, (_, l, t) => (l + TILDE[t]).normalize('NFC')).replace(/&(\w+);/g, (m, n) => ENT[n] ?? m);
+const texto = h => deco(String(h ?? '').replace(/<(script|style)[\s\S]*?<\/\1>/gi, '').replace(/<br\s*\/?>|<\/(p|div|li|h\d|tr)>/gi, '\n').replace(/<[^>]+>/g, '')).replace(/[ \t\u00a0]+/g, ' ').replace(/\s*\n\s*/g, '\n').trim();
+const clave = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const hora = s => { const m = String(s).match(/(\d{1,2})[:.](\d{2})/); return m ? m[1].padStart(2, '0') + ':' + m[2] : null; };
+const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+const fecha = (d, m, a) => `${a}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+// "22/1" sin año: el más cercano a hoy
+const fechaCerca = (d, m) => { const a = +hoy.slice(0, 4); return [a - 1, a, a + 1].map(y => fecha(d, m, y)).sort((x, y) => Math.abs(new Date(x) - new Date(hoy)) - Math.abs(new Date(y) - new Date(hoy)))[0]; };
+const url = (u, base) => { try { const x = new URL(deco(u), base); return /^https?:$/.test(x.protocol) ? x.href : null; } catch { return null; } };
+
+/* ---------- Fuentes. Cada una devuelve [{ peli, f, h, ... }] ---------- */
+const FUENTES = {
+  async gaumont() {
+    const flight = h => [...h.matchAll(/self\.__next_f\.push\(\[1,"([\s\S]*?)"\]\)<\/script>/g)].map(m => JSON.parse(`"${m[1]}"`)).join('');
+    const json = (t, k) => { const i = t.indexOf(`"${k}":`); if (i < 0) return null; let j = i + k.length + 3, n = 0, q = false; const a = j; for (; j < t.length; j++) { const c = t[j]; if (q) { if (c === '\\') j++; else if (c === '"') q = false; } else if (c === '"') q = true; else if ('[{'.includes(c)) n++; else if (']}'.includes(c) && !--n) return JSON.parse(t.slice(a, j + 1)); } return null; };
+    const base = 'https://www.cinegaumont.ar/es-AR';
+    const t = flight(await bajar(base));
+    const prog = json(t, 'program'), paises = json(t, 'countries') || {};
+    if (!prog?.films?.length) throw new Error('la portada no trajo películas');
+    let fallas = 0;
+    const r = await enTandas(prog.films, async p => {
+      const compra = `${base}/programacion/${p.peliculas_codigo}`;
+      const sched = await bajar(compra).then(h => json(flight(h), 'schedule')).catch(() => null);
+      if (!sched) { fallas++; return []; }
+      const peli = { titulo: p.peliculas_nombre, dur: +p.peliculas_duracion, genero: p.peliculas_genero, dir: p.director, pais: paises[p.peliculas_codigo], sinopsis: p.peliculas_sinopsis, clasif: p.peliculas_clasificacion, poster: /NoDisponible/.test(p.imagen || 'NoDisponible') ? null : p.imagen };
+      return sched.flatMap(d => (d.funciones || []).map(f => ({ peli, f: d.fecha, h: hora(f.hora), formato: f.formato, idioma: f.subtitulada === '1' ? 'Subtitulada' : null, compra, agotada: !!(f.agotada || d.agotada) })));
+    });
+    if (fallas > prog.films.length / 2) throw new Error(`${fallas} de ${prog.films.length} películas sin horarios`);
+    return r.flat();
+  },
+  async cacodelphia() {
+    const api = 'https://apiv2.gaf.adro.studio';
+    const { data } = await bajar(api + '/nowPlaying/86', 'json');
+    if (!data?.length) throw new Error('sin películas en cartel');
+    return (await enTandas(data, async p => {
+      const { data: d } = await bajar(`${api}/movie/86/${p.pref}`, 'json');
+      const m = d.movie, yt = String(m.urlTrailer || '').match(/(?:embed\/|v=|youtu\.be\/)([\w-]{11})/);
+      const peli = { titulo: m.nombre, dur: +m.Duracion, sinopsis: m.descripcion, clasif: m.Condicion, poster: m.poster, trailer: yt ? 'https://www.youtube.com/watch?v=' + yt[1] : null };
+      return (d.showtimes || []).filter(s => s.mostrar === '1').map(s => ({ peli, f: s.fechaHora.date.slice(0, 10), h: s.fechaHora.date.slice(11, 16), formato: s.formato, idioma: { Subt: 'Subtitulada', Cast: 'En castellano' }[s.lenguaje] || null, compra: `https://cineartecacodelphia.com.ar/pelicula/86/${p.pref}`, agotada: s.disponibles <= 0, quedan: s.disponibles > 0 && s.disponibles <= 15 ? s.disponibles : undefined }));
+    })).flat();
+  },
+  async cosmos() {
+    // La semana de cine va de jueves a miércoles; la web publica solo los días.
+    const base = 'https://cosmos.uba.ar/', h = await bajar(base);
+    const jueves = masDias(hoy, -((diaSem(hoy) + 3) % 7)), OF = { Ju: 0, Vi: 1, 'Sá': 2, Sa: 2, Do: 3, Lu: 4, Ma: 5, Mi: 6 };
+    const cards = h.split('<div class="card">').slice(1);
+    if (!cards.length) throw new Error('no se encontró la cartelera');
+    return (await enTandas(cards, async c => {
+      const id = c.match(/idPelicula=(\d+)/)?.[1], pie = texto(c.match(/textoPeliFooter">([\s\S]*?)<\/p>/)?.[1]);
+      const [pais, dur] = texto(c.match(/lightText">([\s\S]*?)<\/p>/)?.[1]).split('/').map(s => s.trim());
+      const ficha = await bajar(base + 'pelicula?idPelicula=' + id).then(texto).catch(() => '');
+      const peli = { titulo: texto(c.match(/card-title">([\s\S]*?)<\/h4>/)?.[1]), dir: texto(c.match(/direccion">([\s\S]*?)<\/p>/)?.[1]).replace(/^Dirección:\s*/, ''), pais, dur: parseInt(dur) || +(ficha.match(/Duración: (\d+)/)?.[1] || 0), anio: +(ficha.match(/Año: (\d{4})/)?.[1] || 0), sinopsis: ficha.match(/\d+m\n([^\n]{60,})/)?.[1], poster: url(c.match(/card-img-top" src="([^"]+)/)?.[1], base) };
+      const out = []; let dias = [];
+      for (const t of pie.match(/Ju|Vi|S[áa]|Do|Lu|Ma|Mi|\d{1,2}:\d{2}/g) || []) {
+        if (t.includes(':')) { for (const d of dias) out.push({ peli, f: masDias(jueves, OF[d]), h: hora(t), info: base + 'pelicula?idPelicula=' + id }); dias.usada = 1; }
+        else { if (dias.usada) dias = []; dias.push(t); }
+      }
+      return out;
+    })).flat();
+  },
+  async malba() {
+    const h = await bajar('https://malba.org.ar/cine/');
+    if (!/malba\.org\.ar\/evento/.test(h)) throw new Error('cambió la página de cine');
+    const out = [];
+    for (const l of new Set([...h.matchAll(/href="(https:\/\/malba\.org\.ar\/evento\/[^"]+)"/g)].map(m => m[1]))) {
+      const i = h.indexOf(l), tr = h.slice(i, i + 3500), t = texto(tr.slice(tr.indexOf('>') + 1));
+      const poster = null, dir = t.match(/(?:^|\n)De ([^\n]+)/)?.[1];
+      for (const m of t.slice(0, 900).matchAll(/(\d{1,2}) de (\w+)(?: de (\d{4}))? a las (\d{1,2}[:.]\d{2})/g)) {
+        const mes = MESES.indexOf(m[2].toLowerCase()) + 1; if (!mes) continue;
+        out.push({ peli: { titulo: t.split('\n')[0], dir, poster }, f: m[3] ? fecha(m[1], mes, m[3]) : fechaCerca(m[1], mes), h: hora(m[4]), compra: l });
+      }
+    }
+    return out;
+  },
+  async lugones() {
+    const t = texto(await bajar('https://complejoteatral.gob.ar/sala/sala-leopoldo-lugones/'));
+    const aviso = t.match(/Nos reencontramos[^\n]+/)?.[0];
+    return Object.assign([], { aviso: aviso || null });
+  },
+  async arthaus() {
+    const h = await bajar('https://arthaus.ar/cine/'), out = [];
+    for (const b of h.split(/<h2 class="elementor-heading-title[^>]*>/).slice(1)) {
+      const cab = texto(b.slice(0, b.indexOf('</h2>'))), m = cab.match(/(\d{1,2})\/(\d{1,2})\s*[-–—]\s*(\d{1,2})(?:[:.](\d{2}))?\s*H/i); if (!m) continue;
+      const tit = b.match(/<strong>([\s\S]*?)<\/strong>([\s\S]*?)<\/p>/); if (!tit) continue;
+      const res = texto(tit[2]);
+      out.push({ peli: { titulo: texto(tit[1]), dir: res.match(/dir\.\s*([^\n]+)/i)?.[1], sinopsis: res.replace(/^dir\.[^\n]+\n?/i, ''), dur: +(res.match(/(\d+) minutos/)?.[1] || 0), poster: url(b.match(/<img[^>]+src="([^"]+)/)?.[1], 'https://arthaus.ar') }, f: fechaCerca(m[1], m[2]), h: m[3].padStart(2, '0') + ':' + (m[4] || '00'), compra: url(b.match(/href="(https:\/\/[^"]*alternativateatral[^"]+)"/)?.[1], 'https://arthaus.ar') });
+    }
+    const aviso = texto(await bajar('https://arthaus.ar/')).match(/TE ESPERAMOS A PARTIR DEL ([^\n]+)/i);
+    return Object.assign(out, { aviso: aviso ? 'Reabre el ' + aviso[1].toLowerCase() : null });
+  },
+  async trilce() {
+    const compra = 'https://publico.alternativateatral.com/entradas75124-pena-sin-cadenas?o=14';
+    const t = texto(await bajar('https://www.alternativateatral.com/obra75124-pena-sin-cadenas')), out = [];
+    const DS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+    for (const m of t.matchAll(/Entrada: ([^\n]*?)\s*-\s*(\p{L}+)\s*-\s*([\d:hs y]+?)\s*-\s*(?:Del (\d\d)\/(\d\d)\/(\d{4}) al |Hasta el )?(\d\d)\/(\d\d)\/(\d{4})/gu)) {
+      const ds = DS.indexOf(m[2].toLowerCase()); if (ds < 0) continue;
+      const fin = `${m[9]}-${m[8]}-${m[7]}`; let f = m[4] ? `${m[6]}-${m[5]}-${m[4]}` : hoy;
+      for (; f <= fin; f = masDias(f, 1)) if (diaSem(f) === ds) for (const x of m[3].match(/\d{1,2}:\d{2}/g) || []) out.push({ peli: { titulo: 'Peña sin cadenas: película sorpresa', dir: 'Presenta Fernando Martín Peña', dur: 120, sinopsis: 'Una película sorpresa proyectada en fílmico. Nadie sabe cuál es hasta que empieza la función.' }, f, h: hora(x), formato: 'Fílmico', compra, precio: m[1].replace(/,00$/, '').replace(/\$\s*/, '$') });
+    }
+    return out;
+  },
+  async lucida() {
+    const base = 'https://portal.salalucida.org', h = await bajar(base + '/'), out = [];
+    const links = [...new Set([...h.matchAll(/href="((?:https:\/\/portal\.salalucida\.org)?\/eventos\/[^"]+)"/g)].map(m => url(m[1], base)))];
+    for (const l of links) {
+      const p = await bajar(l), t = texto(p), m = t.match(/Fecha\s*(\d{1,2})\.(\p{L}{3})\.(\d{4})\s*(\d{1,2}:\d{2})/u); if (!m) continue;
+      const mes = MESES.findIndex(x => x.startsWith(m[2].toLowerCase().replace('set', 'sep'))) + 1;
+      const desc = t.split('Descripción\n')[1] || ''; if (!/cine|película|film|documental|dir[.:]/i.test(desc + t.slice(0, 200))) continue;
+      out.push({ peli: { titulo: (p.match(/og:title" content="([^"]+)/)?.[1] ? deco(p.match(/og:title" content="([^"]+)/)[1]) : t.split('\n')[0]).replace(/ - Sala Lúcida.*$/, ''), sinopsis: desc.split('\n').slice(0, 2).join(' ').slice(0, 500), dir: desc.match(/Dir[.:]+\s*([^\n(]+)/i)?.[1], poster: url(p.match(/og:image" content="([^"]+)/)?.[1], base) }, f: fecha(m[1], mes, m[3]), h: hora(m[4]), compra: l, precio: t.match(/ARS(\$[\d.]+)/)?.[1] && 'desde ' + t.match(/ARS(\$[\d.]+)/)[1] });
+    }
+    return out;
+  },
+  async amorina() {
+    const base = 'https://www.amorina.club', ev = await bajar(base + '/upcoming-events.json', 'json');
+    return ev.flatMap(e => e.films.map(p => ({ peli: { titulo: p.title, anio: p.year, poster: url(p.poster, base) }, f: e.date, h: hora(p.time), compra: base + '/#cartelera', ciclo: e.films.length > 1 ? 'Doble programa' : null })));
+  },
+  async cc25() {
+    const h = await bajar('https://cc25.org/cine/'), out = [];
+    // Los títulos vienen como "07-02 – Blondi"; la hora está en la ficha.
+    const ev = [...h.matchAll(/mec-event-title"><a[^>]*href="(https:\/\/cc25\.org\/[^"]+)"[^>]*>([\s\S]*?)<\/a>/g)].map(m => [m[1], texto(m[2]).match(/^(\d\d)-(\d\d)\s*[–-]\s*(.+)$/)]).filter(x => x[1]);
+    for (const [l, m] of ev) {
+      const f = fechaCerca(m[1], m[2]); if (f < hoy || f > hasta) continue;
+      const hs = hora(texto(await bajar(l)).match(/(\d{1,2}[:.]\d{2})\s*(?:h|pm|am)/i)?.[1]); if (hs) out.push({ peli: { titulo: m[3] }, f, h: hs, compra: l });
+    }
+    return out;
+  }
+};
+
+/* ---------- Festivales con grilla publicada en una nota ---------- */
+const FESTIVALES = [{
+  id: 'mado', ciclo: 'MADO 2027', hasta: '2027-01-24', anio: 2027,
+  url: 'https://otroscines.com/post/toda-la-programacion-de-mado-2027-tercera-semana-del-cine-recuperado',
+  sedes: { malba: 'malba', 'museo del cine': 'museodelcine', arthaus: 'arthaus', 'cine york': 'york', 'museo de arte moderno': 'moderno', 'universidad del cine': 'fuc', 'hasta trilce': 'trilce', 'cine helios': 'helios', helios: 'helios' },
+  gratis: ['museodelcine', 'moderno', 'fuc', 'york']
+}];
+async function festival(F) {
+  const t = texto(await bajar(F.url)).replace(/–\n/g, '– '), out = []; let dia = null, ult = [];
+  const ficha = s => {
+    s = s.trim(); const musica = /Con música en vivo/i.test(s); s = s.replace(/\.?\s*Con música en vivo\.?/i, '');
+    const c = s.match(/^((?:.*?\)|[^.]*(?:Ga\.[^.]*)?!?))\.\s+(.+)$/) || [, s, ''];
+    let titulo = c[1], orig = null; const o = titulo.match(/^(.*?)\s*\(([^)]+)\)$/); if (o) [, titulo, orig] = o;
+    const x = c[2].split(',').map(v => v.trim()), dur = c[2].match(/(\d+)\s*(?:min|')/), anio = c[2].match(/\b((?:18|19|20)\d\d)(?:\/\d\d)?\b/);
+    const formato = x.length > 1 && !/min|'/.test(x.at(-1)) ? x.at(-1) : null;
+    const ia = x.findIndex(v => /^(\d{4}|\d+ min|\d+')/.test(v)), pre = ia < 0 ? [] : x.slice(0, ia);
+    return { peli: { titulo, orig, dir: pre.length > 1 ? pre.slice(0, -1).join(', ') : null, pais: pre.at(-1), anio: anio ? +anio[1] : 0, dur: dur ? +dur[1] : 0 }, formato, musica };
+  };
+  for (const l of t.split('\n')) {
+    let m = l.match(/^(?:Lunes|Martes|Miércoles|Jueves|Viernes|Sábado|Domingo) (\d{1,2}) de (\p{L}+)$/u);
+    if (m) { dia = fecha(m[1], MESES.indexOf(m[2]) + 1, F.anio); ult = []; continue; }
+    if (/^TAGS/.test(l)) break; if (!dia) continue;
+    m = l.match(/^(\d\d:\d\d) hs \/ (.+?) –\s*(.+)$/);
+    if (m) {
+      const F1 = ficha(m[3]); ult = [];
+      for (const s of m[2].split(/ y \d\d:\d\d hs \/ /)) { const c = F.sedes[s.trim().toLowerCase()]; if (!c) { console.warn('Sede desconocida:', s); continue; } const e = { cine: c, ...F1, f: dia, h: m[1], ciclo: F.ciclo, info: F.url, gratis: F.gratis.includes(c) || undefined }; ult.push(e); out.push(e); }
+    } else if (ult.length && /min/.test(l)) { const x = ficha(l); if (x.peli.dur > 3 * ult[0].peli.dur) for (const e of ult) { const c = { ...e.peli }; Object.assign(e, { formato: x.formato, peli: x.peli }); x.peli = c; }
+      for (const e of ult) e.junto = [...(e.junto || []), [x.peli.titulo, x.peli.dir, x.peli.anio, x.peli.dur].filter(Boolean).join(' · ').replace(/(\d+)$/, '$1 min')]; if (x.musica) for (const e of ult) e.musica = true; }
+  }
+  if (!out.length) throw new Error('no se pudo leer la grilla');
+  return out;
+}
+
+/* ---------- Limpieza ---------- */
+const arreglos = await leer('arreglos.json', {}), previo = await leer('cartelera.json', { funciones: [], pelis: {}, fuentes: {} });
+const MENOR = new Set('a al ante con contra de del desde e el en entre la las lo los mi para por que se sin su un una y o u tu'.split(' '));
+const oracion = s => s && s === s.toUpperCase() && /[A-ZÁÉÍÓÚÑ]{3}/.test(s) ? s.toLowerCase().replace(/(^|[.:¿¡]\s*|\s-\s)(\p{L})/gu, (m, a, b) => a + b.toUpperCase()) : s;
+const nombres = s => s && s === s.toUpperCase() ? s.toLowerCase().replace(/\p{L}+/gu, (w, i) => i && MENOR.has(w) ? w : w[0].toUpperCase() + w.slice(1)) : s;
+const limpio = s => { s = s && String(s).trim(); return s && !/^[.\-\s]*$/.test(s) ? s : null; };
+function normal(p) {
+  const a0 = arreglos[clave(p.titulo)] || {};
+  const q = { titulo: oracion(limpio(p.titulo)), orig: limpio(p.orig), dir: nombres(limpio(p.dir)), pais: nombres(limpio(p.pais))?.replace('Argenina', 'Argentina').replace(/ - /g, ', ').replace(/^argentina$/, 'Argentina').replace(/\//g, ' y ').replace(/ +/g, ' '), anio: p.anio || null, dur: p.dur || null, genero: limpio(p.genero), clasif: limpio(p.clasif), poster: p.poster, trailer: p.trailer, ...a0 };
+  return Object.fromEntries(Object.entries(q).filter(([, v]) => v));
+}
+
+const geo = await leer('geo.json', {}), mapa = await leer('mapa.json', null);
+const cines = await leer('cines.json'), pelis = {}, funciones = [], fuentes = {}, vistas = new Set();
+const enVentana = e => e.f >= hoy && e.f <= hasta && e.h;
+function sumar(e, cine) {
+  const p = normal(e.peli), id = arreglos[clave(e.peli.titulo)]?.id || clave(p.titulo), k = [cine, id, e.f, e.h].join('|');
+  pelis[id] = { ...p, ...Object.fromEntries(Object.entries(pelis[id] || {}).filter(([, v]) => v)) };
+  if (vistas.has(k)) return; vistas.add(k);
+  const { peli, cine: _, ...r } = e;
+  funciones.push(Object.fromEntries(Object.entries({ c: cine, p: id, ...r }).filter(([, v]) => v !== undefined && v !== null && v !== false)));
+}
+const tareas = [...Object.entries(FUENTES).map(([id, fn]) => [id, fn, id]), ...FESTIVALES.filter(F => F.hasta >= hoy).map(F => [F.id, () => festival(F), null])];
+await Promise.all(tareas.map(async ([id, fn, cine]) => {
+  try {
+    const r = await fn(), v = r.filter(enVentana); v.forEach(e => { sumar(e, cine || e.cine); });
+    funciones.forEach(x => { if (!x.src && (cine ? x.c === cine : x.ciclo === FESTIVALES.find(F => F.id === id).ciclo)) x.src = id; });
+    const ult = r.map(e => e.f).sort().at(-1);
+    fuentes[id] = { ok: true, funciones: v.length, hasta: v.length ? v.map(e => e.f).sort().at(-1) : null, ultimaPublicada: ult || null, revisado: new Date().toISOString(), ...(r.aviso ? { aviso: r.aviso } : {}) };
+  } catch (e) {
+    // Si una fuente falla se conserva lo último que se había leído, y la página lo avisa.
+    const v = previo.funciones.filter(x => x.src === id && x.f >= hoy);
+    for (const x of v) { pelis[x.p] ??= previo.pelis[x.p]; funciones.push(x); }
+    fuentes[id] = { ...previo.fuentes[id], ok: false, error: e.message, funciones: v.length };
+  }
+}));
+funciones.sort((a, b) => (a.f + a.h).localeCompare(b.f + b.h) || a.c.localeCompare(b.c));
+if (!funciones.length) { console.error('No se obtuvo ninguna función: se conserva la cartelera anterior.', fuentes); process.exit(1); }
+const usadas = new Set(funciones.map(x => x.p));
+for (const k in pelis) if (!usadas.has(k)) delete pelis[k];
+await writeFile(D('cartelera.json'), JSON.stringify({ generado: new Date().toISOString(), desde: hoy, hasta, fuentes, pelis, funciones }, null, 1));
+const web = { generado: new Date().toISOString(), desde: hoy, hasta, fuentes: Object.fromEntries(Object.entries(fuentes).map(([k, v]) => [k, { ok: v.ok, n: v.funciones, hasta: v.hasta, aviso: v.aviso, revisado: v.revisado }])), pelis, funciones, cines: cines.map(c => ({ ...c, ...(geo[c.id] || {}) })), mapa };
+await writeFile(D('cartelera.js'), 'window.DATOS=' + JSON.stringify(web).replace(/</g, '\\u003c') + ';\n');
+const nuevas = [...usadas].filter(k => !pelis[k].frase); if (nuevas.length) console.log('Sin frase propia (se puede sumar en datos/arreglos.json):', nuevas.join(', '));
+console.table(Object.fromEntries(Object.entries(fuentes).map(([k, v]) => [k, { ok: v.ok, funciones: v.funciones, hasta: v.hasta, nota: v.error || v.aviso || '' }])));
+console.log(`${funciones.length} funciones, ${usadas.size} películas, del ${hoy} al ${hasta}`);
