@@ -14,7 +14,7 @@ const sumaDias = (f, n) => { const d = dd(f); d.setUTCDate(d.getUTCDate() + n); 
 const fmt = (f, o) => new Intl.DateTimeFormat('es-AR', { timeZone: 'UTC', ...o }).format(dd(f));
 const mins = (f, h) => dd(f) / 6e4 + +h.slice(0, 2) * 60 + +h.slice(3);
 const HOY = reloj().f, ahora = () => { const r = reloj(); return mins(r.f, r.h); };
-const rel = f => f === HOY ? 'Hoy' : f === sumaDias(HOY, 1) ? 'Mañana' : null;
+const rel = f => f === HOY ? 'Hoy' : null;
 const diaLargo = f => { const s = fmt(f, { weekday: 'long', day: 'numeric', month: 'long' }).replace(',', ''); return s[0].toUpperCase() + s.slice(1); };
 const diaCorto = f => rel(f) || fmt(f, { weekday: 'short', day: 'numeric', month: 'numeric' }).replace(',', '');
 
