@@ -111,3 +111,4 @@ header{background:var(--brillo);border-bottom:1px solid var(--linea);box-shadow:
 @media(max-width:640px){#sonido{width:34px;margin:0 -8px 0 -8px}}
 .otras{gap:10px;align-items:center;margin-top:14px}.otras button{min-height:44px;padding:4px 18px 0;border:1.5px solid var(--linea);border-radius:22px;color:var(--tinta);text-decoration:none;transition:color .2s,border-color .25s,transform .25s var(--suave)}.otras button:hover{border-color:var(--ambar)}.otras button:active{transform:scale(.96)}.otras button span{color:var(--ambar);margin-left:3px}.otras .lb{margin-left:12px}
 @media(max-width:640px){.otras .lb{flex-basis:100%;justify-content:center;margin:0}}
+@media(max-width:640px){#detalle .cines li{flex-direction:column;align-items:center;text-align:center}#detalle .cines li>div{width:100%}#detalle .horas{justify-content:center}}
