@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-29T17:00:58.091Z",
+ "generado": "2026-12-29T17:01:43.953Z",
  "desde": "2026-12-29",
  "hasta": "2027-01-29",
  "fuentes": {
@@ -8,28 +8,14 @@
    "funciones": 0,
    "hasta": null,
    "ultimaPublicada": "2027-03-05",
-   "revisado": "2026-12-29T17:00:49.381Z"
-  },
-  "trilce": {
-   "ok": true,
-   "funciones": 6,
-   "hasta": "2027-01-27",
-   "ultimaPublicada": "2027-01-27",
-   "revisado": "2026-12-29T17:00:50.027Z"
+   "revisado": "2026-12-29T17:01:35.711Z"
   },
   "amorina": {
    "ok": true,
    "funciones": 2,
    "hasta": "2026-12-31",
    "ultimaPublicada": "2026-12-31",
-   "revisado": "2026-12-29T17:00:50.126Z"
-  },
-  "mado": {
-   "ok": true,
-   "funciones": 61,
-   "hasta": "2027-01-24",
-   "ultimaPublicada": "2027-01-24",
-   "revisado": "2026-12-29T17:00:50.201Z"
+   "revisado": "2026-12-29T17:01:35.913Z"
   },
   "lugones": {
    "ok": false,
@@ -40,12 +26,19 @@
    "aviso": "Nos reencontramos con más cine en febrero de 2027",
    "error": "complejoteatral.gob.ar: HTTP 403"
   },
-  "lucida": {
+  "trilce": {
    "ok": true,
-   "funciones": 1,
-   "hasta": "2027-01-16",
-   "ultimaPublicada": "2027-01-16",
-   "revisado": "2026-12-29T17:00:50.344Z"
+   "funciones": 6,
+   "hasta": "2027-01-27",
+   "ultimaPublicada": "2027-01-27",
+   "revisado": "2026-12-29T17:01:36.251Z"
+  },
+  "mado": {
+   "ok": true,
+   "funciones": 61,
+   "hasta": "2027-01-24",
+   "ultimaPublicada": "2027-01-24",
+   "revisado": "2026-12-29T17:01:36.471Z"
   },
   "cc25": {
    "ok": false,
@@ -55,51 +48,52 @@
    "revisado": "2026-12-29T15:39:09.204Z",
    "error": "cc25.org: HTTP 403"
   },
-  "caligari": {
+  "lucida": {
    "ok": true,
-   "funciones": 21,
-   "hasta": "2027-01-29",
-   "ultimaPublicada": "2027-02-03",
-   "revisado": "2026-12-29T17:00:51.173Z"
-  },
-  "gaumont": {
-   "ok": true,
-   "funciones": 93,
-   "hasta": "2027-01-06",
-   "ultimaPublicada": "2027-01-06",
-   "revisado": "2026-12-29T17:00:51.316Z"
-  },
-  "cosmos": {
-   "ok": true,
-   "funciones": 16,
-   "hasta": "2026-12-30",
-   "ultimaPublicada": "2026-12-30",
-   "revisado": "2026-12-29T17:00:51.396Z"
+   "funciones": 1,
+   "hasta": "2027-01-16",
+   "ultimaPublicada": "2027-01-16",
+   "revisado": "2026-12-29T17:01:37.166Z"
   },
   "arthaus": {
    "ok": true,
    "funciones": 0,
    "hasta": null,
    "ultimaPublicada": "2026-12-05",
-   "revisado": "2026-12-29T17:00:51.952Z",
+   "revisado": "2026-12-29T17:01:37.803Z",
    "aviso": "Reabre el 21 de enero"
+  },
+  "cosmos": {
+   "ok": true,
+   "funciones": 16,
+   "hasta": "2026-12-30",
+   "ultimaPublicada": "2026-12-30",
+   "revisado": "2026-12-29T17:01:38.005Z"
+  },
+  "caligari": {
+   "ok": false,
+   "funciones": 21,
+   "hasta": "2027-01-29",
+   "ultimaPublicada": "2027-02-03",
+   "revisado": "2026-12-29T17:00:51.173Z",
+   "error": "caligari.com.ar: fetch failed"
+  },
+  "gaumont": {
+   "ok": true,
+   "funciones": 93,
+   "hasta": "2027-01-06",
+   "ultimaPublicada": "2027-01-06",
+   "revisado": "2026-12-29T17:01:38.643Z"
   },
   "cacodelphia": {
    "ok": true,
    "funciones": 64,
    "hasta": "2027-01-28",
    "ultimaPublicada": "2027-01-30",
-   "revisado": "2026-12-29T17:00:57.814Z"
+   "revisado": "2026-12-29T17:01:43.824Z"
   }
  },
  "pelis": {
-  "pena-sin-cadenas-pelicula-sorpresa": {
-   "titulo": "Peña sin cadenas: película sorpresa",
-   "dir": "Presenta Fernando Martín Peña",
-   "dur": 120,
-   "genero": "Sorpresa",
-   "frase": "Una película en fílmico que nadie sabe cuál es hasta que se apaga la luz."
-  },
   "felicidades": {
    "titulo": "Felicidades",
    "dir": "Lucho Bender",
@@ -120,6 +114,13 @@
    "poster": "posters/el-hilo-fantasma.jpg",
    "frase": "Un modisto obsesivo, una musa que no obedece y un amor servido con hongos.",
    "lb": "phantom-thread"
+  },
+  "pena-sin-cadenas-pelicula-sorpresa": {
+   "titulo": "Peña sin cadenas: película sorpresa",
+   "dir": "Presenta Fernando Martín Peña",
+   "dur": 120,
+   "genero": "Sorpresa",
+   "frase": "Una película en fílmico que nadie sabe cuál es hasta que se apaga la luz."
   },
   "ciudad-de-maria": {
    "titulo": "Ciudad de María",
@@ -656,6 +657,99 @@
    "poster": "https://serv1.evento-simple.com/imagenes/productores/639/eventos/396/286_xl.jpg",
    "frase": "C4 Trío celebra diez años de música venezolana. Función solidaria."
   },
+  "tiempos-de-ilusion": {
+   "titulo": "Tiempos de ilusión",
+   "orig": "Juste une illusion",
+   "dir": "Olivier Nakache y Éric Toledano",
+   "pais": "Francia",
+   "anio": 2026,
+   "dur": 119,
+   "genero": "Comedia",
+   "poster": "posters/tiempos-de-ilusion.jpg",
+   "frase": "Tener trece años en un suburbio de París, en 1985, con toda la música de la época.",
+   "lb": "juste-une-illusion-2026"
+  },
+  "el-gran-arco": {
+   "titulo": "El gran arco",
+   "orig": "L'Inconnu de la Grande Arche",
+   "dir": "Stéphan Demoustier",
+   "pais": "Francia",
+   "anio": 2025,
+   "dur": 107,
+   "genero": "Drama",
+   "poster": "posters/el-gran-arco.jpg",
+   "frase": "Un arquitecto casi desconocido gana el concurso del siglo y tiene que construir el Arco de La Défense."
+  },
+  "la-pequena-hermana": {
+   "titulo": "La pequeña hermana",
+   "orig": "La Petite Dernière",
+   "dir": "Hafsia Herzi",
+   "pais": "Francia",
+   "anio": 2025,
+   "dur": 108,
+   "genero": "Drama",
+   "poster": "posters/la-pequena-hermana.jpg",
+   "frase": "Fátima entra a la universidad y busca cómo hacer convivir la fe, la familia y el deseo.",
+   "lb": "the-little-sister-2025"
+  },
+  "padre-madre-hermana-hermano": {
+   "titulo": "Padre madre hermana hermano",
+   "orig": "Father Mother Sister Brother",
+   "dir": "Jim Jarmusch",
+   "pais": "Estados Unidos",
+   "anio": 2025,
+   "dur": 110,
+   "genero": "Drama",
+   "poster": "posters/padre-madre-hermana-hermano.jpg",
+   "frase": "Tres reencuentros familiares, en tres países, con todo lo que nadie se anima a decir.",
+   "lb": "father-mother-sister-brother"
+  },
+  "el-heroe-de-berlin": {
+   "titulo": "El héroe de Berlín",
+   "orig": "Der Held vom Bahnhof Friedrichstraße",
+   "dir": "Wolfgang Becker y Achim von Borries",
+   "pais": "Alemania",
+   "anio": 2025,
+   "genero": "Comedia",
+   "poster": "posters/el-heroe-de-berlin.jpg",
+   "frase": "Un dueño de videoclub se vuelve héroe nacional por una hazaña que no fue tan así.",
+   "lb": "der-held-vom-bahnhof-friedrichstrae"
+  },
+  "la-cena": {
+   "titulo": "La cena",
+   "dir": "Manuel Gómez Pereira",
+   "pais": "España",
+   "anio": 2025,
+   "dur": 106,
+   "genero": "Comedia",
+   "poster": "https://cosmos.uba.ar/uploads/36e4939d0c032a1cd7726f88f3f86fc3.jpg",
+   "frase": "Franco quiere festejar en el Palace, y en la cocina los republicanos preparan una fuga.",
+   "lb": "the-dinner-2025"
+  },
+  "cronicas-de-un-affair": {
+   "titulo": "Crónicas de un affair",
+   "orig": "Chronique d'une liaison passagère",
+   "dir": "Emmanuel Mouret",
+   "pais": "Francia",
+   "anio": 2022,
+   "dur": 100,
+   "genero": "Romance",
+   "poster": "posters/cronicas-de-un-affair.jpg",
+   "frase": "Prometieron que era solo una aventura. El problema es lo bien que la pasan.",
+   "lb": "diary-of-a-fleeting-affair"
+  },
+  "los-colores-del-tiempo": {
+   "titulo": "Los colores del tiempo",
+   "orig": "La Venue de l'avenir",
+   "dir": "Cédric Klapisch",
+   "pais": "Francia",
+   "anio": 2025,
+   "dur": 126,
+   "genero": "Comedia",
+   "poster": "posters/los-colores-del-tiempo.jpg",
+   "frase": "Una casa heredada en Normandía abre la puerta al París de los impresionistas.",
+   "lb": "colours-of-time"
+  },
   "intriga-internacional": {
    "titulo": "Intriga internacional",
    "orig": "North by Northwest",
@@ -1048,99 +1142,6 @@
    "clasif": "R-17",
    "poster": "https://firebasestorage.googleapis.com/v0/b/cinexo-lastipas.appspot.com/o/Peliculas%2F372001%2F5272%2Fprimario.png?alt=media",
    "frase": "Una radio de madrugada transmite desde un pueblo donde pasan cosas raras."
-  },
-  "tiempos-de-ilusion": {
-   "titulo": "Tiempos de ilusión",
-   "orig": "Juste une illusion",
-   "dir": "Olivier Nakache y Éric Toledano",
-   "pais": "Francia",
-   "anio": 2026,
-   "dur": 119,
-   "genero": "Comedia",
-   "poster": "posters/tiempos-de-ilusion.jpg",
-   "frase": "Tener trece años en un suburbio de París, en 1985, con toda la música de la época.",
-   "lb": "juste-une-illusion-2026"
-  },
-  "el-gran-arco": {
-   "titulo": "El gran arco",
-   "orig": "L'Inconnu de la Grande Arche",
-   "dir": "Stéphan Demoustier",
-   "pais": "Francia",
-   "anio": 2025,
-   "dur": 107,
-   "genero": "Drama",
-   "poster": "posters/el-gran-arco.jpg",
-   "frase": "Un arquitecto casi desconocido gana el concurso del siglo y tiene que construir el Arco de La Défense."
-  },
-  "la-pequena-hermana": {
-   "titulo": "La pequeña hermana",
-   "orig": "La Petite Dernière",
-   "dir": "Hafsia Herzi",
-   "pais": "Francia",
-   "anio": 2025,
-   "dur": 108,
-   "genero": "Drama",
-   "poster": "posters/la-pequena-hermana.jpg",
-   "frase": "Fátima entra a la universidad y busca cómo hacer convivir la fe, la familia y el deseo.",
-   "lb": "the-little-sister-2025"
-  },
-  "padre-madre-hermana-hermano": {
-   "titulo": "Padre madre hermana hermano",
-   "orig": "Father Mother Sister Brother",
-   "dir": "Jim Jarmusch",
-   "pais": "Estados Unidos",
-   "anio": 2025,
-   "dur": 110,
-   "genero": "Drama",
-   "poster": "posters/padre-madre-hermana-hermano.jpg",
-   "frase": "Tres reencuentros familiares, en tres países, con todo lo que nadie se anima a decir.",
-   "lb": "father-mother-sister-brother"
-  },
-  "el-heroe-de-berlin": {
-   "titulo": "El héroe de Berlín",
-   "orig": "Der Held vom Bahnhof Friedrichstraße",
-   "dir": "Wolfgang Becker y Achim von Borries",
-   "pais": "Alemania",
-   "anio": 2025,
-   "genero": "Comedia",
-   "poster": "posters/el-heroe-de-berlin.jpg",
-   "frase": "Un dueño de videoclub se vuelve héroe nacional por una hazaña que no fue tan así.",
-   "lb": "der-held-vom-bahnhof-friedrichstrae"
-  },
-  "la-cena": {
-   "titulo": "La cena",
-   "dir": "Manuel Gómez Pereira",
-   "pais": "España",
-   "anio": 2025,
-   "dur": 106,
-   "genero": "Comedia",
-   "poster": "https://cosmos.uba.ar/uploads/36e4939d0c032a1cd7726f88f3f86fc3.jpg",
-   "frase": "Franco quiere festejar en el Palace, y en la cocina los republicanos preparan una fuga.",
-   "lb": "the-dinner-2025"
-  },
-  "cronicas-de-un-affair": {
-   "titulo": "Crónicas de un affair",
-   "orig": "Chronique d'une liaison passagère",
-   "dir": "Emmanuel Mouret",
-   "pais": "Francia",
-   "anio": 2022,
-   "dur": 100,
-   "genero": "Romance",
-   "poster": "posters/cronicas-de-un-affair.jpg",
-   "frase": "Prometieron que era solo una aventura. El problema es lo bien que la pasan.",
-   "lb": "diary-of-a-fleeting-affair"
-  },
-  "los-colores-del-tiempo": {
-   "titulo": "Los colores del tiempo",
-   "orig": "La Venue de l'avenir",
-   "dir": "Cédric Klapisch",
-   "pais": "Francia",
-   "anio": 2025,
-   "dur": 126,
-   "genero": "Comedia",
-   "poster": "posters/los-colores-del-tiempo.jpg",
-   "frase": "Una casa heredada en Normandía abre la puerta al París de los impresionistas.",
-   "lb": "colours-of-time"
   },
   "sanguine": {
    "titulo": "Sanguine",
