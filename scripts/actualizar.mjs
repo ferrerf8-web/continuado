@@ -1,6 +1,9 @@
 // Junta la programación desde las fuentes oficiales y escribe datos/cartelera.json
 // Uso: node scripts/actualizar.mjs      (sin dependencias, Node 18+)
-import { readFile, writeFile } from 'node:fs/promises';
+import { readFile, writeFile, readdir, mkdtemp, cp } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 
@@ -14,7 +17,7 @@ const hasta = masDias(hoy, DIAS);
 const diaSem = f => new Date(f + 'T12:00:00Z').getUTCDay();
 
 // El colector se presenta con su nombre y respeta el robots.txt de cada sitio.
-const BOT = `ContinuadoBot/1.0 (cartelera de cines de Buenos Aires${process.env.SITIO ? '; +' + process.env.SITIO : ''})`;
+const BOT = `BrandyBot/1.0 (cartelera de cines de Buenos Aires${process.env.SITIO ? '; +' + process.env.SITIO : ''})`;
 const PEDIDO = () => ({ signal: AbortSignal.timeout(15000), headers: { 'user-agent': BOT, 'accept-language': 'es-AR' } });
 const robots = {};
 function reglas(txt) {
@@ -25,7 +28,7 @@ function reglas(txt) {
     if (k === 'user-agent') { if (!enAgentes) g.push(act = { ag: [], r: [] }); act.ag.push(v.toLowerCase()); enAgentes = true; }
     else { enAgentes = false; if (act && v && (k === 'disallow' || k === 'allow')) act.r.push([k === 'allow', v]); }
   }
-  const mio = g.filter(x => x.ag.includes('continuadobot'));
+  const mio = g.filter(x => x.ag.includes('brandybot'));
   return (mio.length ? mio : g.filter(x => x.ag.includes('*'))).flatMap(x => x.r);
 }
 async function permitido(url) {
@@ -176,6 +179,19 @@ const FUENTES = {
   }
 };
 
+/* ---------- Ciclo que el Gaumont todavía no cargó: la grilla la publica Caligari, que lo organiza ---------- */
+async function hitchcock() {
+  const h = await bajar('https://caligari.com.ar/autores/'), i = h.search(/class="hv-lista"/), out = [];
+  if (i < 0) throw new Error('caligari.com.ar ya no publica la grilla');
+  const lista = h.slice(i, h.indexOf('</ol>', i)), hs = hora(texto(h.slice(i)).match(/Todas las funciones son a las (\d{1,2})(?:[:.]\d\d)?/)?.[1] + ':00') || '19:00';
+  for (const m of lista.matchAll(/hv-dia">([^<]+)<\/span><span class="hv-peli">([^<]+)<small>(\d{4})<\/small>([\s\S]*?)<\/span><span class="hv-min">(\d+)/g)) {
+    const [, d, mes] = texto(m[1]).match(/(\d{1,2}) (\p{L}{3})/u) || []; if (!d) continue;
+    out.push({ cine: 'gaumont', peli: { titulo: texto(m[2]), dir: 'Alfred Hitchcock', pais: 'Estados Unidos', anio: +m[3], dur: +m[5] }, f: fechaCerca(d, MESES.findIndex(x => x.startsWith(mes.toLowerCase())) + 1), h: hs, ciclo: 'Hitchcock de verano', info: 'https://caligari.com.ar/autores/', pronto: true });
+  }
+  if (!out.length) throw new Error('no se pudo leer la grilla');
+  return out;
+}
+
 /* ---------- Festivales con grilla publicada en una nota ---------- */
 const FESTIVALES = [{
   id: 'mado', ciclo: 'MADO 2027', hasta: '2027-01-24', anio: 2027,
@@ -231,11 +247,12 @@ function sumar(e, cine) {
   const { peli, cine: _, ...r } = e;
   funciones.push(Object.fromEntries(Object.entries({ c: cine, p: id, ...r }).filter(([, v]) => v !== undefined && v !== null && v !== false)));
 }
-const tareas = [...Object.entries(FUENTES).map(([id, fn]) => [id, fn, id]), ...FESTIVALES.filter(F => F.hasta >= hoy).map(F => [F.id, () => festival(F), null])];
+const tareas = [...Object.entries(FUENTES).map(([id, fn]) => [id, fn, id]), ...FESTIVALES.filter(F => F.hasta >= hoy).map(F => [F.id, () => festival(F), null]), ...(hoy <= '2027-02-03' ? [['caligari', hitchcock, null]] : [])];
+const CICLO = { mado: 'MADO 2027', caligari: 'Hitchcock de verano' };
 await Promise.all(tareas.map(async ([id, fn, cine]) => {
   try {
     const r = await fn(), v = r.filter(enVentana); v.forEach(e => { sumar(e, cine || e.cine); });
-    funciones.forEach(x => { if (!x.src && (cine ? x.c === cine : x.ciclo === FESTIVALES.find(F => F.id === id).ciclo)) x.src = id; });
+    funciones.forEach(x => { if (!x.src && (cine ? x.c === cine : x.ciclo === CICLO[id])) x.src = id; });
     const ult = r.map(e => e.f).sort().at(-1);
     fuentes[id] = { ok: true, funciones: v.length, hasta: v.length ? v.map(e => e.f).sort().at(-1) : null, ultimaPublicada: ult || null, revisado: new Date().toISOString(), ...(r.aviso ? { aviso: r.aviso } : {}) };
   } catch (e) {
@@ -245,10 +262,16 @@ await Promise.all(tareas.map(async ([id, fn, cine]) => {
     fuentes[id] = { ...previo.fuentes[id], ok: false, error: e.message, funciones: v.length };
   }
 }));
+// Cuando el Gaumont ponga el ciclo a la venta, queda su función, que trae el link de compra.
+for (let i = funciones.length; i--;) if (funciones[i].pronto && funciones.some(x => !x.pronto && x.c === funciones[i].c && x.p === funciones[i].p && x.f === funciones[i].f)) funciones.splice(i, 1);
 funciones.sort((a, b) => (a.f + a.h).localeCompare(b.f + b.h) || a.c.localeCompare(b.c));
 if (!funciones.length) { console.error('No se obtuvo ninguna función: se conserva la cartelera anterior.', fuentes); process.exit(1); }
 const usadas = new Set(funciones.map(x => x.p));
 for (const k in pelis) if (!usadas.has(k)) delete pelis[k];
+// posters.tar trae los pósters en un solo paquete; un archivo suelto en posters/ le gana.
+if (existsSync(path.join(RAIZ, 'posters.tar'))) { const t = await mkdtemp(path.join(tmpdir(), 'posters-')); execFileSync('tar', ['-xf', path.join(RAIZ, 'posters.tar'), '-C', t]); await cp(path.join(t, 'posters'), path.join(RAIZ, 'posters'), { recursive: true, force: false }); }
+// Los pósters originales guardados en posters/ tienen prioridad sobre el que manda la sala.
+for (const f of await readdir(path.join(RAIZ, 'posters')).catch(() => [])) { const k = f.replace(/\.jpg$/, ''); if (pelis[k]) pelis[k].poster = 'posters/' + f; }
 await writeFile(D('cartelera.json'), JSON.stringify({ generado: new Date().toISOString(), desde: hoy, hasta, fuentes, pelis, funciones }, null, 1));
 const web = { generado: new Date().toISOString(), desde: hoy, hasta, fuentes: Object.fromEntries(Object.entries(fuentes).map(([k, v]) => [k, { ok: v.ok, n: v.funciones, hasta: v.hasta, aviso: v.aviso, revisado: v.revisado }])), pelis, funciones, cines: cines.map(c => ({ ...c, ...(geo[c.id] || {}) })), mapa };
 await writeFile(D('cartelera.js'), 'window.DATOS=' + JSON.stringify(web).replace(/</g, '\\u003c') + ';\n');
