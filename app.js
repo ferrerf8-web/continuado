@@ -164,15 +164,13 @@ function marcar(caja) {
   m.style.width = w + 'px'; m.style.transform = `translateX(${x}px)`; if (primera) { m.offsetWidth; m.style.transition = ''; }
   return b;
 }
-// El arco del día elegido se cierra en un carrete, rueda hasta el día nuevo y se vuelve a abrir.
-const CARRETE = '<span class="arco"></span><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22.0" cy="9.5" r="5.2"/><circle cx="33.9" cy="18.1" r="5.2"/><circle cx="29.3" cy="32.1" r="5.2"/><circle cx="14.7" cy="32.1" r="5.2"/><circle cx="10.1" cy="18.1" r="5.2"/><circle cx="22" cy="22" r="2.6"/></svg>';
+// La cápsula del día elegido se cierra en un carrete, rueda hasta el día nuevo y se vuelve a abrir.
+const CARRETE = '<svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22.0" cy="9.5" r="5.2"/><circle cx="33.9" cy="18.1" r="5.2"/><circle cx="29.3" cy="32.1" r="5.2"/><circle cx="14.7" cy="32.1" r="5.2"/><circle cx="10.1" cy="18.1" r="5.2"/><circle cx="22" cy="22" r="2.6"/></svg>';
 function rodar(m, x1, w1) {
-  const c = getComputedStyle(m), w0 = parseFloat(c.width), x0 = new DOMMatrix(c.transform).e, D = 44, a = x0 + (w0 - D) / 2, z = x1 + (w1 - D) / 2;
-  const [arco, rueda] = m.children, o = { duration: 640 + Math.min(420, Math.abs(z - a) * .6) }, giro = (z - a) / (D / 2), suave = 'cubic-bezier(.45,0,.3,1)', t = 'translateX(';
-  for (const e of [m, arco, rueda]) e.getAnimations().forEach(k => k.cancel());
+  const c = getComputedStyle(m), w0 = parseFloat(c.width), x0 = new DOMMatrix(c.transform).e, D = 32, a = x0 + (w0 - D) / 2, z = x1 + (w1 - D) / 2;
+  const rueda = m.lastElementChild, o = { duration: 640 + Math.min(420, Math.abs(z - a) * .6) }, giro = (z - a) / (D / 2), suave = 'cubic-bezier(.45,0,.3,1)', t = 'translateX(';
+  for (const e of [m, rueda]) e.getAnimations().forEach(k => k.cancel());
   m.animate([{ width: w0 + 'px', transform: `${t}${x0}px)`, easing: 'ease-in' }, { width: D + 'px', transform: `${t}${a}px)`, offset: .22, easing: suave }, { width: D + 'px', transform: `${t}${z}px)`, offset: .78, easing: 'cubic-bezier(.2,.8,.2,1)' }, { width: w1 + 'px', transform: `${t}${x1}px)` }], o);
-  const abierto = w => ({ height: '56px', borderRadius: `${w / 2}px ${w / 2}px 4px 4px` }), cerrado = { height: D + 'px', borderRadius: '22px 22px 22px 22px' };
-  arco.animate([abierto(w0), { ...cerrado, offset: .22 }, { ...cerrado, offset: .78 }, abierto(w1)], o);
   rueda.animate([{ opacity: 0, transform: 'rotate(0rad)' }, { opacity: 1, transform: 'rotate(0rad)', offset: .22, easing: suave }, { opacity: 1, transform: `rotate(${giro}rad)`, offset: .78 }, { opacity: 0, transform: `rotate(${giro}rad)` }], o);
 }
 let diasPuestos = '';
@@ -262,10 +260,11 @@ const todo = () => { filtro = 'todo'; ponerSede(''); };
 const SEDES = [['', 'Todas las sedes'], ...[...new Set(vigentes().map(x => x.c))].map(c => [c, cine[c].nombre]).sort((a, b) => a[1].localeCompare(b[1], 'es'))];
 $('sedes').innerHTML = SEDES.map(([k, t]) => `<button type="button" data-sede="${esc(k)}" aria-pressed="${!k}">${esc(t)}</button>`).join('');
 function ponerSede(k) {
-  const t = $('sede').firstElementChild, n = SEDES.find(x => x[0] === k)?.[1]; sede = k;
+  const t = $('sede').firstElementChild, n = !k && innerWidth < 640 ? 'Sedes' : SEDES.find(x => x[0] === k)?.[1]; sede = k;
   for (const b of $('sedes').children) b.setAttribute('aria-pressed', b.dataset.sede === k);
   if (t.textContent !== n) { t.textContent = n; entrar([t]); }
 }
+ponerSede('');
 function menu(v) { const a = $('sede').getAttribute('aria-expanded') === 'true'; if (a === v) return; $('sede').setAttribute('aria-expanded', v); $('sede-caja').classList.toggle('abre', v); if (v) { entrar([...$('sedes').children]); $('sedes').querySelector('[aria-pressed=true]').focus({ preventScroll: true }); } }
 $('sede').onclick = () => menu($('sede').getAttribute('aria-expanded') !== 'true');
 document.addEventListener('pointerdown', e => { if (!e.target.closest('#sede-caja')) menu(false); });
