@@ -1,0 +1,709 @@
+{
+ "gaumont": {
+  "lat": -34.609036,
+  "lon": -58.38959,
+  "barrio": "San Nicolas",
+  "subte": [
+   [
+    "A",
+    "Saenz Peña",
+    260
+   ],
+   [
+    "B",
+    "Callao - Maestro Alfredo Bravo",
+    571
+   ],
+   [
+    "C",
+    "Av. De Mayo",
+    821
+   ]
+  ],
+  "tren": [],
+  "colectivos": [
+   "7",
+   "8",
+   "12",
+   "37",
+   "50",
+   "56",
+   "60",
+   "64",
+   "86",
+   "98",
+   "102",
+   "105",
+   "150",
+   "151"
+  ]
+ },
+ "cosmos": {
+  "lat": -34.604597,
+  "lon": -58.396104,
+  "barrio": "Balvanera",
+  "subte": [
+   [
+    "B",
+    "Pasteur - Amia",
+    309
+   ],
+   [
+    "D",
+    "Facultad De Medicina",
+    564
+   ],
+   [
+    "A",
+    "Pasco",
+    600
+   ]
+  ],
+  "tren": [
+   [
+    "Sarmiento",
+    "Estación Once",
+    1163
+   ]
+  ],
+  "colectivos": [
+   "12",
+   "24",
+   "26",
+   "60",
+   "115",
+   "124",
+   "146",
+   "180"
+  ]
+ },
+ "moderno": {
+  "lat": -34.621892,
+  "lon": -58.370727,
+  "barrio": "San Telmo",
+  "subte": [
+   [
+    "C",
+    "San Juan",
+    842
+   ],
+   [
+    "E",
+    "Independencia - Beata Mama Antula",
+    1083
+   ],
+   [
+    "A",
+    "Plaza De Mayo",
+    1455
+   ]
+  ],
+  "tren": [
+   [
+    "Roca",
+    "Constitución",
+    1195
+   ]
+  ],
+  "colectivos": [
+   "8",
+   "22",
+   "24",
+   "29",
+   "33",
+   "53",
+   "61",
+   "64",
+   "74",
+   "86",
+   "93",
+   "126",
+   "129",
+   "130",
+   "143",
+   "152",
+   "195"
+  ]
+ },
+ "amorina": {
+  "lat": -34.571239,
+  "lon": -58.490443,
+  "barrio": "Villa Urquiza",
+  "subte": [
+   [
+    "B",
+    "Juan Manuel De Rosas - Villa Urquiza",
+    505
+   ]
+  ],
+  "tren": [
+   [
+    "Mitre",
+    "General Urquiza",
+    455
+   ]
+  ],
+  "colectivos": [
+   "71",
+   "107",
+   "127",
+   "140",
+   "169",
+   "176"
+  ]
+ },
+ "arthaus": {
+  "lat": -34.606742,
+  "lon": -58.372926,
+  "barrio": "San Nicolas",
+  "subte": [
+   [
+    "D",
+    "Catedral",
+    151
+   ],
+   [
+    "A",
+    "Peru",
+    237
+   ],
+   [
+    "E",
+    "Bolivar",
+    287
+   ]
+  ],
+  "tren": [],
+  "colectivos": [
+   "7",
+   "8",
+   "22",
+   "24",
+   "28",
+   "29",
+   "50",
+   "56",
+   "64",
+   "86",
+   "91",
+   "103",
+   "105",
+   "111",
+   "126",
+   "146"
+  ]
+ },
+ "lorca": {
+  "lat": -34.604107,
+  "lon": -58.386975,
+  "barrio": "San Nicolas",
+  "subte": [
+   [
+    "B",
+    "Uruguay",
+    30
+   ],
+   [
+    "D",
+    "Tribunales - Teatro Colón",
+    326
+   ],
+   [
+    "A",
+    "Saenz Peña",
+    590
+   ]
+  ],
+  "tren": [],
+  "colectivos": [
+   "8",
+   "24",
+   "26",
+   "29",
+   "50",
+   "97",
+   "102",
+   "106",
+   "109",
+   "111",
+   "115",
+   "140",
+   "146",
+   "180"
+  ]
+ },
+ "malba": {
+  "lat": -34.577246,
+  "lon": -58.40377,
+  "barrio": "Palermo",
+  "subte": [
+   [
+    "H",
+    "Las Heras",
+    1284
+   ],
+   [
+    "D",
+    "Bulnes",
+    1403
+   ]
+  ],
+  "tren": [
+   [
+    "Belgrano Norte",
+    "Saldías",
+    440
+   ]
+  ],
+  "colectivos": [
+   "67",
+   "102",
+   "130"
+  ]
+ },
+ "lucida": {
+  "lat": -34.541185,
+  "lon": -58.474214,
+  "barrio": "Saavedra",
+  "subte": [
+   [
+    "D",
+    "Congreso De Tucuman",
+    1939
+   ]
+  ],
+  "tren": [
+   [
+    "Belgrano Norte",
+    "Aristóbulo del Valle",
+    532
+   ]
+  ],
+  "colectivos": [
+   "19",
+   "21",
+   "57",
+   "59",
+   "60",
+   "68",
+   "71",
+   "130",
+   "133",
+   "151",
+   "152",
+   "161",
+   "168",
+   "184",
+   "194"
+  ]
+ },
+ "lugones": {
+  "lat": -34.604241,
+  "lon": -58.388642,
+  "barrio": "San Nicolas",
+  "subte": [
+   [
+    "B",
+    "Uruguay",
+    124
+   ],
+   [
+    "D",
+    "Tribunales - Teatro Colón",
+    435
+   ],
+   [
+    "A",
+    "Saenz Peña",
+    600
+   ]
+  ],
+  "tren": [],
+  "colectivos": [
+   "8",
+   "24",
+   "26",
+   "37",
+   "50",
+   "102",
+   "106",
+   "109",
+   "115",
+   "146",
+   "150",
+   "180"
+  ]
+ },
+ "museodelcine": {
+  "lat": -34.629607,
+  "lon": -58.356989,
+  "barrio": "La Boca",
+  "subte": [
+   [
+    "C",
+    "Constitucion",
+    2248
+   ]
+  ],
+  "tren": [],
+  "colectivos": [
+   "8",
+   "20",
+   "25",
+   "130",
+   "168",
+   "eBUS"
+  ]
+ },
+ "cc25": {
+  "lat": -34.576177,
+  "lon": -58.483568,
+  "barrio": "Villa Urquiza",
+  "subte": [
+   [
+    "B",
+    "Echeverría - Mártires Palotinos",
+    295
+   ]
+  ],
+  "tren": [
+   [
+    "Mitre",
+    "General Urquiza",
+    424
+   ]
+  ],
+  "colectivos": [
+   "71",
+   "114",
+   "127",
+   "133",
+   "140",
+   "176"
+  ]
+ },
+ "fuc": {
+  "lat": -34.617841,
+  "lon": -58.370642,
+  "barrio": "San Telmo",
+  "subte": [
+   [
+    "E",
+    "Belgrano",
+    844
+   ],
+   [
+    "C",
+    "Independencia",
+    873
+   ],
+   [
+    "A",
+    "Plaza De Mayo",
+    1005
+   ]
+  ],
+  "tren": [],
+  "colectivos": [
+   "2",
+   "8",
+   "24",
+   "29",
+   "33",
+   "61",
+   "62",
+   "64",
+   "74",
+   "86",
+   "93",
+   "126",
+   "129",
+   "130",
+   "143",
+   "152",
+   "159",
+   "195"
+  ]
+ },
+ "usina": {
+  "lat": -34.628692,
+  "lon": -58.356101,
+  "barrio": "La Boca",
+  "subte": [
+   [
+    "C",
+    "San Juan",
+    2306
+   ]
+  ],
+  "tren": [],
+  "colectivos": [
+   "8",
+   "20",
+   "25",
+   "130",
+   "eBUS"
+  ]
+ },
+ "trilce": {
+  "lat": -34.61303,
+  "lon": -58.416477,
+  "barrio": "Almagro",
+  "subte": [
+   [
+    "A",
+    "Loria",
+    277
+   ],
+   [
+    "H",
+    "Once - 30 De Diciembre",
+    1058
+   ],
+   [
+    "B",
+    "Carlos Gardel",
+    1085
+   ]
+  ],
+  "tren": [
+   [
+    "Sarmiento",
+    "Estación Once",
+    931
+   ]
+  ],
+  "colectivos": [
+   "2",
+   "8",
+   "19",
+   "57",
+   "86",
+   "88",
+   "103",
+   "105",
+   "115",
+   "127",
+   "128",
+   "132",
+   "151",
+   "160",
+   "164",
+   "180"
+  ]
+ },
+ "bicentenario": {
+  "lat": -34.597653,
+  "lon": -58.394671,
+  "barrio": "Recoleta",
+  "subte": [
+   [
+    "D",
+    "Callao",
+    262
+   ],
+   [
+    "B",
+    "Callao - Maestro Alfredo Bravo",
+    783
+   ],
+   [
+    "H",
+    "Santa Fe - Carlos Jauregui",
+    789
+   ]
+  ],
+  "tren": [],
+  "colectivos": [
+   "12",
+   "29",
+   "37",
+   "39",
+   "60",
+   "101",
+   "106",
+   "109",
+   "111",
+   "124",
+   "132",
+   "140",
+   "150",
+   "152"
+  ]
+ },
+ "palacio": {
+  "lat": -34.604238,
+  "lon": -58.369377,
+  "barrio": "San Nicolas",
+  "subte": [
+   [
+    "B",
+    "Leandro N. Alem",
+    148
+   ],
+   [
+    "E",
+    "Correo Central",
+    166
+   ],
+   [
+    "A",
+    "Plaza De Mayo",
+    529
+   ]
+  ],
+  "tren": [],
+  "colectivos": [
+   "4",
+   "7",
+   "8",
+   "20",
+   "22",
+   "28",
+   "33",
+   "50",
+   "56",
+   "61",
+   "62",
+   "68",
+   "74",
+   "91",
+   "93",
+   "105",
+   "106",
+   "109",
+   "126",
+   "129",
+   "130",
+   "140",
+   "143",
+   "146",
+   "152",
+   "159",
+   "180"
+  ]
+ },
+ "borges": {
+  "lat": -34.599801,
+  "lon": -58.374699,
+  "barrio": "San Nicolas",
+  "subte": [
+   [
+    "C",
+    "Lavalle",
+    385
+   ],
+   [
+    "B",
+    "Florida",
+    390
+   ],
+   [
+    "E",
+    "Catalinas",
+    449
+   ]
+  ],
+  "tren": [
+   [
+    "Mitre",
+    "Retiro",
+    1000
+   ]
+  ],
+  "colectivos": [
+   "8",
+   "9",
+   "26",
+   "45",
+   "106",
+   "109",
+   "115",
+   "132",
+   "140",
+   "eBUS"
+  ]
+ },
+ "ccc": {
+  "lat": -34.60415,
+  "lon": -58.388541,
+  "barrio": "San Nicolas",
+  "subte": [
+   [
+    "B",
+    "Uruguay",
+    114
+   ],
+   [
+    "D",
+    "Tribunales - Teatro Colón",
+    422
+   ],
+   [
+    "A",
+    "Saenz Peña",
+    607
+   ]
+  ],
+  "tren": [],
+  "colectivos": [
+   "8",
+   "24",
+   "26",
+   "37",
+   "50",
+   "102",
+   "106",
+   "109",
+   "115",
+   "146",
+   "150",
+   "180"
+  ]
+ },
+ "cacodelphia": {
+  "lat": -34.603156,
+  "lon": -58.382882,
+  "barrio": "San Nicolas",
+  "subte": [
+   [
+    "B",
+    "C. Pellegrini",
+    205
+   ],
+   [
+    "D",
+    "9 De Julio",
+    243
+   ],
+   [
+    "C",
+    "Diagonal Norte",
+    359
+   ]
+  ],
+  "tren": [],
+  "colectivos": [
+   "8",
+   "10",
+   "17",
+   "24",
+   "26",
+   "29",
+   "39",
+   "45",
+   "50",
+   "59",
+   "70",
+   "97",
+   "100",
+   "106",
+   "109",
+   "111",
+   "129",
+   "140",
+   "146",
+   "180"
+  ]
+ }
+}

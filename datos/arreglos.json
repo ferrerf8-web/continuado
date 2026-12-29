@@ -1,0 +1,514 @@
+{
+ "felicidades": {
+  "titulo": "Felicidades",
+  "dir": "Lucho Bender",
+  "pais": "Argentina",
+  "anio": 2000,
+  "genero": "Comedia",
+  "frase": "Una Nochebuena porteña en la que a todos les sale todo mal."
+ },
+ "phantom-thread": {
+  "titulo": "El hilo fantasma",
+  "dir": "Paul Thomas Anderson",
+  "pais": "Estados Unidos",
+  "anio": 2017,
+  "genero": "Drama",
+  "frase": "Un modisto obsesivo, una musa que no obedece y un amor servido con hongos.",
+  "orig": "Phantom Thread"
+ },
+ "tiempos-de-ilusion": {
+  "genero": "Comedia",
+  "frase": "Tener trece años en un suburbio de París, en 1985, con toda la música de la época."
+ },
+ "el-gran-arco": {
+  "genero": "Drama",
+  "frase": "Un arquitecto casi desconocido gana el concurso del siglo y tiene que construir el Arco de La Défense."
+ },
+ "la-pequena-hermana": {
+  "genero": "Drama",
+  "frase": "Fátima entra a la universidad y busca cómo hacer convivir la fe, la familia y el deseo."
+ },
+ "padre-madre-hermana-hermano": {
+  "dir": "Jim Jarmusch",
+  "genero": "Drama",
+  "frase": "Tres reencuentros familiares, en tres países, con todo lo que nadie se anima a decir."
+ },
+ "el-heroe-de-berlin": {
+  "genero": "Comedia",
+  "frase": "Un dueño de videoclub se vuelve héroe nacional por una hazaña que no fue tan así."
+ },
+ "la-cena": {
+  "genero": "Comedia",
+  "frase": "Franco quiere festejar en el Palace, y en la cocina los republicanos preparan una fuga."
+ },
+ "cronicas-de-un-affair": {
+  "genero": "Romance",
+  "frase": "Prometieron que era solo una aventura. El problema es lo bien que la pasan."
+ },
+ "los-colores-del-tiempo": {
+  "genero": "Comedia",
+  "frase": "Una casa heredada en Normandía abre la puerta al París de los impresionistas."
+ },
+ "ciudad-de-maria": {
+  "genero": "Documental",
+  "frase": "San Nicolás, una fábrica en crisis y una aparición de la Virgen que cambia la ciudad."
+ },
+ "los-demonios": {
+  "genero": "Clásico de culto",
+  "frase": "Monjas poseídas, poder y escándalo: la película más prohibida de Ken Russell, restaurada."
+ },
+ "la-fuerza-del-mal": {
+  "genero": "Film noir",
+  "frase": "Un abogado, su hermano y la lotería clandestina en el noir más político de Hollywood."
+ },
+ "bajo-dos-banderas": {
+  "genero": "Rescate",
+  "frase": "Rescate rioplatense proyectado en 16 mm."
+ },
+ "las-pistas-lanhoyij-nmitaxanaxac": {
+  "titulo": "Las pistas · Lanhoyij · Nmitaxanaxac",
+  "genero": "Experimental"
+ },
+ "sofia-y-la-educacion-sexual": {
+  "genero": "Drama",
+  "frase": "Una rareza portuguesa filmada al filo de la Revolución de los Claveles."
+ },
+ "ciudadano-peligroso-vida-y-epoca-de-abraham-polonsky": {
+  "titulo": "Ciudadano peligroso: vida y época de Abraham Polonsky",
+  "genero": "Documental",
+  "frase": "Retrato del director que Hollywood puso en la lista negra. En MALBA la presentan junto a Eddie Muller."
+ },
+ "the-argyle-secrets": {
+  "dir": "Cy Endfield",
+  "genero": "Film noir",
+  "frase": "Un periodista detrás de un documento por el que todos están dispuestos a matar."
+ },
+ "la-mujer-de-todos": {
+  "genero": "Cine marginal",
+  "frase": "Helena Ignez arrasa con todo en una comedia salvaje del cine marginal brasileño."
+ },
+ "conversacion-con-eddie-muller": {
+  "genero": "Charla",
+  "frase": "El fundador de la Film Noir Foundation habla de su rescate del cine negro argentino."
+ },
+ "taller-de-cine-minero": {
+  "titulo": "Taller de Cine Minero: un cine a ras de tierra",
+  "dir": "Varios directores",
+  "genero": "Documental",
+  "frase": "Películas hechas por mineros de Potosí en 1983."
+ },
+ "programa-horacio-vallereggio": {
+  "dir": "Horacio Vallereggio",
+  "genero": "Experimental",
+  "frase": "Super 8 argentino para ver en el museo."
+ },
+ "iracema-una-transa-amazonica": {
+  "genero": "Drama",
+  "frase": "La Transamazónica avanza sobre la selva, y una chica viaja en la cabina de un camión."
+ },
+ "oxido-de-hierro-rescates-del-idac": {
+  "genero": "Rescate"
+ },
+ "la-bestia-humana": {
+  "genero": "Policial",
+  "frase": "Zola en clave de noir argentino, en una reconstrucción digital hecha por MADO."
+ },
+ "muchacha-con-jacintos": {
+  "genero": "Misterio",
+  "frase": "Una mujer aparece muerta y sus vecinos rearman su vida. Un clásico secreto sueco."
+ },
+ "asesinatos-anunciados": {
+  "genero": "Clásico de culto",
+  "frase": "Un guionista escribe crímenes que después suceden, en un Hollywood expresionista."
+ },
+ "programa-sinde-filipe": {
+  "genero": "Rescate"
+ },
+ "programa-len-lye": {
+  "dir": "Len Lye",
+  "genero": "Animación",
+  "frase": "Color y ritmo pintados directamente sobre la película."
+ },
+ "copacabana-mon-amour": {
+  "genero": "Cine marginal",
+  "frase": "Calor, delirio y rebeldía en Copacabana, con música de Gilberto Gil."
+ },
+ "senda-sin-culpa": {
+  "genero": "Melodrama",
+  "frase": "Melodrama mexicano en copia de 35 mm."
+ },
+ "en-alas-de-papel": {
+  "genero": "Romance",
+  "frase": "Un fotógrafo, una bailarina y la modernidad eslovena de los sesenta."
+ },
+ "teverdad-orfila": {
+  "dir": "Manuel Antín",
+  "genero": "Rescate",
+  "frase": "Un Manuel Antín casi invisible, de vuelta en pantalla."
+ },
+ "filomena-marturano": {
+  "genero": "Melodrama",
+  "frase": "Tita Merello es Filomena. En 35 mm."
+ },
+ "casamiento-en-buenos-aires": {
+  "genero": "Comedia musical",
+  "frase": "Niní Marshall en estado de gracia, en 35 mm."
+ },
+ "turbion": {
+  "genero": "Drama",
+  "frase": "Versión completa de una película argentina de 1938, en 16 mm."
+ },
+ "hollywood-studios": {
+  "genero": "Cine mudo"
+ },
+ "los-desesperados": {
+  "genero": "Drama histórico",
+  "frase": "Una llanura, prisioneros y un poder sin cara: el gran Jancsó."
+ },
+ "del-sabado-al-domingo": {
+  "genero": "Romance",
+  "frase": "Una noche en Praga, dos dactilógrafas y la llegada del sonido."
+ },
+ "los-ojos-azules-de-yonta": {
+  "genero": "Drama",
+  "frase": "Amor y desencanto en la Guinea-Bisáu de después de la independencia."
+ },
+ "la-mesa-llena-films-de-la-filmoteca-narcisa-hirsch": {
+  "genero": "Experimental",
+  "frase": "La comunidad del cine experimental argentino alrededor de Narcisa Hirsch."
+ },
+ "el-cine-de-las-escuelas-de-cine": {
+  "genero": "Cortos",
+  "frase": "Los primeros cortos salidos de las escuelas de cine argentinas."
+ },
+ "athens-ga": {
+  "titulo": "Athens, Ga.: Inside/Out",
+  "dir": "Tony Gayton",
+  "genero": "Documental musical",
+  "frase": "R.E.M., The B-52's y el pueblo que inventó una escena. Con el productor Bill Cody."
+ },
+ "el-trueno-entre-las-hojas": {
+  "genero": "Clásico argentino",
+  "frase": "El debut de Isabel Sarli con Armando Bó, en 35 mm."
+ },
+ "una-tarde-en-uncipar": {
+  "genero": "Cortos",
+  "frase": "Super 8 amateur argentino, proyectado en Super 8."
+ },
+ "hay-unos-tipos-abajo": {
+  "genero": "Suspenso",
+  "frase": "Mundial 78: un hombre ve un auto estacionado enfrente de su casa y no puede dejar de mirar."
+ },
+ "pasion-lejana": {
+  "genero": "Drama"
+ },
+ "un-casco-alla-un-casco-aca": {
+  "genero": "Comedia",
+  "frase": "Chytilová, la de Las margaritas, filma a tres amigos cuando la fiesta se corta."
+ },
+ "buster-and-billie": {
+  "genero": "Drama",
+  "frase": "Amor adolescente y violencia en la Georgia de los años cuarenta."
+ },
+ "documentales-musicales-de-la-universidad-de-yale": {
+  "dir": "Varios directores",
+  "pais": "Estados Unidos",
+  "anio": 1979,
+  "genero": "Documental musical"
+ },
+ "la-buena-vida": {
+  "genero": "Drama"
+ },
+ "espantapajaros-en-un-huerto-de-pepinos": {
+  "genero": "Musical queer",
+  "frase": "Holly Woodlawn, estrella de Warhol, busca la fama en un musical de bajo presupuesto."
+ },
+ "mesa-en-busca-de-arauco-radal": {
+  "titulo": "En busca de Arauco Radal",
+  "genero": "Charla",
+  "frase": "Mesa sobre un pionero olvidado del cine mudo argentino."
+ },
+ "un-instante-cualquiera-animacion-peruana": {
+  "genero": "Animación",
+  "frase": "Cortos animados peruanos realizados entre 1972 y 1992."
+ },
+ "cien-anos-de-sergio-bravo": {
+  "dir": "Sergio Bravo",
+  "genero": "Documental",
+  "frase": "Homenaje al documentalista chileno en su centenario."
+ },
+ "el-cine-en-casa-edison-home-kinetoscope": {
+  "genero": "Cine mudo",
+  "frase": "Un formato hogareño de 22 mm que casi nadie vio, con música en vivo."
+ },
+ "pasiones-tragicas": {
+  "genero": "Cine mudo",
+  "frase": "Melodrama francés de 1923 con música en vivo."
+ },
+ "nuevediario": {
+  "genero": "Documental",
+  "frase": "Estreno mundial de la película ganadora de MADO Convoca, hecha con material de archivo."
+ },
+ "esposas-imprudentes": {
+  "genero": "Cine mudo",
+  "frase": "Stroheim, un falso conde y Montecarlo reconstruida entera. Con música en vivo."
+ },
+ "el-corazon-de-los-andes": {
+  "titulo": "El corazón de los Andes",
+  "genero": "Cine mudo"
+ },
+ "paseos-sin-rumbo-entre-generos-fotografia-y-cine-de-vanguardia-checos": {
+  "genero": "Experimental"
+ },
+ "wildwood-nj": {
+  "genero": "Documental",
+  "frase": "Un verano de chicas, playa y parque de diversiones en la costa de Nueva Jersey."
+ },
+ "el-topo": {
+  "genero": "Ciencia ficción",
+  "frase": "La primera película de Ildikó Enyedi, la directora de En cuerpo y alma."
+ },
+ "el-amor": {
+  "titulo": "El amor (primera parte)",
+  "genero": "Romance",
+  "frase": "Una pareja, del flechazo a la separación, filmada por cuatro directores."
+ },
+ "amanecer": {
+  "titulo": "Amanecer",
+  "dir": "F. W. Murnau",
+  "pais": "Estados Unidos",
+  "anio": 1927,
+  "genero": "Cine mudo",
+  "frase": "Cien años de una de las películas más hermosas del mundo, restaurada y con música en vivo."
+ },
+ "la-10-de-c4-todos-por-venezuela": {
+  "titulo": "La 10 de C4",
+  "dir": "Hernán Jabes",
+  "pais": "Venezuela",
+  "anio": 2015,
+  "genero": "Documental musical",
+  "frase": "C4 Trío celebra diez años de música venezolana. Función solidaria."
+ },
+ "pena-sin-cadenas-pelicula-sorpresa": {
+  "titulo": "Peña sin cadenas: película sorpresa",
+  "dir": "Presenta Fernando Martín Peña",
+  "genero": "Sorpresa",
+  "frase": "Una película en fílmico que nadie sabe cuál es hasta que se apaga la luz."
+ },
+ "pinocho-sin-cuerdas": {
+  "anio": 2026,
+  "genero": "Terror",
+  "frase": "El muñeco quiere ser un nene de verdad y va a conseguir las partes que le faltan."
+ },
+ "el-ultimo-viaje-a-china": {
+  "titulo": "El último viaje a China",
+  "anio": 2024,
+  "genero": "Documental",
+  "frase": "Soledad Silveyra visita a Carlos Perciavalle para recordar juntos a China Zorrilla."
+ },
+ "prince": {
+  "anio": 2026,
+  "genero": "Comedia",
+  "frase": "Un mayordomo hereda la obligación de cuidar al perro, y con él, la casa."
+ },
+ "recen-por-mi-la-historia-de-francisco": {
+  "titulo": "Recen por mí: la historia de Francisco",
+  "anio": 2025,
+  "genero": "Documental",
+  "frase": "La vida del papa Francisco contada desde su trabajo con los más pobres."
+ },
+ "escritor": {
+  "titulo": "Escritor",
+  "dir": "Paula de Luque",
+  "anio": 2025,
+  "genero": "Drama",
+  "frase": "«Hay un fusilado que vive»: Rodolfo Walsh investiga lo que va a ser Operación Masacre."
+ },
+ "la-navidad-de-la-familia-garcia": {
+  "titulo": "La Navidad de la familia García",
+  "dir": "Samir Bitar y Pablo Bustos Sack",
+  "anio": 2026,
+  "genero": "Comedia",
+  "frase": "Mabel no suelta las cenizas del marido, y la familia decide intervenir en Navidad."
+ },
+ "yendo": {
+  "anio": 2026,
+  "genero": "Comedia",
+  "frase": "Siete argentinos pasan las fiestas en Madrid. Nada sale como estaba planeado."
+ },
+ "el-agua-nunca-dolio": {
+  "titulo": "El agua nunca dolió",
+  "anio": 2026,
+  "genero": "Drama",
+  "frase": "Juana tiene nueve años, es 2001 y está internada en un hospital donde falta todo."
+ },
+ "la-casa": {
+  "anio": 2026,
+  "genero": "Suspenso",
+  "frase": "Hugo vende su casa con la condición de vivir ahí hasta morir. Los compradores tienen apuro."
+ },
+ "canelones": {
+  "pais": "Argentina",
+  "anio": 2026,
+  "genero": "Comedia negra",
+  "frase": "El secuestro de la madre de Hernán Casciari, según una venganza que esperó veintiocho años."
+ },
+ "bichos-del-mar": {
+  "anio": 2026,
+  "genero": "Documental",
+  "frase": "Veinte días en un barco científico, mirando el fondo del mar argentino por primera vez."
+ },
+ "una-cancion-para-mi-tierra": {
+  "titulo": "Una canción para mi tierra",
+  "genero": "Documental"
+ },
+ "festival-caligari-diciembre-2026-citizen-kane": {
+  "titulo": "El ciudadano",
+  "dir": "Orson Welles",
+  "pais": "Estados Unidos",
+  "anio": 1941,
+  "genero": "Clásico",
+  "frase": "«Rosebud»: el Festival Caligari proyecta la obra maestra de Welles.",
+  "orig": "Citizen Kane"
+ },
+ "hangar-rojo": {
+  "pais": "Chile y Argentina",
+  "anio": 2026,
+  "genero": "Suspenso",
+  "frase": "Santiago, 11 de septiembre de 1973: un capitán recibe la orden de convertir su escuela en una cárcel."
+ },
+ "el-partido": {
+  "titulo": "El partido",
+  "dir": "Juan Cabral y Santiago Franco",
+  "anio": 2026,
+  "genero": "Documental",
+  "frase": "Argentina-Inglaterra del 86, con los jugadores de los dos equipos en la misma pantalla."
+ },
+ "caballo-salvaje-nueve": {
+  "dir": "Martin McDonagh",
+  "pais": "Reino Unido",
+  "anio": 2026,
+  "genero": "Comedia negra",
+  "frase": "Dos agentes de la CIA esperan en la Isla de Pascua lo que está por pasar en Chile.",
+  "dur": 118
+ },
+ "los-vencedores": {
+  "anio": 2026,
+  "genero": "Documental",
+  "frase": "Un director argentino viaja a Malvinas y se hace amigo de quien no esperaba."
+ },
+ "rocambole": {
+  "titulo": "Rocambole",
+  "dir": "Marcia Paradiso y Matías González",
+  "pais": "Argentina",
+  "genero": "Documental",
+  "frase": "El artista que le puso imagen a los Redondos."
+ },
+ "hijo-mayor": {
+  "anio": 2025,
+  "genero": "Drama"
+ },
+ "la-frecuencia-kirlian": {
+  "titulo": "La frecuencia Kirlian",
+  "genero": "Terror",
+  "frase": "Una radio de madrugada transmite desde un pueblo donde pasan cosas raras."
+ },
+ "sanguine": {
+  "dir": "Marion Le Corroller",
+  "pais": "Francia",
+  "anio": 2026,
+  "genero": "Terror",
+  "frase": "Una residente de guardia descubre que lo que enferma a sus pacientes también la alcanza. Ganó Sitges."
+ },
+ "historias-extraordinarias": {
+  "titulo": "Historias extraordinarias",
+  "dir": "Mariano Llinás",
+  "pais": "Argentina",
+  "anio": 2008,
+  "genero": "Aventura",
+  "frase": "Tres hombres, la provincia de Buenos Aires y cuatro horas de aventuras encadenadas."
+ },
+ "la-flor-parte-1": {
+  "titulo": "La flor, parte 1",
+  "dir": "Mariano Llinás",
+  "pais": "Argentina",
+  "anio": 2018,
+  "genero": "Aventura",
+  "frase": "Cuatro actrices, seis historias, catorce horas: acá empieza todo."
+ },
+ "la-flor-parte-2": {
+  "titulo": "La flor, parte 2",
+  "dir": "Mariano Llinás",
+  "pais": "Argentina",
+  "anio": 2018,
+  "genero": "Aventura",
+  "frase": "Espías, frío y guerra fría: el corazón de la película más larga del cine argentino."
+ },
+ "la-flor-parte-3": {
+  "titulo": "La flor, parte 3",
+  "dir": "Mariano Llinás",
+  "pais": "Argentina",
+  "anio": 2018,
+  "genero": "Aventura",
+  "frase": "El final de la odisea de Llinás."
+ },
+ "cobarde": {
+  "dir": "Lukas Dhont",
+  "pais": "Bélgica",
+  "anio": 2026,
+  "genero": "Drama",
+  "frase": "Dos soldados encuentran amor y teatro en medio de las trincheras."
+ },
+ "el-ser-querido": {
+  "dir": "Rodrigo Sorogoyen",
+  "pais": "España",
+  "anio": 2026,
+  "genero": "Drama",
+  "frase": "Un director legendario le ofrece un papel a la hija que abandonó. Con Javier Bardem."
+ },
+ "duna-parte-tres": {
+  "titulo": "Duna: parte tres",
+  "dir": "Denis Villeneuve",
+  "pais": "Estados Unidos",
+  "anio": 2026,
+  "genero": "Ciencia ficción",
+  "frase": "Paul Atreides ya es emperador, y ahora tiene que vivir con eso."
+ },
+ "puedes-verlo-todo": {
+  "dir": "Nathan Fielder y Lance Oppenheim",
+  "pais": "Estados Unidos",
+  "anio": 2026,
+  "genero": "Documental",
+  "frase": "Elizabeth Holmes abre la puerta de su casa a las cámaras un mes antes de ir presa."
+ },
+ "minotauro": {
+  "dir": "Andréi Zviáguintsev",
+  "pais": "Francia",
+  "anio": 2026,
+  "genero": "Drama",
+  "frase": "Un empresario ruso pierde el control de su matrimonio, de su empresa y de su país."
+ },
+ "biografia-de-jorge-luis-borges": {
+  "titulo": "Biografía de Jorge Luis Borges",
+  "dir": "Mariano Llinás",
+  "pais": "Argentina",
+  "anio": 2026,
+  "genero": "Documental",
+  "frase": "Cinco horas dentro de la cabeza, los papeles y las calles de Borges."
+ },
+ "tierra-de-mi-padre": {
+  "dir": "Paweł Pawlikowski",
+  "pais": "Polonia",
+  "anio": 2026,
+  "genero": "Drama",
+  "frase": "Thomas Mann y su hija Erika cruzan en auto una Alemania partida en dos."
+ },
+ "la-odisea": {
+  "titulo": "La Odisea",
+  "dir": "Christopher Nolan",
+  "pais": "Reino Unido",
+  "anio": 2026,
+  "genero": "Épica",
+  "frase": "Odiseo quiere volver a casa. Los dioses tienen otros planes."
+ }
+}

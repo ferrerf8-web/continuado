@@ -1,0 +1,3392 @@
+{
+ "generado": "2026-12-29T15:39:16.835Z",
+ "desde": "2026-12-29",
+ "hasta": "2027-01-29",
+ "fuentes": {
+  "malba": {
+   "ok": true,
+   "funciones": 0,
+   "hasta": null,
+   "ultimaPublicada": "2027-03-05",
+   "revisado": "2026-12-29T15:39:07.966Z"
+  },
+  "arthaus": {
+   "ok": true,
+   "funciones": 0,
+   "hasta": null,
+   "ultimaPublicada": "2026-12-05",
+   "revisado": "2026-12-29T15:39:07.988Z",
+   "aviso": "Reabre el 21 de enero"
+  },
+  "amorina": {
+   "ok": true,
+   "funciones": 2,
+   "hasta": "2026-12-31",
+   "ultimaPublicada": "2026-12-31",
+   "revisado": "2026-12-29T15:39:08.049Z"
+  },
+  "cosmos": {
+   "ok": true,
+   "funciones": 16,
+   "hasta": "2026-12-30",
+   "ultimaPublicada": "2026-12-30",
+   "revisado": "2026-12-29T15:39:08.108Z"
+  },
+  "lugones": {
+   "ok": true,
+   "funciones": 0,
+   "hasta": null,
+   "ultimaPublicada": null,
+   "revisado": "2026-12-29T15:39:08.547Z",
+   "aviso": "Nos reencontramos con más cine en febrero de 2027"
+  },
+  "lucida": {
+   "ok": true,
+   "funciones": 1,
+   "hasta": "2027-01-16",
+   "ultimaPublicada": "2027-01-16",
+   "revisado": "2026-12-29T15:39:08.684Z"
+  },
+  "cc25": {
+   "ok": true,
+   "funciones": 0,
+   "hasta": null,
+   "ultimaPublicada": null,
+   "revisado": "2026-12-29T15:39:09.204Z"
+  },
+  "trilce": {
+   "ok": true,
+   "funciones": 6,
+   "hasta": "2027-01-27",
+   "ultimaPublicada": "2027-01-27",
+   "revisado": "2026-12-29T15:39:09.248Z"
+  },
+  "mado": {
+   "ok": true,
+   "funciones": 61,
+   "hasta": "2027-01-24",
+   "ultimaPublicada": "2027-01-24",
+   "revisado": "2026-12-29T15:39:09.406Z"
+  },
+  "gaumont": {
+   "ok": true,
+   "funciones": 93,
+   "hasta": "2027-01-06",
+   "ultimaPublicada": "2027-01-06",
+   "revisado": "2026-12-29T15:39:12.217Z"
+  },
+  "cacodelphia": {
+   "ok": true,
+   "funciones": 64,
+   "hasta": "2027-01-28",
+   "ultimaPublicada": "2027-01-30",
+   "revisado": "2026-12-29T15:39:16.821Z"
+  }
+ },
+ "pelis": {
+  "felicidades": {
+   "titulo": "Felicidades",
+   "dir": "Lucho Bender",
+   "pais": "Argentina",
+   "anio": 2000,
+   "genero": "Comedia",
+   "poster": "https://www.amorina.club/assets/posters/diciembre-2026/felicidades-poster.webp",
+   "frase": "Una Nochebuena porteña en la que a todos les sale todo mal."
+  },
+  "el-hilo-fantasma": {
+   "titulo": "El hilo fantasma",
+   "orig": "Phantom Thread",
+   "dir": "Paul Thomas Anderson",
+   "pais": "Estados Unidos",
+   "anio": 2017,
+   "genero": "Drama",
+   "poster": "https://www.amorina.club/assets/posters/diciembre-2026/phantom-thread-poster.webp",
+   "frase": "Un modisto obsesivo, una musa que no obedece y un amor servido con hongos."
+  },
+  "tiempos-de-ilusion": {
+   "titulo": "Tiempos de ilusión",
+   "dir": "Olivier Nakache y Éric Toledano",
+   "pais": "Francia",
+   "anio": 2026,
+   "dur": 119,
+   "genero": "Comedia",
+   "poster": "https://cosmos.uba.ar/uploads/854bc0f16e2b89c65956cef5bcc8ed11.jpg",
+   "frase": "Tener trece años en un suburbio de París, en 1985, con toda la música de la época."
+  },
+  "el-gran-arco": {
+   "titulo": "El gran arco",
+   "dir": "Stéphan Demoustier",
+   "pais": "Francia",
+   "anio": 2025,
+   "dur": 107,
+   "genero": "Drama",
+   "poster": "https://cosmos.uba.ar/uploads/6e70f7659f08422b8b6bc19a8de04492.jpg",
+   "frase": "Un arquitecto casi desconocido gana el concurso del siglo y tiene que construir el Arco de La Défense."
+  },
+  "la-pequena-hermana": {
+   "titulo": "La pequeña hermana",
+   "dir": "Hafsia Herzi",
+   "pais": "Francia",
+   "anio": 2025,
+   "dur": 108,
+   "genero": "Drama",
+   "poster": "https://cosmos.uba.ar/uploads/ed8c421dc0b12a0d0ad85ea72e46a071.jpg",
+   "frase": "Fátima entra a la universidad y busca cómo hacer convivir la fe, la familia y el deseo."
+  },
+  "padre-madre-hermana-hermano": {
+   "titulo": "Padre madre hermana hermano",
+   "dir": "Jim Jarmusch",
+   "pais": "Estados Unidos",
+   "anio": 2025,
+   "dur": 110,
+   "genero": "Drama",
+   "poster": "https://cosmos.uba.ar/uploads/32b2ebff8125d30072b7a364d096ba1c.jpg",
+   "frase": "Tres reencuentros familiares, en tres países, con todo lo que nadie se anima a decir."
+  },
+  "el-heroe-de-berlin": {
+   "titulo": "El héroe de Berlín",
+   "dir": "Wolfgang Becker y Achim von Borries",
+   "pais": "Alemania",
+   "anio": 2025,
+   "genero": "Comedia",
+   "poster": "https://cosmos.uba.ar/uploads/7aa44bf2b07ed6c6755095da6e441cdc.jpg",
+   "frase": "Un dueño de videoclub se vuelve héroe nacional por una hazaña que no fue tan así."
+  },
+  "la-cena": {
+   "titulo": "La cena",
+   "dir": "Manuel Gómez Pereira",
+   "pais": "España",
+   "anio": 2025,
+   "dur": 106,
+   "genero": "Comedia",
+   "poster": "https://cosmos.uba.ar/uploads/36e4939d0c032a1cd7726f88f3f86fc3.jpg",
+   "frase": "Franco quiere festejar en el Palace, y en la cocina los republicanos preparan una fuga."
+  },
+  "cronicas-de-un-affair": {
+   "titulo": "Crónicas de un affair",
+   "dir": "Emmanuel Mouret",
+   "pais": "Francia",
+   "anio": 2022,
+   "dur": 100,
+   "genero": "Romance",
+   "poster": "https://cosmos.uba.ar/uploads/389cdb169dd8845ae3a0a760a872bc0a.jpg",
+   "frase": "Prometieron que era solo una aventura. El problema es lo bien que la pasan."
+  },
+  "los-colores-del-tiempo": {
+   "titulo": "Los colores del tiempo",
+   "dir": "Cédric Klapisch",
+   "pais": "Francia",
+   "anio": 2025,
+   "dur": 126,
+   "genero": "Comedia",
+   "poster": "https://cosmos.uba.ar/uploads/797d915b9e1384a8fec40c89cbe41cb9.jpg",
+   "frase": "Una casa heredada en Normandía abre la puerta al París de los impresionistas."
+  },
+  "la-10-de-c4": {
+   "titulo": "La 10 de C4",
+   "dir": "Hernán Jabes",
+   "pais": "Venezuela",
+   "anio": 2015,
+   "genero": "Documental musical",
+   "poster": "https://serv1.evento-simple.com/imagenes/productores/639/eventos/396/286_xl.jpg",
+   "frase": "C4 Trío celebra diez años de música venezolana. Función solidaria."
+  },
+  "pena-sin-cadenas-pelicula-sorpresa": {
+   "titulo": "Peña sin cadenas: película sorpresa",
+   "dir": "Presenta Fernando Martín Peña",
+   "dur": 120,
+   "genero": "Sorpresa",
+   "frase": "Una película en fílmico que nadie sabe cuál es hasta que se apaga la luz."
+  },
+  "ciudad-de-maria": {
+   "titulo": "Ciudad de María",
+   "dir": "Enrique Bellande",
+   "pais": "Argentina",
+   "anio": 2001,
+   "dur": 86,
+   "genero": "Documental",
+   "frase": "San Nicolás, una fábrica en crisis y una aparición de la Virgen que cambia la ciudad."
+  },
+  "los-demonios": {
+   "titulo": "Los demonios",
+   "orig": "The Devils",
+   "pais": "Gran Bretaña",
+   "anio": 1971,
+   "dur": 114,
+   "genero": "Clásico de culto",
+   "frase": "Monjas poseídas, poder y escándalo: la película más prohibida de Ken Russell, restaurada.",
+   "dir": "Ken Russell"
+  },
+  "la-fuerza-del-mal": {
+   "titulo": "La fuerza del mal",
+   "orig": "Force of Evil",
+   "dir": "Abraham Polonsky",
+   "pais": "Estados Unidos",
+   "anio": 1949,
+   "dur": 76,
+   "genero": "Film noir",
+   "frase": "Un abogado, su hermano y la lotería clandestina en el noir más político de Hollywood."
+  },
+  "bajo-dos-banderas": {
+   "titulo": "Bajo dos banderas",
+   "dir": "Varios directores",
+   "pais": "Argentina y Uruguay",
+   "dur": 64,
+   "genero": "Rescate",
+   "frase": "Rescate rioplatense proyectado en 16 mm."
+  },
+  "las-pistas-lanhoyij-nmitaxanaxac": {
+   "titulo": "Las pistas · Lanhoyij · Nmitaxanaxac",
+   "dir": "Sebastián Ayerra",
+   "pais": "Argentina",
+   "anio": 2010,
+   "dur": 50,
+   "genero": "Experimental"
+  },
+  "sofia-y-la-educacion-sexual": {
+   "titulo": "Sofía y la educación sexual",
+   "orig": "Soa e a Educação Sexual",
+   "dir": "Eduardo Geada",
+   "pais": "Portugal",
+   "anio": 1974,
+   "dur": 101,
+   "genero": "Drama",
+   "frase": "Una rareza portuguesa filmada al filo de la Revolución de los Claveles."
+  },
+  "ciudadano-peligroso-vida-y-epoca-de-abraham-polonsky": {
+   "titulo": "Ciudadano peligroso: vida y época de Abraham Polonsky",
+   "orig": "Dangerous Citizen – The Life and Times of Abraham Polonsky",
+   "dir": "Steven C. Smith",
+   "pais": "Estados Unidos",
+   "anio": 2026,
+   "dur": 111,
+   "genero": "Documental",
+   "frase": "Retrato del director que Hollywood puso en la lista negra. En MALBA la presentan junto a Eddie Muller."
+  },
+  "the-argyle-secrets": {
+   "titulo": "The Argyle Secrets",
+   "dir": "Cy Endfield",
+   "pais": "Estados Unidos",
+   "anio": 1948,
+   "dur": 64,
+   "genero": "Film noir",
+   "frase": "Un periodista detrás de un documento por el que todos están dispuestos a matar."
+  },
+  "la-mujer-de-todos": {
+   "titulo": "La mujer de todos",
+   "orig": "A Mulher de Todos",
+   "dir": "Rogério Sganzerla",
+   "pais": "Brasil",
+   "anio": 1969,
+   "dur": 93,
+   "genero": "Cine marginal",
+   "frase": "Helena Ignez arrasa con todo en una comedia salvaje del cine marginal brasileño."
+  },
+  "conversacion-con-eddie-muller": {
+   "titulo": "Conversación con Eddie Muller",
+   "genero": "Charla",
+   "frase": "El fundador de la Film Noir Foundation habla de su rescate del cine negro argentino."
+  },
+  "taller-de-cine-minero-un-cine-a-ras-de-tierra": {
+   "titulo": "Taller de Cine Minero: un cine a ras de tierra",
+   "dir": "Varios directores",
+   "pais": "Bolivia",
+   "dur": 78,
+   "genero": "Documental",
+   "frase": "Películas hechas por mineros de Potosí en 1983."
+  },
+  "programa-horacio-vallereggio": {
+   "titulo": "Programa Horacio Vallereggio",
+   "dir": "Horacio Vallereggio",
+   "pais": "Argentina",
+   "dur": 45,
+   "genero": "Experimental",
+   "frase": "Super 8 argentino para ver en el museo."
+  },
+  "iracema-una-transa-amazonica": {
+   "titulo": "Iracema, una transa amazónica",
+   "orig": "Iracema, uma transa amazônica",
+   "dir": "Jorge Bodanzky y Orlando Senna",
+   "pais": "Brasil y Alemania Occidental",
+   "anio": 1975,
+   "dur": 96,
+   "genero": "Drama",
+   "frase": "La Transamazónica avanza sobre la selva, y una chica viaja en la cabina de un camión."
+  },
+  "oxido-de-hierro-rescates-del-idac": {
+   "titulo": "Óxido de hierro – Rescates del IDAC",
+   "dir": "Varios directores",
+   "pais": "Argentina",
+   "dur": 79,
+   "genero": "Rescate"
+  },
+  "la-bestia-humana": {
+   "titulo": "La bestia humana",
+   "dir": "Daniel Tinayre",
+   "pais": "Argentina",
+   "anio": 1954,
+   "dur": 110,
+   "genero": "Policial",
+   "frase": "Zola en clave de noir argentino, en una reconstrucción digital hecha por MADO."
+  },
+  "muchacha-con-jacintos": {
+   "titulo": "Muchacha con jacintos",
+   "orig": "Flicka och hyacinter",
+   "dir": "Hasse Ekman",
+   "pais": "Suecia",
+   "anio": 1950,
+   "dur": 90,
+   "genero": "Misterio",
+   "frase": "Una mujer aparece muerta y sus vecinos rearman su vida. Un clásico secreto sueco."
+  },
+  "asesinatos-anunciados": {
+   "titulo": "Asesinatos anunciados",
+   "orig": "Screamplay",
+   "dir": "Rufus Butler Seder",
+   "pais": "Estados Unidos",
+   "anio": 1984,
+   "dur": 93,
+   "genero": "Clásico de culto",
+   "frase": "Un guionista escribe crímenes que después suceden, en un Hollywood expresionista."
+  },
+  "programa-sinde-filipe": {
+   "titulo": "Programa Sinde Filipe",
+   "pais": "Portugal",
+   "dur": 81,
+   "genero": "Rescate"
+  },
+  "programa-len-lye": {
+   "titulo": "Programa Len Lye",
+   "dir": "Len Lye",
+   "pais": "Nueva Zelanda",
+   "dur": 25,
+   "genero": "Animación",
+   "frase": "Color y ritmo pintados directamente sobre la película."
+  },
+  "copacabana-mon-amour": {
+   "titulo": "Copacabana mon amour",
+   "dir": "Rogério Sganzerla",
+   "pais": "Brasil",
+   "anio": 1970,
+   "dur": 78,
+   "genero": "Cine marginal",
+   "frase": "Calor, delirio y rebeldía en Copacabana, con música de Gilberto Gil."
+  },
+  "senda-sin-culpa": {
+   "titulo": "Senda sin culpa",
+   "orig": "A media luz",
+   "dir": "Antonio Momplet",
+   "pais": "México",
+   "anio": 1947,
+   "dur": 97,
+   "genero": "Melodrama",
+   "frase": "Melodrama mexicano en copia de 35 mm."
+  },
+  "en-alas-de-papel": {
+   "titulo": "En alas de papel",
+   "orig": "Na papirnatih avionih",
+   "dir": "Matjaž Klopčič",
+   "pais": "Yugoslavia",
+   "anio": 1967,
+   "dur": 81,
+   "genero": "Romance",
+   "frase": "Un fotógrafo, una bailarina y la modernidad eslovena de los sesenta."
+  },
+  "teverdad-orfila": {
+   "titulo": "TeVerdad Orfila",
+   "dir": "Manuel Antín",
+   "pais": "Argentina",
+   "anio": 1967,
+   "dur": 75,
+   "genero": "Rescate",
+   "frase": "Un Manuel Antín casi invisible, de vuelta en pantalla."
+  },
+  "filomena-marturano": {
+   "titulo": "Filomena Marturano",
+   "dir": "Luis Mottura",
+   "pais": "Argentina",
+   "anio": 1950,
+   "dur": 85,
+   "genero": "Melodrama",
+   "frase": "Tita Merello es Filomena. En 35 mm."
+  },
+  "casamiento-en-buenos-aires": {
+   "titulo": "Casamiento en Buenos Aires",
+   "dir": "Manuel Romero",
+   "pais": "Argentina",
+   "anio": 1940,
+   "dur": 87,
+   "genero": "Comedia musical",
+   "frase": "Niní Marshall en estado de gracia, en 35 mm."
+  },
+  "turbion": {
+   "titulo": "Turbión",
+   "dir": "Antonio Momplet",
+   "pais": "Argentina",
+   "anio": 1938,
+   "dur": 90,
+   "genero": "Drama",
+   "frase": "Versión completa de una película argentina de 1938, en 16 mm."
+  },
+  "hollywood-studios": {
+   "titulo": "Hollywood Studios",
+   "dir": "Arthur Rogge",
+   "pais": "Brasil",
+   "anio": 1930,
+   "dur": 47,
+   "genero": "Cine mudo"
+  },
+  "los-desesperados": {
+   "titulo": "Los desesperados",
+   "orig": "Szegénylegények",
+   "dir": "Miklós Jancsó",
+   "pais": "Hungría",
+   "anio": 1965,
+   "dur": 87,
+   "genero": "Drama histórico",
+   "frase": "Una llanura, prisioneros y un poder sin cara: el gran Jancsó."
+  },
+  "del-sabado-al-domingo": {
+   "titulo": "Del sábado al domingo",
+   "orig": "Ze soboty na neděli",
+   "dir": "Gustav Machatý",
+   "pais": "República Checa",
+   "anio": 1931,
+   "dur": 69,
+   "genero": "Romance",
+   "frase": "Una noche en Praga, dos dactilógrafas y la llegada del sonido."
+  },
+  "los-ojos-azules-de-yonta": {
+   "titulo": "Los ojos azules de Yonta",
+   "orig": "Udju Azul di Yonta",
+   "dir": "Flora Gomes",
+   "pais": "Guinea-Bissau",
+   "anio": 1992,
+   "dur": 98,
+   "genero": "Drama",
+   "frase": "Amor y desencanto en la Guinea-Bisáu de después de la independencia."
+  },
+  "la-mesa-llena-films-de-la-filmoteca-narcisa-hirsch": {
+   "titulo": "La mesa llena: films de la Filmoteca Narcisa Hirsch",
+   "dir": "Varios directores",
+   "pais": "Argentina",
+   "anio": 2010,
+   "dur": 61,
+   "genero": "Experimental",
+   "frase": "La comunidad del cine experimental argentino alrededor de Narcisa Hirsch."
+  },
+  "el-cine-de-las-escuelas-de-cine": {
+   "titulo": "El cine de las escuelas de cine",
+   "dir": "Varios directores",
+   "pais": "Argentina",
+   "anio": 1960,
+   "dur": 110,
+   "genero": "Cortos",
+   "frase": "Los primeros cortos salidos de las escuelas de cine argentinas."
+  },
+  "athens-ga-inside-out": {
+   "titulo": "Athens, Ga.: Inside/Out",
+   "dir": "Tony Gayton",
+   "pais": "Estados Unidos",
+   "anio": 1987,
+   "dur": 82,
+   "genero": "Documental musical",
+   "frase": "R.E.M., The B-52's y el pueblo que inventó una escena. Con el productor Bill Cody."
+  },
+  "el-trueno-entre-las-hojas": {
+   "titulo": "El trueno entre las hojas",
+   "dir": "Armando Bó",
+   "pais": "Argentina",
+   "anio": 1958,
+   "dur": 95,
+   "genero": "Clásico argentino",
+   "frase": "El debut de Isabel Sarli con Armando Bó, en 35 mm."
+  },
+  "una-tarde-en-uncipar": {
+   "titulo": "Una tarde en UNCIPAR",
+   "dir": "Varios directores",
+   "pais": "Argentina",
+   "dur": 60,
+   "genero": "Cortos",
+   "frase": "Super 8 amateur argentino, proyectado en Super 8."
+  },
+  "hay-unos-tipos-abajo": {
+   "titulo": "Hay unos tipos abajo",
+   "dir": "Rafael Filippelli y Emilio Alfaro",
+   "pais": "Argentina",
+   "anio": 1985,
+   "dur": 92,
+   "genero": "Suspenso",
+   "frase": "Mundial 78: un hombre ve un auto estacionado enfrente de su casa y no puede dejar de mirar."
+  },
+  "pasion-lejana": {
+   "titulo": "Pasión lejana",
+   "dir": "Jesús Garay",
+   "pais": "España",
+   "anio": 1986,
+   "dur": 98,
+   "genero": "Drama"
+  },
+  "un-casco-alla-un-casco-aca": {
+   "titulo": "Un casco allá, un casco acá",
+   "orig": "Kopytem sem, kopytem tam",
+   "dir": "Věra Chytilová",
+   "pais": "Checoslovaquia",
+   "anio": 1988,
+   "dur": 134,
+   "genero": "Comedia",
+   "frase": "Chytilová, la de Las margaritas, filma a tres amigos cuando la fiesta se corta."
+  },
+  "buster-and-billie": {
+   "titulo": "Buster and Billie",
+   "dir": "Daniel Petrie",
+   "pais": "Estados Unidos",
+   "anio": 1974,
+   "dur": 100,
+   "genero": "Drama",
+   "frase": "Amor adolescente y violencia en la Georgia de los años cuarenta."
+  },
+  "documentales-musicales-de-la-universidad-de-yale": {
+   "titulo": "Documentales musicales de la Universidad de Yale",
+   "dir": "Varios directores",
+   "pais": "Estados Unidos",
+   "anio": 1979,
+   "dur": 83,
+   "genero": "Documental musical"
+  },
+  "la-buena-vida": {
+   "titulo": "La buena vida",
+   "dir": "René Mugica",
+   "pais": "Argentina",
+   "anio": 1964,
+   "dur": 85,
+   "genero": "Drama"
+  },
+  "espantapajaros-en-un-huerto-de-pepinos": {
+   "titulo": "Espantapájaros en un huerto de pepinos",
+   "orig": "Scarecrow on a Garden of Cucumbers",
+   "dir": "Robert J. Kaplan",
+   "pais": "Estados Unidos",
+   "anio": 1972,
+   "dur": 82,
+   "genero": "Musical queer",
+   "frase": "Holly Woodlawn, estrella de Warhol, busca la fama en un musical de bajo presupuesto."
+  },
+  "en-busca-de-arauco-radal": {
+   "titulo": "En busca de Arauco Radal",
+   "genero": "Charla",
+   "frase": "Mesa sobre un pionero olvidado del cine mudo argentino."
+  },
+  "un-instante-cualquiera-animacion-peruana": {
+   "titulo": "Un instante cualquiera: animación peruana",
+   "dir": "Varios directores",
+   "pais": "Perú",
+   "dur": 73,
+   "genero": "Animación",
+   "frase": "Cortos animados peruanos realizados entre 1972 y 1992."
+  },
+  "cien-anos-de-sergio-bravo": {
+   "titulo": "Cien años de Sergio Bravo",
+   "dir": "Sergio Bravo",
+   "pais": "Chile",
+   "dur": 60,
+   "genero": "Documental",
+   "frase": "Homenaje al documentalista chileno en su centenario."
+  },
+  "el-cine-en-casa-edison-home-kinetoscope": {
+   "titulo": "El cine en casa: Edison Home Kinetoscope",
+   "dur": 60,
+   "genero": "Cine mudo",
+   "frase": "Un formato hogareño de 22 mm que casi nadie vio, con música en vivo."
+  },
+  "pasiones-tragicas": {
+   "titulo": "Pasiones trágicas",
+   "orig": "La bête traquée",
+   "dir": "Michel Carré y René Le Somptier",
+   "pais": "Francia",
+   "anio": 1923,
+   "dur": 85,
+   "genero": "Cine mudo",
+   "frase": "Melodrama francés de 1923 con música en vivo."
+  },
+  "nuevediario": {
+   "titulo": "Nuevediario",
+   "dir": "Germán Celestino y Monti y Claudio Santisteban",
+   "pais": "Argentina",
+   "anio": 2027,
+   "dur": 77,
+   "genero": "Documental",
+   "frase": "Estreno mundial de la película ganadora de MADO Convoca, hecha con material de archivo."
+  },
+  "esposas-imprudentes": {
+   "titulo": "Esposas imprudentes",
+   "orig": "Foolish Wives",
+   "dir": "Erich von Stroheim",
+   "pais": "Estados Unidos",
+   "anio": 1922,
+   "dur": 147,
+   "genero": "Cine mudo",
+   "frase": "Stroheim, un falso conde y Montecarlo reconstruida entera. Con música en vivo."
+  },
+  "el-corazon-de-los-andes": {
+   "titulo": "El corazón de los Andes",
+   "dir": "Renée Oro",
+   "pais": "Chile",
+   "anio": 1925,
+   "dur": 13,
+   "genero": "Cine mudo"
+  },
+  "paseos-sin-rumbo-entre-generos-fotografia-y-cine-de-vanguardia-checos": {
+   "titulo": "Paseos sin rumbo entre géneros: fotografía y cine de vanguardia checos",
+   "dir": "Varios directores",
+   "pais": "República Checa",
+   "dur": 59,
+   "genero": "Experimental"
+  },
+  "wildwood-nj": {
+   "titulo": "Wildwood, NJ",
+   "dir": "Ruth Leitman y Carol Weaks Cassidy",
+   "pais": "Estados Unidos",
+   "anio": 1994,
+   "dur": 59,
+   "genero": "Documental",
+   "frase": "Un verano de chicas, playa y parque de diversiones en la costa de Nueva Jersey."
+  },
+  "el-topo": {
+   "titulo": "El topo",
+   "orig": "Vakond",
+   "dir": "Ildikó Enyedi",
+   "pais": "Hungría",
+   "anio": 1985,
+   "dur": 74,
+   "genero": "Ciencia ficción",
+   "frase": "La primera película de Ildikó Enyedi, la directora de En cuerpo y alma."
+  },
+  "el-amor-primera-parte": {
+   "titulo": "El amor (primera parte)",
+   "orig": "primera parte",
+   "dir": "Alejandro Fadel, Martín Mauregui, Santiago Mitre y Juan Schnitman",
+   "pais": "Argentina",
+   "anio": 2004,
+   "dur": 102,
+   "genero": "Romance",
+   "frase": "Una pareja, del flechazo a la separación, filmada por cuatro directores."
+  },
+  "amanecer": {
+   "titulo": "Amanecer",
+   "orig": "Sunrise: A Song of Two Humans",
+   "dir": "F. W. Murnau",
+   "pais": "Estados Unidos",
+   "anio": 1927,
+   "dur": 95,
+   "genero": "Cine mudo",
+   "frase": "Cien años de una de las películas más hermosas del mundo, restaurada y con música en vivo."
+  },
+  "pinocho-sin-cuerdas": {
+   "titulo": "Pinocho sin cuerdas",
+   "dir": "Rhys Frake-Waterfield",
+   "pais": "Reino Unido",
+   "anio": 2026,
+   "dur": 82,
+   "genero": "Terror",
+   "clasif": "R-17",
+   "poster": "https://firebasestorage.googleapis.com/v0/b/cinexo-lastipas.appspot.com/o/Peliculas%2F372001%2F6470%2Fprimario.png?alt=media",
+   "frase": "El muñeco quiere ser un nene de verdad y va a conseguir las partes que le faltan."
+  },
+  "el-ultimo-viaje-a-china": {
+   "titulo": "El último viaje a China",
+   "dir": "Alejandro Maci",
+   "pais": "Argentina",
+   "anio": 2024,
+   "dur": 81,
+   "genero": "Documental",
+   "clasif": "G",
+   "poster": "https://firebasestorage.googleapis.com/v0/b/cinexo-lastipas.appspot.com/o/Peliculas%2F372001%2F5285%2Fprimario.png?alt=media",
+   "frase": "Soledad Silveyra visita a Carlos Perciavalle para recordar juntos a China Zorrilla."
+  },
+  "prince": {
+   "titulo": "Prince",
+   "dir": "Federico Borgia",
+   "pais": "Argentina",
+   "anio": 2026,
+   "dur": 94,
+   "genero": "Comedia",
+   "clasif": "R-13",
+   "poster": "https://firebasestorage.googleapis.com/v0/b/cinexo-lastipas.appspot.com/o/Peliculas%2F372001%2F6441%2Fprimario.png?alt=media",
+   "frase": "Un mayordomo hereda la obligación de cuidar al perro, y con él, la casa."
+  },
+  "recen-por-mi-la-historia-de-francisco": {
+   "titulo": "Recen por mí: la historia de Francisco",
+   "dir": "Facundo Bartucci",
+   "pais": "Argentina",
+   "anio": 2025,
+   "dur": 110,
+   "genero": "Documental",
+   "clasif": "G",
+   "poster": "https://firebasestorage.googleapis.com/v0/b/cinexo-lastipas.appspot.com/o/Peliculas%2F372001%2F6422%2Fprimario.png?alt=media",
+   "frase": "La vida del papa Francisco contada desde su trabajo con los más pobres."
+  },
+  "escritor": {
+   "titulo": "Escritor",
+   "dir": "Paula de Luque",
+   "pais": "Argentina",
+   "anio": 2025,
+   "dur": 94,
+   "genero": "Drama",
+   "clasif": "R-13",
+   "poster": "https://firebasestorage.googleapis.com/v0/b/cinexo-lastipas.appspot.com/o/Peliculas%2F372001%2F6468%2Fprimario.png?alt=media",
+   "frase": "«Hay un fusilado que vive»: Rodolfo Walsh investiga lo que va a ser Operación Masacre."
+  },
+  "la-navidad-de-la-familia-garcia": {
+   "titulo": "La Navidad de la familia García",
+   "dir": "Samir Bitar y Pablo Bustos Sack",
+   "pais": "Argentina",
+   "anio": 2026,
+   "dur": 70,
+   "genero": "Comedia",
+   "clasif": "SP",
+   "poster": "https://firebasestorage.googleapis.com/v0/b/cinexo-lastipas.appspot.com/o/Peliculas%2F372001%2F6469%2Fprimario.png?alt=media",
+   "frase": "Mabel no suelta las cenizas del marido, y la familia decide intervenir en Navidad."
+  },
+  "yendo": {
+   "titulo": "Yendo",
+   "dir": "Ezequiel Tronconi",
+   "pais": "Argentina",
+   "anio": 2026,
+   "dur": 82,
+   "genero": "Comedia",
+   "clasif": "SP",
+   "poster": "https://firebasestorage.googleapis.com/v0/b/cinexo-lastipas.appspot.com/o/Peliculas%2F372001%2F6456%2Fprimario.png?alt=media",
+   "frase": "Siete argentinos pasan las fiestas en Madrid. Nada sale como estaba planeado."
+  },
+  "el-agua-nunca-dolio": {
+   "titulo": "El agua nunca dolió",
+   "dir": "Ana Clara Bustelo",
+   "pais": "Argentina, Uruguay, España",
+   "anio": 2026,
+   "dur": 72,
+   "genero": "Drama",
+   "clasif": "G",
+   "poster": "https://firebasestorage.googleapis.com/v0/b/cinexo-lastipas.appspot.com/o/Peliculas%2F372001%2F6455%2Fprimario.png?alt=media",
+   "frase": "Juana tiene nueve años, es 2001 y está internada en un hospital donde falta todo."
+  },
+  "la-casa": {
+   "titulo": "La casa",
+   "anio": 2026,
+   "dur": 108,
+   "genero": "Suspenso",
+   "clasif": "R-13",
+   "poster": "https://firebasestorage.googleapis.com/v0/b/cinexo-lastipas.appspot.com/o/Peliculas%2F372001%2F6347%2Fprimario.png?alt=media",
+   "trailer": "https://www.youtube.com/watch?v=20B0K5FX4kE",
+   "frase": "Hugo vende su casa con la condición de vivir ahí hasta morir. Los compradores tienen apuro.",
+   "dir": "Gustavo Triviño",
+   "pais": "Argentina"
+  },
+  "canelones": {
+   "titulo": "Canelones",
+   "dir": "Christian Basilis, Ana Laura Gussoni",
+   "pais": "Argentina",
+   "anio": 2026,
+   "dur": 92,
+   "genero": "Comedia negra",
+   "clasif": "SP",
+   "poster": "https://firebasestorage.googleapis.com/v0/b/cinexo-lastipas.appspot.com/o/Peliculas%2F372001%2F508%2Fprimario.png?alt=media",
+   "frase": "El secuestro de la madre de Hernán Casciari, según una venganza que esperó veintiocho años."
+  },
+  "bichos-del-mar": {
+   "titulo": "Bichos del mar",
+   "dir": "Francisco Bendomir y Tatiana Lichtensztein",
+   "pais": "Argentina",
+   "anio": 2026,
+   "dur": 81,
+   "genero": "Documental",
+   "clasif": "G",
+   "poster": "https://firebasestorage.googleapis.com/v0/b/cinexo-lastipas.appspot.com/o/Peliculas%2F372001%2F6449%2Fprimario.png?alt=media",
+   "frase": "Veinte días en un barco científico, mirando el fondo del mar argentino por primera vez."
+  },
+  "una-cancion-para-mi-tierra": {
+   "titulo": "Una canción para mi tierra",
+   "dir": "Mauricio Albornoz",
+   "pais": "Argentina",
+   "dur": 96,
+   "genero": "Documental",
+   "clasif": "G",
+   "poster": "https://firebasestorage.googleapis.com/v0/b/cinexo-lastipas.appspot.com/o/Peliculas%2F372001%2F5267%2Fprimario.png?alt=media"
+  },
+  "el-ciudadano": {
+   "titulo": "El ciudadano",
+   "orig": "Citizen Kane",
+   "dir": "Orson Welles",
+   "pais": "Estados Unidos",
+   "anio": 1941,
+   "dur": 119,
+   "genero": "Clásico",
+   "clasif": "R-17",
+   "poster": "https://firebasestorage.googleapis.com/v0/b/cinexo-lastipas.appspot.com/o/Peliculas%2F372001%2F6463%2Fprimario.png?alt=media",
+   "frase": "«Rosebud»: el Festival Caligari proyecta la obra maestra de Welles."
+  },
+  "hangar-rojo": {
+   "titulo": "Hangar rojo",
+   "dir": "Juan Pablo Sallato",
+   "pais": "Chile y Argentina",
+   "anio": 2026,
+   "dur": 82,
+   "genero": "Suspenso",
+   "clasif": "R-13",
+   "poster": "https://firebasestorage.googleapis.com/v0/b/cinexo-lastipas.appspot.com/o/Peliculas%2F372001%2F18%2Fprimario.png?alt=media",
+   "frase": "Santiago, 11 de septiembre de 1973: un capitán recibe la orden de convertir su escuela en una cárcel."
+  },
+  "el-partido": {
+   "titulo": "El partido",
+   "dir": "Juan Cabral y Santiago Franco",
+   "pais": "Argentina",
+   "anio": 2026,
+   "dur": 91,
+   "genero": "Documental",
+   "clasif": "G",
+   "poster": "https://firebasestorage.googleapis.com/v0/b/cinexo-lastipas.appspot.com/o/Peliculas%2F372001%2F435%2Fprimario.png?alt=media",
+   "frase": "Argentina-Inglaterra del 86, con los jugadores de los dos equipos en la misma pantalla."
+  },
+  "caballo-salvaje-nueve": {
+   "titulo": "Caballo salvaje nueve",
+   "dir": "Martin McDonagh",
+   "pais": "Reino Unido",
+   "anio": 2026,
+   "dur": 118,
+   "genero": "Comedia negra",
+   "clasif": "R-17",
+   "poster": "https://firebasestorage.googleapis.com/v0/b/cinexo-lastipas.appspot.com/o/Peliculas%2F372001%2F6467%2Fprimario.png?alt=media",
+   "trailer": "https://www.youtube.com/watch?v=zsbdEFivPgo",
+   "frase": "Dos agentes de la CIA esperan en la Isla de Pascua lo que está por pasar en Chile."
+  },
+  "los-vencedores": {
+   "titulo": "Los vencedores",
+   "dir": "Pablo Aparo",
+   "pais": "Argentina",
+   "anio": 2026,
+   "dur": 100,
+   "genero": "Documental",
+   "clasif": "SP",
+   "poster": "https://firebasestorage.googleapis.com/v0/b/cinexo-lastipas.appspot.com/o/Peliculas%2F372001%2F6437%2Fprimario.png?alt=media",
+   "frase": "Un director argentino viaja a Malvinas y se hace amigo de quien no esperaba."
+  },
+  "rocambole": {
+   "titulo": "Rocambole",
+   "dir": "Marcia Paradiso y Matías González",
+   "pais": "Argentina",
+   "dur": 89,
+   "genero": "Documental",
+   "clasif": "G",
+   "poster": "https://firebasestorage.googleapis.com/v0/b/cinexo-lastipas.appspot.com/o/Peliculas%2F372001%2F520%2Fprimario.png?alt=media",
+   "frase": "El artista que le puso imagen a los Redondos."
+  },
+  "hijo-mayor": {
+   "titulo": "Hijo mayor",
+   "dir": "Cecilia Kang",
+   "pais": "Argentina y Francia",
+   "anio": 2025,
+   "dur": 113,
+   "genero": "Drama",
+   "clasif": "R-13"
+  },
+  "la-frecuencia-kirlian": {
+   "titulo": "La frecuencia Kirlian",
+   "dir": "Cristian Ponce",
+   "pais": "Argentina",
+   "dur": 94,
+   "genero": "Terror",
+   "clasif": "R-17",
+   "frase": "Una radio de madrugada transmite desde un pueblo donde pasan cosas raras."
+  },
+  "sanguine": {
+   "titulo": "Sanguine",
+   "dir": "Marion Le Corroller",
+   "pais": "Francia",
+   "anio": 2026,
+   "dur": 103,
+   "genero": "Terror",
+   "clasif": "R-17",
+   "poster": "https://apiv2.gaf.adro.studio/uploads/86/poster/6b33d24a6619d7.88559054.webp",
+   "trailer": "https://www.youtube.com/watch?v=L-TXzml_nT4",
+   "frase": "Una residente de guardia descubre que lo que enferma a sus pacientes también la alcanza. Ganó Sitges."
+  },
+  "historias-extraordinarias": {
+   "titulo": "Historias extraordinarias",
+   "dir": "Mariano Llinás",
+   "pais": "Argentina",
+   "anio": 2008,
+   "dur": 245,
+   "genero": "Aventura",
+   "clasif": "R-13",
+   "poster": "https://apiv2.gaf.adro.studio/uploads/86/poster/6b33d18ca3b7d7.31773465.webp",
+   "trailer": "https://www.youtube.com/watch?v=bC7EW5X54F4",
+   "frase": "Tres hombres, la provincia de Buenos Aires y cuatro horas de aventuras encadenadas."
+  },
+  "la-flor-parte-1": {
+   "titulo": "La flor, parte 1",
+   "dir": "Mariano Llinás",
+   "pais": "Argentina",
+   "anio": 2018,
+   "dur": 210,
+   "genero": "Aventura",
+   "clasif": "R-13",
+   "poster": "https://apiv2.gaf.adro.studio/uploads/86/poster/6b3166b4ded0a6.05365152.webp",
+   "frase": "Cuatro actrices, seis historias, catorce horas: acá empieza todo."
+  },
+  "la-flor-parte-2": {
+   "titulo": "La flor, parte 2",
+   "dir": "Mariano Llinás",
+   "pais": "Argentina",
+   "anio": 2018,
+   "dur": 312,
+   "genero": "Aventura",
+   "clasif": "R-13",
+   "poster": "https://apiv2.gaf.adro.studio/uploads/86/poster/6b3166c8a852e9.54189098.webp",
+   "frase": "Espías, frío y guerra fría: el corazón de la película más larga del cine argentino."
+  },
+  "cobarde": {
+   "titulo": "Cobarde",
+   "dir": "Lukas Dhont",
+   "pais": "Bélgica",
+   "anio": 2026,
+   "dur": 127,
+   "genero": "Drama",
+   "clasif": "R-13",
+   "poster": "https://apiv2.gaf.adro.studio/uploads/86/poster/6b25a43d91f732.51563782.webp",
+   "trailer": "https://www.youtube.com/watch?v=L0Q-pUT5U-4",
+   "frase": "Dos soldados encuentran amor y teatro en medio de las trincheras."
+  },
+  "el-ser-querido": {
+   "titulo": "El ser querido",
+   "dir": "Rodrigo Sorogoyen",
+   "pais": "España",
+   "anio": 2026,
+   "dur": 135,
+   "genero": "Drama",
+   "clasif": "R-13",
+   "poster": "https://apiv2.gaf.adro.studio/uploads/86/poster/6b25a3b871cdd8.75249938.webp",
+   "trailer": "https://www.youtube.com/watch?v=ECLPJpDeWCc",
+   "frase": "Un director legendario le ofrece un papel a la hija que abandonó. Con Javier Bardem."
+  },
+  "duna-parte-tres": {
+   "titulo": "Duna: parte tres",
+   "dir": "Denis Villeneuve",
+   "pais": "Estados Unidos",
+   "anio": 2026,
+   "dur": 150,
+   "genero": "Ciencia ficción",
+   "clasif": "R-13",
+   "poster": "https://apiv2.gaf.adro.studio/uploads/86/poster/6b24394eb10f28.54327023.webp",
+   "trailer": "https://www.youtube.com/watch?v=fJd0NBX8Qb4",
+   "frase": "Paul Atreides ya es emperador, y ahora tiene que vivir con eso."
+  },
+  "puedes-verlo-todo": {
+   "titulo": "Puedes verlo todo",
+   "dir": "Nathan Fielder y Lance Oppenheim",
+   "pais": "Estados Unidos",
+   "anio": 2026,
+   "dur": 175,
+   "genero": "Documental",
+   "clasif": "R-17",
+   "poster": "https://apiv2.gaf.adro.studio/uploads/86/poster/6b101343ce9be2.57139273.webp",
+   "trailer": "https://www.youtube.com/watch?v=_3p-Vvi12RA",
+   "frase": "Elizabeth Holmes abre la puerta de su casa a las cámaras un mes antes de ir presa."
+  },
+  "minotauro": {
+   "titulo": "Minotauro",
+   "dir": "Andréi Zviáguintsev",
+   "pais": "Francia",
+   "anio": 2026,
+   "dur": 142,
+   "genero": "Drama",
+   "clasif": "R-13",
+   "poster": "https://apiv2.gaf.adro.studio/uploads/86/poster/6afdcf0038f809.02721549.webp",
+   "trailer": "https://www.youtube.com/watch?v=gF3sNFcrOv4",
+   "frase": "Un empresario ruso pierde el control de su matrimonio, de su empresa y de su país."
+  },
+  "biografia-de-jorge-luis-borges": {
+   "titulo": "Biografía de Jorge Luis Borges",
+   "dir": "Mariano Llinás",
+   "pais": "Argentina",
+   "anio": 2026,
+   "dur": 323,
+   "genero": "Documental",
+   "clasif": "G",
+   "poster": "https://apiv2.gaf.adro.studio/uploads/86/poster/6b00b6e96572f1.93727112.webp",
+   "frase": "Cinco horas dentro de la cabeza, los papeles y las calles de Borges."
+  },
+  "tierra-de-mi-padre": {
+   "titulo": "Tierra de mi padre",
+   "dir": "Paweł Pawlikowski",
+   "pais": "Polonia",
+   "anio": 2026,
+   "dur": 82,
+   "genero": "Drama",
+   "clasif": "SP",
+   "poster": "https://apiv2.gaf.adro.studio/uploads/86/poster/6aea29c73c8920.32231372.webp",
+   "trailer": "https://www.youtube.com/watch?v=468WOgWFYdg",
+   "frase": "Thomas Mann y su hija Erika cruzan en auto una Alemania partida en dos."
+  },
+  "la-odisea": {
+   "titulo": "La Odisea",
+   "dir": "Christopher Nolan",
+   "pais": "Reino Unido",
+   "anio": 2026,
+   "dur": 175,
+   "genero": "Épica",
+   "clasif": "SP",
+   "poster": "https://apiv2.gaf.adro.studio/uploads/86/poster/6b2d97ff23a825.99091062.webp",
+   "trailer": "https://www.youtube.com/watch?v=-aaLCBhID7Y",
+   "frase": "Odiseo quiere volver a casa. Los dioses tienen otros planes."
+  }
+ },
+ "funciones": [
+  {
+   "c": "gaumont",
+   "p": "bichos-del-mar",
+   "f": "2026-12-29",
+   "h": "14:00",
+   "formato": "2D",
+   "compra": "https://www.cinegaumont.ar/es-AR/programacion/6449",
+   "src": "gaumont"
+  },
+  {
+   "c": "gaumont",
+   "p": "la-navidad-de-la-familia-garcia",
+   "f": "2026-12-29",
+   "h": "14:30",
+   "formato": "2D",
+   "compra": "https://www.cinegaumont.ar/es-AR/programacion/6469",
+   "src": "gaumont"
+  },
+  {
+   "c": "cosmos",
+   "p": "cronicas-de-un-affair",
+   "f": "2026-12-29",
+   "h": "14:50",
+   "info": "https://cosmos.uba.ar/pelicula?idPelicula=458",
+   "src": "cosmos"
+  },
+  {
+   "c": "cosmos",
+   "p": "el-gran-arco",
+   "f": "2026-12-29",
+   "h": "15:00",
+   "info": "https://cosmos.uba.ar/pelicula?idPelicula=467",
+   "src": "cosmos"
+  },
+  {
+   "c": "gaumont",
+   "p": "escritor",
+   "f": "2026-12-29",
+   "h": "15:00",
+   "formato": "2D",
+   "compra": "https://www.cinegaumont.ar/es-AR/programacion/6468",
+   "src": "gaumont"
+  },
+  {
+   "c": "gaumont",
+   "p": "recen-por-mi-la-historia-de-francisco",
+   "f": "2026-12-29",
+   "h": "16:00",
+   "formato": "2D",
+   "compra": "https://www.cinegaumont.ar/es-AR/programacion/6422",
+   "src": "gaumont"
+  },
+  {
+   "c": "gaumont",
+   "p": "el-agua-nunca-dolio",
+   "f": "2026-12-29",
+   "h": "16:30",
+   "formato": "2D",
+   "compra": "https://www.cinegaumont.ar/es-AR/programacion/6455",
+   "src": "gaumont"
+  },
+  {
+   "c": "cacodelphia",
+   "p": "tierra-de-mi-padre",
+   "f": "2026-12-29",
+   "h": "16:40",
+   "formato": "2D",
+   "idioma": "Subtitulada",
+   "compra": "https://cineartecacodelphia.com.ar/pelicula/86/64fa21f92eb1fed46ba09c7e6b260126",
+   "src": "cacodelphia"
+  },
+  {
+   "c": "cosmos",
+   "p": "los-colores-del-tiempo",
+   "f": "2026-12-29",
+   "h": "16:40",
+   "info": "https://cosmos.uba.ar/pelicula?idPelicula=452",
+   "src": "cosmos"
+  },
+  {
+   "c": "cacodelphia",
+   "p": "la-casa",
+   "f": "2026-12-29",
+   "h": "17:00",
+   "formato": "2D",
+   "idioma": "En castellano",
+   "compra": "https://cineartecacodelphia.com.ar/pelicula/86/7be7b0e65822d06fdda9533f438dd2ec",
+   "src": "cacodelphia"
+  },
+  {
+   "c": "cosmos",
+   "p": "el-heroe-de-berlin",
+   "f": "2026-12-29",
+   "h": "17:00",
+   "info": "https://cosmos.uba.ar/pelicula?idPelicula=464",
+   "src": "cosmos"
+  },
+  {
+   "c": "cacodelphia",
+   "p": "puedes-verlo-todo",
+   "f": "2026-12-29",
+   "h": "17:20",
+   "formato": "2D",
+   "idioma": "Subtitulada",
+   "compra": "https://cineartecacodelphia.com.ar/pelicula/86/4515e70843c8a74070e8ec614b16b003",
+   "src": "cacodelphia"
+  },
+  {
+   "c": "gaumont",
+   "p": "yendo",
+   "f": "2026-12-29",
+   "h": "17:30",
+   "formato": "2D",
+   "compra": "https://www.cinegaumont.ar/es-AR/programacion/6456",
+   "src": "gaumont"
+  },
+  {
+   "c": "gaumont",
+   "p": "la-navidad-de-la-familia-garcia",
+   "f": "2026-12-29",
+   "h": "18:15",
+   "formato": "2D",
+   "compra": "https://www.cinegaumont.ar/es-AR/programacion/6469",
+   "src": "gaumont"
+  },
+  {
+   "c": "cacodelphia",
+   "p": "minotauro",
+   "f": "2026-12-29",
+   "h": "18:20",
+   "formato": "2D",
+   "idioma": "Subtitulada",
+   "compra": "https://cineartecacodelphia.com.ar/pelicula/86/854b74e841215006587e1e6b0784661e",
+   "src": "cacodelphia"
+  },
+  {
+   "c": "gaumont",
+   "p": "bichos-del-mar",
+   "f": "2026-12-29",
+   "h": "18:30",
+   "formato": "2D",
+   "compra": "https://www.cinegaumont.ar/es-AR/programacion/6449",
+   "src": "gaumont"
+  },
+  {
+   "c": "cosmos",
+   "p": "la-cena",
+   "f": "2026-12-29",
+   "h": "18:55",
+   "info": "https://cosmos.uba.ar/pelicula?idPelicula=461",
+   "src": "cosmos"
+  },
+  {
+   "c": "cosmos",
+   "p": "la-pequena-hermana",
+   "f": "2026-12-29",
+   "h": "19:00",
+   "info": "https://cosmos.uba.ar/pelicula?idPelicula=466",
+   "src": "cosmos"
+  },
+  {
+   "c": "gaumont",
+   "p": "escritor",
+   "f": "2026-12-29",
+   "h": "19:30",
+   "formato": "2D",
+   "compra": "https://www.cinegaumont.ar/es-AR/programacion/6468",
+   "src": "gaumont"
+  },
+  {
+   "c": "cacodelphia",
+   "p": "la-odisea",
+   "f": "2026-12-29",
+   "h": "20:00",
+   "formato": "2D",
+   "idioma": "Subtitulada",
+   "compra": "https://cineartecacodelphia.com.ar/pelicula/86/b826247e2e88418d7596d9a960109407",
+   "src": "cacodelphia"
+  },
+  {
+   "c": "gaumont",
+   "p": "canelones",
+   "f": "2026-12-29",
+   "h": "20:00",
+   "formato": "2D",
+   "compra": "https://www.cinegaumont.ar/es-AR/programacion/508",
+   "src": "gaumont"
+  },
+  {
+   "c": "gaumont",
+   "p": "el-ultimo-viaje-a-china",
+   "f": "2026-12-29",
+   "h": "20:30",
+   "formato": "2D",
+   "compra": "https://www.cinegaumont.ar/es-AR/programacion/5285",
+   "src": "gaumont"
+  },
+  {
+   "c": "cacodelphia",
+   "p": "duna-parte-tres",
+   "f": "2026-12-29",
+   "h": "20:40",
+   "formato": "2D",
+   "idioma": "Subtitulada",
+   "compra": "https://cineartecacodelphia.com.ar/pelicula/86/73ddb6d63b7648e16fc429d51fe87b83",
+   "src": "cacodelphia"
+  },
+  {
+   "c": "cacodelphia",
+   "p": "caballo-salvaje-nueve",
+   "f": "2026-12-29",
+   "h": "20:50",
+   "formato": "2D",
+   "idioma": "Subtitulada",
+   "compra": "https://cineartecacodelphia.com.ar/pelicula/86/5133b98e60bdec56d1bf6d3d27c36a6c",
+   "src": "cacodelphia"
+  },
+  {
+   "c": "cosmos",
+   "p": "tiempos-de-ilusion",
+   "f": "2026-12-29",
+   "h": "20:50",
+   "info": "https://cosmos.uba.ar/pelicula?idPelicula=468",
+   "src": "cosmos"
+  },
+  {
+   "c": "cosmos",
+   "p": "padre-madre-hermana-hermano",
+   "f": "2026-12-29",
+   "h": "21:00",
+   "info": "https://cosmos.uba.ar/pelicula?idPelicula=465",
+   "src": "cosmos"
+  },
+  {
+   "c": "gaumont",
+   "p": "pinocho-sin-cuerdas",
+   "f": "2026-12-29",
+   "h": "22:00",
+   "formato": "2D",
+   "idioma": "Subtitulada",
+   "compra": "https://www.cinegaumont.ar/es-AR/programacion/6470",
+   "src": "gaumont"
+  },
+  {
+   "c": "gaumont",
+   "p": "la-casa",
+   "f": "2026-12-29",
+   "h": "22:15",
+   "formato": "2D",
+   "compra": "https://www.cinegaumont.ar/es-AR/programacion/6347",
+   "src": "gaumont"
+  },
+  {
+   "c": "gaumont",
+   "p": "prince",
+   "f": "2026-12-29",
+   "h": "22:30",
+   "formato": "2D",
+   "compra": "https://www.cinegaumont.ar/es-AR/programacion/6441",
+   "src": "gaumont"
+  },
+  {
+   "c": "gaumont",
+   "p": "bichos-del-mar",
+   "f": "2026-12-30",
+   "h": "14:00",
+   "formato": "2D",
+   "compra": "https://www.cinegaumont.ar/es-AR/programacion/6449",
+   "src": "gaumont"
+  },
+  {
+   "c": "gaumont",
+   "p": "la-navidad-de-la-familia-garcia",
+   "f": "2026-12-30",
+   "h": "14:30",
+   "formato": "2D",
+   "compra": "https://www.cinegaumont.ar/es-AR/programacion/6469",
+   "src": "gaumont"
+  },
+  {
+   "c": "cosmos",
+   "p": "cronicas-de-un-affair",
+   "f": "2026-12-30",
+   "h": "14:50",
+   "info": "https://cosmos.uba.ar/pelicula?idPelicula=458",
+   "src": "cosmos"
+  },
+  {
+   "c": "cosmos",
+   "p": "el-gran-arco",
+   "f": "2026-12-30",
+   "h": "15:00",
+   "info": "https://cosmos.uba.ar/pelicula?idPelicula=467",
+   "src": "cosmos"
+  },
+  {
+   "c": "gaumont",
+   "p": "escritor",
+   "f": "2026-12-30",
+   "h": "15:00",
+   "formato": "2D",
+   "compra": "https://www.cinegaumont.ar/es-AR/programacion/6468",
+   "src": "gaumont"
+  },
+  {
+   "c": "gaumont",
+   "p": "recen-por-mi-la-historia-de-francisco",
+   "f": "2026-12-30",
+   "h": "16:00",
+   "formato": "2D",
+   "compra": "https://www.cinegaumont.ar/es-AR/programacion/6422",
+   "src": "gaumont"
+  },
+  {
+   "c": "gaumont",
+   "p": "el-agua-nunca-dolio",
+   "f": "2026-12-30",
+   "h": "16:30",
+   "formato": "2D",
+   "compra": "https://www.cinegaumont.ar/es-AR/programacion/6455",
+   "src": "gaumont"
+  },
+  {
+   "c": "cacodelphia",
+   "p": "tierra-de-mi-padre",
+   "f": "2026-12-30",
+   "h": "16:40",
+   "formato": "2D",
+   "idioma": "Subtitulada",
+   "compra": "https://cineartecacodelphia.com.ar/pelicula/86/64fa21f92eb1fed46ba09c7e6b260126",
+   "src": "cacodelphia"
+  },
+  {
+   "c": "cosmos",
+   "p": "los-colores-del-tiempo",
+   "f": "2026-12-30",
+   "h": "16:40",
+   "info": "https://cosmos.uba.ar/pelicula?idPelicula=452",
+   "src": "cosmos"
+  },
+  {
+   "c": "cacodelphia",
+   "p": "la-casa",
+   "f": "2026-12-30",
+   "h": "17:00",
+   "formato": "2D",
+   "idioma": "En castellano",
+   "compra": "https://cineartecacodelphia.com.ar/pelicula/86/7be7b0e65822d06fdda9533f438dd2ec",
+   "src": "cacodelphia"
+  },
+  {
+   "c": "cosmos",
+   "p": "el-heroe-de-berlin",
+   "f": "2026-12-30",
+   "h": "17:00",
+   "info": "https://cosmos.uba.ar/pelicula?idPelicula=464",
+   "src": "cosmos"
+  },
+  {
+   "c": "cacodelphia",
+   "p": "puedes-verlo-todo",
+   "f": "2026-12-30",
+   "h": "17:20",
+   "formato": "2D",
+   "idioma": "Subtitulada",
+   "compra": "https://cineartecacodelphia.com.ar/pelicula/86/4515e70843c8a74070e8ec614b16b003",
+   "src": "cacodelphia"
+  },
+  {
+   "c": "gaumont",
+   "p": "la-navidad-de-la-familia-garcia",
+   "f": "2026-12-30",
+   "h": "18:15",
+   "formato": "2D",
+   "compra": "https://www.cinegaumont.ar/es-AR/programacion/6469",
+   "src": "gaumont"
+  },
+  {
+   "c": "cacodelphia",
+   "p": "minotauro",
+   "f": "2026-12-30",
+   "h": "18:20",
+   "formato": "2D",
+   "idioma": "Subtitulada",
+   "compra": "https://cineartecacodelphia.com.ar/pelicula/86/854b74e841215006587e1e6b0784661e",
+   "src": "cacodelphia"
+  },
+  {
+   "c": "gaumont",
+   "p": "bichos-del-mar",
+   "f": "2026-12-30",
+   "h": "18:30",
+   "formato": "2D",
+   "compra": "https://www.cinegaumont.ar/es-AR/programacion/6449",
+   "src": "gaumont"
+  },
+  {
+   "c": "cosmos",
+   "p": "la-cena",
+   "f": "2026-12-30",
+   "h": "18:55",
+   "info": "https://cosmos.uba.ar/pelicula?idPelicula=461",
+   "src": "cosmos"
+  },
+  {
+   "c": "amorina",
+   "p": "felicidades",
+   "f": "2026-12-30",
+   "h": "19:00",
+   "compra": "https://www.amorina.club/#cartelera",
+   "src": "amorina"
+  },
+  {
+   "c": "cosmos",
+   "p": "la-pequena-hermana",
+   "f": "2026-12-30",
+   "h": "19:00",
+   "info": "https://cosmos.uba.ar/pelicula?idPelicula=466",
+   "src": "cosmos"
+  },
+  {
+   "c": "gaumont",
+   "p": "el-ciudadano",
+   "f": "2026-12-30",
+   "h": "19:30",
+   "formato": "2D",
+   "compra": "https://www.cinegaumont.ar/es-AR/programacion/6463",
+   "agotada": true,
+   "src": "gaumont"
+  },
+  {
+   "c": "cacodelphia",
+   "p": "la-odisea",
+   "f": "2026-12-30",
+   "h": "20:00",
+   "formato": "2D",
+   "idioma": "Subtitulada",
+   "compra": "https://cineartecacodelphia.com.ar/pelicula/86/b826247e2e88418d7596d9a960109407",
+   "src": "cacodelphia"
+  },
+  {
+   "c": "gaumont",
+   "p": "hangar-rojo",
+   "f": "2026-12-30",
+   "h": "20:00",
+   "formato": "2D",
+   "compra": "https://www.cinegaumont.ar/es-AR/programacion/18",
+   "src": "gaumont"
+  },
+  {
+   "c": "gaumont",
+   "p": "una-cancion-para-mi-tierra",
+   "f": "2026-12-30",
+   "h": "20:30",
+   "formato": "2D",
+   "compra": "https://www.cinegaumont.ar/es-AR/programacion/5267",
+   "src": "gaumont"
+  },
+  {
+   "c": "cacodelphia",
+   "p": "duna-parte-tres",
+   "f": "2026-12-30",
+   "h": "20:40",
+   "formato": "2D",
+   "idioma": "Subtitulada",
+   "compra": "https://cineartecacodelphia.com.ar/pelicula/86/73ddb6d63b7648e16fc429d51fe87b83",
+   "src": "cacodelphia"
+  },
+  {
+   "c": "cacodelphia",
+   "p": "caballo-salvaje-nueve",
+   "f": "2026-12-30",
+   "h": "20:50",
+   "formato": "2D",
+   "idioma": "Subtitulada",
+   "compra": "https://cineartecacodelphia.com.ar/pelicula/86/5133b98e60bdec56d1bf6d3d27c36a6c",
+   "src": "cacodelphia"
+  },
+  {
+   "c": "cosmos",
+   "p": "tiempos-de-ilusion",
+   "f": "2026-12-30",
+   "h": "20:50",
+   "info": "https://cosmos.uba.ar/pelicula?idPelicula=468",
+   "src": "cosmos"
+  },
+  {
+   "c": "cosmos",
+   "p": "padre-madre-hermana-hermano",
+   "f": "2026-12-30",
+   "h": "21:00",
+   "info": "https://cosmos.uba.ar/pelicula?idPelicula=465",
+   "src": "cosmos"
+  },
+  {
+   "c": "gaumont",
+   "p": "la-casa",
+   "f": "2026-12-30",
+   "h": "22:15",
+   "formato": "2D",
+   "compra": "https://www.cinegaumont.ar/es-AR/programacion/6347",
+   "src": "gaumont"
+  },
+  {
+   "c": "gaumont",
+   "p": "prince",
+   "f": "2026-12-30",
+   "h": "22:30",
+   "formato": "2D",
+   "compra": "https://www.cinegaumont.ar/es-AR/programacion/6441",
+   "src": "gaumont"
+  },
+  {
+   "c": "amorina",
+   "p": "el-hilo-fantasma",
+   "f": "2026-12-31",
+   "h": "19:00",
+   "compra": "https://www.amorina.club/#cartelera",
+   "ciclo": "Doble programa",
+   "src": "amorina"
+  },
+  {
+   "c": "gaumont",
+   "p": "bichos-del-mar",
+   "f": "2027-01-02",
+   "h": "14:00",
+   "formato": "2D",
+   "compra": "https://www.cinegaumont.ar/es-AR/programacion/6449",
+   "src": "gaumont"
+  },
+  {
+   "c": "gaumont",
+   "p": "la-navidad-de-la-familia-garcia",
+   "f": "2027-01-02",
+   "h": "14:30",
+   "formato": "2D",
+   "compra": "https://www.cinegaumont.ar/es-AR/programacion/6469",
+   "src": "gaumont"
+  },
+  {
+   "c": "gaumont",
+   "p": "escritor",
+   "f": "2027-01-02",
+   "h": "15:00",
+   "formato": "2D",
+   "compra": "https://www.cinegaumont.ar/es-AR/programacion/6468",
+   "src": "gaumont"
+  },
+  {
+   "c": "cacodelphia",
+   "p": "minotauro",
+   "f": "2027-01-02",
+   "h": "15:50",
+   "formato": "2D",
+   "idioma": "Subtitulada",
+   "compra": "https://cineartecacodelphia.com.ar/pelicula/86/854b74e841215006587e1e6b0784661e",
+   "src": "cacodelphia"
+  },
+  {
+   "c": "cacodelphia",
+   "p": "cobarde",
+   "f": "2027-01-02",
+   "h": "16:00",
+   "formato": "2D",
+   "idioma": "Subtitulada",
+   "compra": "https://cineartecacodelphia.com.ar/pelicula/86/4e0851859e70d951a1491a11254c8afa",
+   "src": "cacodelphia"
+  },
+  {
+   "c": "gaumont",
+   "p": "recen-por-mi-la-historia-de-francisco",
+   "f": "2027-01-02",
+   "h": "16:00",
+   "formato": "2D",
+   "compra": "https://www.cinegaumont.ar/es-AR/programacion/6422",
+   "src": "gaumont"
+  },
+  {
+   "c": "cacodelphia",
+   "p": "tierra-de-mi-padre",
+   "f": "2027-01-02",
+   "h": "16:10",
+   "formato": "2D",
+   "idioma": "Subtitulada",
+   "compra": "https://cineartecacodelphia.com.ar/pelicula/86/64fa21f92eb1fed46ba09c7e6b260126",
+   "src": "cacodelphia"
+  },
+  {
+   "c": "gaumont",
+   "p": "el-agua-nunca-dolio",
+   "f": "2027-01-02",
+   "h": "16:30",
+   "formato": "2D",
+   "compra": "https://www.cinegaumont.ar/es-AR/programacion/6455",
+   "src": "gaumont"
+  },
+  {
+   "c": "gaumont",
+   "p": "yendo",
+   "f": "2027-01-02",
+   "h": "17:00",
+   "formato": "2D",
+   "compra": "https://www.cinegaumont.ar/es-AR/programacion/6456",
+   "src": "gaumont"
+  },
+  {
+   "c": "cacodelphia",
+   "p": "biografia-de-jorge-luis-borges",
+   "f": "2027-01-02",
+   "h": "18:00",
+   "formato": "2D",
+   "idioma": "En castellano",
+   "compra": "https://cineartecacodelphia.com.ar/pelicula/86/2bd7db3851134dd6a9ca90a911a24e88",
+   "quedan": 6,
+   "src": "cacodelphia"
+  },
+  {
+   "c": "gaumont",
+   "p": "la-navidad-de-la-familia-garcia",
+   "f": "2027-01-02",
+   "h": "18:15",
+   "formato": "2D",
+   "compra": "https://www.cinegaumont.ar/es-AR/programacion/6469",
+   "src": "gaumont"
+  },
+  {
+   "c": "cacodelphia",
+   "p": "el-ser-querido",
+   "f": "2027-01-02",
+   "h": "18:20",
+   "formato": "2D",
+   "idioma": "En castellano",
+   "compra": "https://cineartecacodelphia.com.ar/pelicula/86/d305ae2e83413a67e5021fbb7157a51c",
+   "src": "cacodelphia"
+  },
+  {
+   "c": "cacodelphia",
+   "p": "caballo-salvaje-nueve",
+   "f": "2027-01-02",
+   "h": "18:30",
+   "formato": "2D",
+   "idioma": "Subtitulada",
+   "compra": "https://cineartecacodelphia.com.ar/pelicula/86/5133b98e60bdec56d1bf6d3d27c36a6c",
+   "src": "cacodelphia"
+  },
+  {
+   "c": "gaumont",
+   "p": "bichos-del-mar",
+   "f": "2027-01-02",
+   "h": "18:30",
+   "formato": "2D",
+   "compra": "https://www.cinegaumont.ar/es-AR/programacion/6449",
+   "src": "gaumont"
+  },
+  {
+   "c": "gaumont",
+   "p": "caballo-salvaje-nueve",
+   "f": "2027-01-02",
+   "h": "19:00",
+   "formato": "2D",
+   "compra": "https://www.cinegaumont.ar/es-AR/programacion/6467",
+   "src": "gaumont"
+  },
+  {
+   "c": "gaumont",
+   "p": "la-casa",
+   "f": "2027-01-02",
+   "h": "20:00",
+   "formato": "2D",
+   "compra": "https://www.cinegaumont.ar/es-AR/programacion/6347",
+   "src": "gaumont"
+  },
+  {
+   "c": "gaumont",
+   "p": "el-partido",
+   "f": "2027-01-02",
+   "h": "20:30",
+   "formato": "2D",
+   "compra": "https://www.cinegaumont.ar/es-AR/programacion/435",
+   "src": "gaumont"
+  },
+  {
+   "c": "cacodelphia",
+   "p": "cobarde",
+   "f": "2027-01-02",
+   "h": "20:40",
+   "formato": "2D",
+   "idioma": "Subtitulada",
+   "compra": "https://cineartecacodelphia.com.ar/pelicula/86/4e0851859e70d951a1491a11254c8afa",
+   "src": "cacodelphia"
+  },
+  {
+   "c": "cacodelphia",
+   "p": "el-ser-querido",
+   "f": "2027-01-02",
+   "h": "20:50",
+   "formato": "2D",
+   "idioma": "En castellano",
+   "compra": "https://cineartecacodelphia.com.ar/pelicula/86/d305ae2e83413a67e5021fbb7157a51c",
+   "src": "cacodelphia"
+  },
+  {
+   "c": "gaumont",
+   "p": "escritor",
+   "f": "2027-01-02",
+   "h": "21:30",
+   "formato": "2D",
+   "compra": "https://www.cinegaumont.ar/es-AR/programacion/6468",
+   "src": "gaumont"
+  },
+  {
+   "c": "gaumont",
+   "p": "la-casa",
+   "f": "2027-01-02",
+   "h": "22:20",
+   "formato": "2D",
+   "compra": "https://www.cinegaumont.ar/es-AR/programacion/6347",
+   "src": "gaumont"
+  },
+  {
+   "c": "gaumont",
+   "p": "prince",
+   "f": "2027-01-02",
+   "h": "22:30",
+   "formato": "2D",
+   "compra": "https://www.cinegaumont.ar/es-AR/programacion/6441",
+   "src": "gaumont"
+  },
+  {
+   "c": "gaumont",
+   "p": "bichos-del-mar",
+   "f": "2027-01-03",
+   "h": "14:00",
+   "formato": "2D",
+   "compra": "https://www.cinegaumont.ar/es-AR/programacion/6449",
+   "src": "gaumont"
+  },
+  {
+   "c": "gaumont",
+   "p": "la-navidad-de-la-familia-garcia",
+   "f": "2027-01-03",
+   "h": "14:30",
+   "formato": "2D",
+   "compra": "https://www.cinegaumont.ar/es-AR/programacion/6469",
+   "src": "gaumont"
+  },
+  {
+   "c": "gaumont",
+   "p": "escritor",
+   "f": "2027-01-03",
+   "h": "15:00",
+   "formato": "2D",
+   "compra": "https://www.cinegaumont.ar/es-AR/programacion/6468",
+   "src": "gaumont"
+  },
+  {
+   "c": "cacodelphia",
+   "p": "minotauro",
+   "f": "2027-01-03",
+   "h": "15:50",
+   "formato": "2D",
+   "idioma": "Subtitulada",
+   "compra": "https://cineartecacodelphia.com.ar/pelicula/86/854b74e841215006587e1e6b0784661e",
+   "src": "cacodelphia"
+  },
+  {
+   "c": "cacodelphia",
+   "p": "cobarde",
+   "f": "2027-01-03",
+   "h": "16:00",
+   "formato": "2D",
+   "idioma": "Subtitulada",
+   "compra": "https://cineartecacodelphia.com.ar/pelicula/86/4e0851859e70d951a1491a11254c8afa",
+   "src": "cacodelphia"
+  },
+  {
+   "c": "gaumont",
+   "p": "recen-por-mi-la-historia-de-francisco",
+   "f": "2027-01-03",
+   "h": "16:00",
+   "formato": "2D",
+   "compra": "https://www.cinegaumont.ar/es-AR/programacion/6422",
+   "src": "gaumont"
+  },
+  {
+   "c": "cacodelphia",
+   "p": "tierra-de-mi-padre",
+   "f": "2027-01-03",
+   "h": "16:10",
+   "formato": "2D",
+   "idioma": "Subtitulada",
+   "compra": "https://cineartecacodelphia.com.ar/pelicula/86/64fa21f92eb1fed46ba09c7e6b260126",
+   "src": "cacodelphia"
+  },
+  {
+   "c": "gaumont",
+   "p": "el-agua-nunca-dolio",
+   "f": "2027-01-03",
+   "h": "16:30",
+   "formato": "2D",
+   "compra": "https://www.cinegaumont.ar/es-AR/programacion/6455",
+   "src": "gaumont"
+  },
+  {
+   "c": "gaumont",
+   "p": "yendo",
+   "f": "2027-01-03",
+   "h": "17:00",
+   "formato": "2D",
+   "compra": "https://www.cinegaumont.ar/es-AR/programacion/6456",
+   "src": "gaumont"
+  },
+  {
+   "c": "cacodelphia",
+   "p": "puedes-verlo-todo",
+   "f": "2027-01-03",
+   "h": "17:50",
+   "formato": "2D",
+   "idioma": "Subtitulada",
+   "compra": "https://cineartecacodelphia.com.ar/pelicula/86/4515e70843c8a74070e8ec614b16b003",
+   "src": "cacodelphia"
+  },
+  {
+   "c": "gaumont",
+   "p": "la-navidad-de-la-familia-garcia",
+   "f": "2027-01-03",
+   "h": "18:15",
+   "formato": "2D",
+   "compra": "https://www.cinegaumont.ar/es-AR/programacion/6469",
+   "src": "gaumont"
+  },
+  {
+   "c": "cacodelphia",
+   "p": "el-ser-querido",
+   "f": "2027-01-03",
+   "h": "18:20",
+   "formato": "2D",
+   "idioma": "En castellano",
+   "compra": "https://cineartecacodelphia.com.ar/pelicula/86/d305ae2e83413a67e5021fbb7157a51c",
+   "src": "cacodelphia"
+  },
+  {
+   "c": "cacodelphia",
+   "p": "caballo-salvaje-nueve",
+   "f": "2027-01-03",
+   "h": "18:30",
+   "formato": "2D",
+   "idioma": "Subtitulada",
+   "compra": "https://cineartecacodelphia.com.ar/pelicula/86/5133b98e60bdec56d1bf6d3d27c36a6c",
+   "src": "cacodelphia"
+  },
+  {
+   "c": "gaumont",
+   "p": "bichos-del-mar",
+   "f": "2027-01-03",
+   "h": "18:30",
+   "formato": "2D",
+   "compra": "https://www.cinegaumont.ar/es-AR/programacion/6449",
+   "src": "gaumont"
+  },
+  {
+   "c": "gaumont",
+   "p": "caballo-salvaje-nueve",
+   "f": "2027-01-03",
+   "h": "19:00",
+   "formato": "2D",
+   "compra": "https://www.cinegaumont.ar/es-AR/programacion/6467",
+   "src": "gaumont"
+  },
+  {
+   "c": "gaumont",
+   "p": "los-vencedores",
+   "f": "2027-01-03",
+   "h": "20:30",
+   "formato": "2D",
+   "compra": "https://www.cinegaumont.ar/es-AR/programacion/6437",
+   "src": "gaumont"
+  },
+  {
+   "c": "cacodelphia",
+   "p": "cobarde",
+   "f": "2027-01-03",
+   "h": "20:40",
+   "formato": "2D",
+   "idioma": "Subtitulada",
+   "compra": "https://cineartecacodelphia.com.ar/pelicula/86/4e0851859e70d951a1491a11254c8afa",
+   "src": "cacodelphia"
+  },
+  {
+   "c": "cacodelphia",
+   "p": "el-ser-querido",
+   "f": "2027-01-03",
+   "h": "20:50",
+   "formato": "2D",
+   "idioma": "En castellano",
+   "compra": "https://cineartecacodelphia.com.ar/pelicula/86/d305ae2e83413a67e5021fbb7157a51c",
+   "src": "cacodelphia"
+  },
+  {
+   "c": "cacodelphia",
+   "p": "sanguine",
+   "f": "2027-01-03",
+   "h": "21:00",
+   "formato": "2D",
+   "idioma": "Subtitulada",
+   "compra": "https://cineartecacodelphia.com.ar/pelicula/86/e1a2b4b3ed0de8c87d052273a134e1b7",
+   "src": "cacodelphia"
+  },
+  {
+   "c": "gaumont",
+   "p": "escritor",
+   "f": "2027-01-03",
+   "h": "21:30",
+   "formato": "2D",
+   "compra": "https://www.cinegaumont.ar/es-AR/programacion/6468",
+   "src": "gaumont"
+  },
+  {
+   "c": "gaumont",
+   "p": "la-casa",
+   "f": "2027-01-03",
+   "h": "22:20",
+   "formato": "2D",
+   "compra": "https://www.cinegaumont.ar/es-AR/programacion/6347",
+   "src": "gaumont"
+  },
+  {
+   "c": "gaumont",
+   "p": "prince",
+   "f": "2027-01-03",
+   "h": "22:30",
+   "formato": "2D",
+   "compra": "https://www.cinegaumont.ar/es-AR/programacion/6441",
+   "src": "gaumont"
+  },
+  {
+   "c": "gaumont",
+   "p": "bichos-del-mar",
+   "f": "2027-01-04",
+   "h": "14:00",
+   "formato": "2D",
+   "compra": "https://www.cinegaumont.ar/es-AR/programacion/6449",
+   "src": "gaumont"
+  },
+  {
+   "c": "gaumont",
+   "p": "la-navidad-de-la-familia-garcia",
+   "f": "2027-01-04",
+   "h": "14:30",
+   "formato": "2D",
+   "compra": "https://www.cinegaumont.ar/es-AR/programacion/6469",
+   "src": "gaumont"
+  },
+  {
+   "c": "gaumont",
+   "p": "escritor",
+   "f": "2027-01-04",
+   "h": "15:00",
+   "formato": "2D",
+   "compra": "https://www.cinegaumont.ar/es-AR/programacion/6468",
+   "src": "gaumont"
+  },
+  {
+   "c": "cacodelphia",
+   "p": "minotauro",
+   "f": "2027-01-04",
+   "h": "15:50",
+   "formato": "2D",
+   "idioma": "Subtitulada",
+   "compra": "https://cineartecacodelphia.com.ar/pelicula/86/854b74e841215006587e1e6b0784661e",
+   "src": "cacodelphia"
+  },
+  {
+   "c": "cacodelphia",
+   "p": "cobarde",
+   "f": "2027-01-04",
+   "h": "16:00",
+   "formato": "2D",
+   "idioma": "Subtitulada",
+   "compra": "https://cineartecacodelphia.com.ar/pelicula/86/4e0851859e70d951a1491a11254c8afa",
+   "src": "cacodelphia"
+  },
+  {
+   "c": "gaumont",
+   "p": "recen-por-mi-la-historia-de-francisco",
+   "f": "2027-01-04",
+   "h": "16:00",
+   "formato": "2D",
+   "compra": "https://www.cinegaumont.ar/es-AR/programacion/6422",
+   "src": "gaumont"
+  },
+  {
+   "c": "cacodelphia",
+   "p": "tierra-de-mi-padre",
+   "f": "2027-01-04",
+   "h": "16:10",
+   "formato": "2D",
+   "idioma": "Subtitulada",
+   "compra": "https://cineartecacodelphia.com.ar/pelicula/86/64fa21f92eb1fed46ba09c7e6b260126",
+   "src": "cacodelphia"
+  },
+  {
+   "c": "gaumont",
+   "p": "el-agua-nunca-dolio",
+   "f": "2027-01-04",
+   "h": "16:30",
+   "formato": "2D",
+   "compra": "https://www.cinegaumont.ar/es-AR/programacion/6455",
+   "src": "gaumont"
+  },
+  {
+   "c": "gaumont",
+   "p": "yendo",
+   "f": "2027-01-04",
+   "h": "17:00",
+   "formato": "2D",
+   "compra": "https://www.cinegaumont.ar/es-AR/programacion/6456",
+   "src": "gaumont"
+  },
+  {
+   "c": "cacodelphia",
+   "p": "puedes-verlo-todo",
+   "f": "2027-01-04",
+   "h": "17:50",
+   "formato": "2D",
+   "idioma": "Subtitulada",
+   "compra": "https://cineartecacodelphia.com.ar/pelicula/86/4515e70843c8a74070e8ec614b16b003",
+   "src": "cacodelphia"
+  },
+  {
+   "c": "gaumont",
+   "p": "la-navidad-de-la-familia-garcia",
+   "f": "2027-01-04",
+   "h": "18:15",
+   "formato": "2D",
+   "compra": "https://www.cinegaumont.ar/es-AR/programacion/6469",
+   "src": "gaumont"
+  },
+  {
+   "c": "cacodelphia",
+   "p": "el-ser-querido",
+   "f": "2027-01-04",
+   "h": "18:20",
+   "formato": "2D",
+   "idioma": "En castellano",
+   "compra": "https://cineartecacodelphia.com.ar/pelicula/86/d305ae2e83413a67e5021fbb7157a51c",
+   "src": "cacodelphia"
+  },
+  {
+   "c": "cacodelphia",
+   "p": "caballo-salvaje-nueve",
+   "f": "2027-01-04",
+   "h": "18:30",
+   "formato": "2D",
+   "idioma": "Subtitulada",
+   "compra": "https://cineartecacodelphia.com.ar/pelicula/86/5133b98e60bdec56d1bf6d3d27c36a6c",
+   "src": "cacodelphia"
+  },
+  {
+   "c": "gaumont",
+   "p": "bichos-del-mar",
+   "f": "2027-01-04",
+   "h": "18:30",
+   "formato": "2D",
+   "compra": "https://www.cinegaumont.ar/es-AR/programacion/6449",
+   "src": "gaumont"
+  },
+  {
+   "c": "gaumont",
+   "p": "caballo-salvaje-nueve",
+   "f": "2027-01-04",
+   "h": "19:00",
+   "formato": "2D",
+   "compra": "https://www.cinegaumont.ar/es-AR/programacion/6467",
+   "src": "gaumont"
+  },
+  {
+   "c": "gaumont",
+   "p": "una-cancion-para-mi-tierra",
+   "f": "2027-01-04",
+   "h": "20:30",
+   "formato": "2D",
+   "compra": "https://www.cinegaumont.ar/es-AR/programacion/5267",
+   "src": "gaumont"
+  },
+  {
+   "c": "cacodelphia",
+   "p": "cobarde",
+   "f": "2027-01-04",
+   "h": "20:40",
+   "formato": "2D",
+   "idioma": "Subtitulada",
+   "compra": "https://cineartecacodelphia.com.ar/pelicula/86/4e0851859e70d951a1491a11254c8afa",
+   "src": "cacodelphia"
+  },
+  {
+   "c": "cacodelphia",
+   "p": "el-ser-querido",
+   "f": "2027-01-04",
+   "h": "20:50",
+   "formato": "2D",
+   "idioma": "En castellano",
+   "compra": "https://cineartecacodelphia.com.ar/pelicula/86/d305ae2e83413a67e5021fbb7157a51c",
+   "src": "cacodelphia"
+  },
+  {
+   "c": "cacodelphia",
+   "p": "sanguine",
+   "f": "2027-01-04",
+   "h": "21:00",
+   "formato": "2D",
+   "idioma": "Subtitulada",
+   "compra": "https://cineartecacodelphia.com.ar/pelicula/86/e1a2b4b3ed0de8c87d052273a134e1b7",
+   "src": "cacodelphia"
+  },
+  {
+   "c": "gaumont",
+   "p": "escritor",
+   "f": "2027-01-04",
+   "h": "21:30",
+   "formato": "2D",
+   "compra": "https://www.cinegaumont.ar/es-AR/programacion/6468",
+   "src": "gaumont"
+  },
+  {
+   "c": "gaumont",
+   "p": "la-casa",
+   "f": "2027-01-04",
+   "h": "22:20",
+   "formato": "2D",
+   "compra": "https://www.cinegaumont.ar/es-AR/programacion/6347",
+   "src": "gaumont"
+  },
+  {
+   "c": "gaumont",
+   "p": "prince",
+   "f": "2027-01-04",
+   "h": "22:30",
+   "formato": "2D",
+   "compra": "https://www.cinegaumont.ar/es-AR/programacion/6441",
+   "src": "gaumont"
+  },
+  {
+   "c": "gaumont",
+   "p": "bichos-del-mar",
+   "f": "2027-01-05",
+   "h": "14:00",
+   "formato": "2D",
+   "compra": "https://www.cinegaumont.ar/es-AR/programacion/6449",
+   "src": "gaumont"
+  },
+  {
+   "c": "gaumont",
+   "p": "la-navidad-de-la-familia-garcia",
+   "f": "2027-01-05",
+   "h": "14:30",
+   "formato": "2D",
+   "compra": "https://www.cinegaumont.ar/es-AR/programacion/6469",
+   "src": "gaumont"
+  },
+  {
+   "c": "gaumont",
+   "p": "escritor",
+   "f": "2027-01-05",
+   "h": "15:00",
+   "formato": "2D",
+   "compra": "https://www.cinegaumont.ar/es-AR/programacion/6468",
+   "src": "gaumont"
+  },
+  {
+   "c": "cacodelphia",
+   "p": "minotauro",
+   "f": "2027-01-05",
+   "h": "15:50",
+   "formato": "2D",
+   "idioma": "Subtitulada",
+   "compra": "https://cineartecacodelphia.com.ar/pelicula/86/854b74e841215006587e1e6b0784661e",
+   "src": "cacodelphia"
+  },
+  {
+   "c": "cacodelphia",
+   "p": "cobarde",
+   "f": "2027-01-05",
+   "h": "16:00",
+   "formato": "2D",
+   "idioma": "Subtitulada",
+   "compra": "https://cineartecacodelphia.com.ar/pelicula/86/4e0851859e70d951a1491a11254c8afa",
+   "src": "cacodelphia"
+  },
+  {
+   "c": "gaumont",
+   "p": "recen-por-mi-la-historia-de-francisco",
+   "f": "2027-01-05",
+   "h": "16:00",
+   "formato": "2D",
+   "compra": "https://www.cinegaumont.ar/es-AR/programacion/6422",
+   "src": "gaumont"
+  },
+  {
+   "c": "cacodelphia",
+   "p": "tierra-de-mi-padre",
+   "f": "2027-01-05",
+   "h": "16:10",
+   "formato": "2D",
+   "idioma": "Subtitulada",
+   "compra": "https://cineartecacodelphia.com.ar/pelicula/86/64fa21f92eb1fed46ba09c7e6b260126",
+   "src": "cacodelphia"
+  },
+  {
+   "c": "gaumont",
+   "p": "el-agua-nunca-dolio",
+   "f": "2027-01-05",
+   "h": "16:30",
+   "formato": "2D",
+   "compra": "https://www.cinegaumont.ar/es-AR/programacion/6455",
+   "src": "gaumont"
+  },
+  {
+   "c": "gaumont",
+   "p": "yendo",
+   "f": "2027-01-05",
+   "h": "17:00",
+   "formato": "2D",
+   "compra": "https://www.cinegaumont.ar/es-AR/programacion/6456",
+   "src": "gaumont"
+  },
+  {
+   "c": "cacodelphia",
+   "p": "puedes-verlo-todo",
+   "f": "2027-01-05",
+   "h": "17:50",
+   "formato": "2D",
+   "idioma": "Subtitulada",
+   "compra": "https://cineartecacodelphia.com.ar/pelicula/86/4515e70843c8a74070e8ec614b16b003",
+   "src": "cacodelphia"
+  },
+  {
+   "c": "gaumont",
+   "p": "la-navidad-de-la-familia-garcia",
+   "f": "2027-01-05",
+   "h": "18:15",
+   "formato": "2D",
+   "compra": "https://www.cinegaumont.ar/es-AR/programacion/6469",
+   "src": "gaumont"
+  },
+  {
+   "c": "cacodelphia",
+   "p": "el-ser-querido",
+   "f": "2027-01-05",
+   "h": "18:20",
+   "formato": "2D",
+   "idioma": "En castellano",
+   "compra": "https://cineartecacodelphia.com.ar/pelicula/86/d305ae2e83413a67e5021fbb7157a51c",
+   "src": "cacodelphia"
+  },
+  {
+   "c": "gaumont",
+   "p": "bichos-del-mar",
+   "f": "2027-01-05",
+   "h": "18:30",
+   "formato": "2D",
+   "compra": "https://www.cinegaumont.ar/es-AR/programacion/6449",
+   "src": "gaumont"
+  },
+  {
+   "c": "gaumont",
+   "p": "caballo-salvaje-nueve",
+   "f": "2027-01-05",
+   "h": "19:00",
+   "formato": "2D",
+   "compra": "https://www.cinegaumont.ar/es-AR/programacion/6467",
+   "src": "gaumont"
+  },
+  {
+   "c": "gaumont",
+   "p": "hijo-mayor",
+   "f": "2027-01-05",
+   "h": "20:00",
+   "formato": "2D",
+   "compra": "https://www.cinegaumont.ar/es-AR/programacion/5284",
+   "src": "gaumont"
+  },
+  {
+   "c": "gaumont",
+   "p": "rocambole",
+   "f": "2027-01-05",
+   "h": "20:30",
+   "formato": "2D",
+   "compra": "https://www.cinegaumont.ar/es-AR/programacion/520",
+   "src": "gaumont"
+  },
+  {
+   "c": "cacodelphia",
+   "p": "cobarde",
+   "f": "2027-01-05",
+   "h": "20:40",
+   "formato": "2D",
+   "idioma": "Subtitulada",
+   "compra": "https://cineartecacodelphia.com.ar/pelicula/86/4e0851859e70d951a1491a11254c8afa",
+   "src": "cacodelphia"
+  },
+  {
+   "c": "cacodelphia",
+   "p": "el-ser-querido",
+   "f": "2027-01-05",
+   "h": "20:50",
+   "formato": "2D",
+   "idioma": "En castellano",
+   "compra": "https://cineartecacodelphia.com.ar/pelicula/86/d305ae2e83413a67e5021fbb7157a51c",
+   "src": "cacodelphia"
+  },
+  {
+   "c": "cacodelphia",
+   "p": "sanguine",
+   "f": "2027-01-05",
+   "h": "21:00",
+   "formato": "2D",
+   "idioma": "Subtitulada",
+   "compra": "https://cineartecacodelphia.com.ar/pelicula/86/e1a2b4b3ed0de8c87d052273a134e1b7",
+   "src": "cacodelphia"
+  },
+  {
+   "c": "gaumont",
+   "p": "la-casa",
+   "f": "2027-01-05",
+   "h": "22:20",
+   "formato": "2D",
+   "compra": "https://www.cinegaumont.ar/es-AR/programacion/6347",
+   "src": "gaumont"
+  },
+  {
+   "c": "gaumont",
+   "p": "prince",
+   "f": "2027-01-05",
+   "h": "22:30",
+   "formato": "2D",
+   "compra": "https://www.cinegaumont.ar/es-AR/programacion/6441",
+   "src": "gaumont"
+  },
+  {
+   "c": "gaumont",
+   "p": "bichos-del-mar",
+   "f": "2027-01-06",
+   "h": "14:00",
+   "formato": "2D",
+   "compra": "https://www.cinegaumont.ar/es-AR/programacion/6449",
+   "src": "gaumont"
+  },
+  {
+   "c": "gaumont",
+   "p": "la-navidad-de-la-familia-garcia",
+   "f": "2027-01-06",
+   "h": "14:30",
+   "formato": "2D",
+   "compra": "https://www.cinegaumont.ar/es-AR/programacion/6469",
+   "src": "gaumont"
+  },
+  {
+   "c": "gaumont",
+   "p": "escritor",
+   "f": "2027-01-06",
+   "h": "15:00",
+   "formato": "2D",
+   "compra": "https://www.cinegaumont.ar/es-AR/programacion/6468",
+   "src": "gaumont"
+  },
+  {
+   "c": "cacodelphia",
+   "p": "minotauro",
+   "f": "2027-01-06",
+   "h": "15:50",
+   "formato": "2D",
+   "idioma": "Subtitulada",
+   "compra": "https://cineartecacodelphia.com.ar/pelicula/86/854b74e841215006587e1e6b0784661e",
+   "src": "cacodelphia"
+  },
+  {
+   "c": "cacodelphia",
+   "p": "cobarde",
+   "f": "2027-01-06",
+   "h": "16:00",
+   "formato": "2D",
+   "idioma": "Subtitulada",
+   "compra": "https://cineartecacodelphia.com.ar/pelicula/86/4e0851859e70d951a1491a11254c8afa",
+   "src": "cacodelphia"
+  },
+  {
+   "c": "gaumont",
+   "p": "recen-por-mi-la-historia-de-francisco",
+   "f": "2027-01-06",
+   "h": "16:00",
+   "formato": "2D",
+   "compra": "https://www.cinegaumont.ar/es-AR/programacion/6422",
+   "src": "gaumont"
+  },
+  {
+   "c": "cacodelphia",
+   "p": "tierra-de-mi-padre",
+   "f": "2027-01-06",
+   "h": "16:10",
+   "formato": "2D",
+   "idioma": "Subtitulada",
+   "compra": "https://cineartecacodelphia.com.ar/pelicula/86/64fa21f92eb1fed46ba09c7e6b260126",
+   "src": "cacodelphia"
+  },
+  {
+   "c": "gaumont",
+   "p": "el-agua-nunca-dolio",
+   "f": "2027-01-06",
+   "h": "16:30",
+   "formato": "2D",
+   "compra": "https://www.cinegaumont.ar/es-AR/programacion/6455",
+   "src": "gaumont"
+  },
+  {
+   "c": "gaumont",
+   "p": "yendo",
+   "f": "2027-01-06",
+   "h": "17:00",
+   "formato": "2D",
+   "compra": "https://www.cinegaumont.ar/es-AR/programacion/6456",
+   "src": "gaumont"
+  },
+  {
+   "c": "cacodelphia",
+   "p": "puedes-verlo-todo",
+   "f": "2027-01-06",
+   "h": "17:50",
+   "formato": "2D",
+   "idioma": "Subtitulada",
+   "compra": "https://cineartecacodelphia.com.ar/pelicula/86/4515e70843c8a74070e8ec614b16b003",
+   "src": "cacodelphia"
+  },
+  {
+   "c": "gaumont",
+   "p": "la-navidad-de-la-familia-garcia",
+   "f": "2027-01-06",
+   "h": "18:15",
+   "formato": "2D",
+   "compra": "https://www.cinegaumont.ar/es-AR/programacion/6469",
+   "src": "gaumont"
+  },
+  {
+   "c": "cacodelphia",
+   "p": "el-ser-querido",
+   "f": "2027-01-06",
+   "h": "18:20",
+   "formato": "2D",
+   "idioma": "En castellano",
+   "compra": "https://cineartecacodelphia.com.ar/pelicula/86/d305ae2e83413a67e5021fbb7157a51c",
+   "src": "cacodelphia"
+  },
+  {
+   "c": "cacodelphia",
+   "p": "caballo-salvaje-nueve",
+   "f": "2027-01-06",
+   "h": "18:30",
+   "formato": "2D",
+   "idioma": "Subtitulada",
+   "compra": "https://cineartecacodelphia.com.ar/pelicula/86/5133b98e60bdec56d1bf6d3d27c36a6c",
+   "src": "cacodelphia"
+  },
+  {
+   "c": "gaumont",
+   "p": "bichos-del-mar",
+   "f": "2027-01-06",
+   "h": "18:30",
+   "formato": "2D",
+   "compra": "https://www.cinegaumont.ar/es-AR/programacion/6449",
+   "src": "gaumont"
+  },
+  {
+   "c": "gaumont",
+   "p": "caballo-salvaje-nueve",
+   "f": "2027-01-06",
+   "h": "19:00",
+   "formato": "2D",
+   "compra": "https://www.cinegaumont.ar/es-AR/programacion/6467",
+   "src": "gaumont"
+  },
+  {
+   "c": "gaumont",
+   "p": "la-frecuencia-kirlian",
+   "f": "2027-01-06",
+   "h": "20:00",
+   "formato": "2D",
+   "compra": "https://www.cinegaumont.ar/es-AR/programacion/5272",
+   "src": "gaumont"
+  },
+  {
+   "c": "gaumont",
+   "p": "el-ultimo-viaje-a-china",
+   "f": "2027-01-06",
+   "h": "20:30",
+   "formato": "2D",
+   "compra": "https://www.cinegaumont.ar/es-AR/programacion/5285",
+   "src": "gaumont"
+  },
+  {
+   "c": "cacodelphia",
+   "p": "cobarde",
+   "f": "2027-01-06",
+   "h": "20:40",
+   "formato": "2D",
+   "idioma": "Subtitulada",
+   "compra": "https://cineartecacodelphia.com.ar/pelicula/86/4e0851859e70d951a1491a11254c8afa",
+   "src": "cacodelphia"
+  },
+  {
+   "c": "cacodelphia",
+   "p": "el-ser-querido",
+   "f": "2027-01-06",
+   "h": "20:50",
+   "formato": "2D",
+   "idioma": "En castellano",
+   "compra": "https://cineartecacodelphia.com.ar/pelicula/86/d305ae2e83413a67e5021fbb7157a51c",
+   "src": "cacodelphia"
+  },
+  {
+   "c": "cacodelphia",
+   "p": "sanguine",
+   "f": "2027-01-06",
+   "h": "21:00",
+   "formato": "2D",
+   "idioma": "Subtitulada",
+   "compra": "https://cineartecacodelphia.com.ar/pelicula/86/e1a2b4b3ed0de8c87d052273a134e1b7",
+   "src": "cacodelphia"
+  },
+  {
+   "c": "gaumont",
+   "p": "escritor",
+   "f": "2027-01-06",
+   "h": "21:30",
+   "formato": "2D",
+   "compra": "https://www.cinegaumont.ar/es-AR/programacion/6468",
+   "src": "gaumont"
+  },
+  {
+   "c": "gaumont",
+   "p": "la-casa",
+   "f": "2027-01-06",
+   "h": "22:20",
+   "formato": "2D",
+   "compra": "https://www.cinegaumont.ar/es-AR/programacion/6347",
+   "src": "gaumont"
+  },
+  {
+   "c": "gaumont",
+   "p": "prince",
+   "f": "2027-01-06",
+   "h": "22:30",
+   "formato": "2D",
+   "compra": "https://www.cinegaumont.ar/es-AR/programacion/6441",
+   "src": "gaumont"
+  },
+  {
+   "c": "cacodelphia",
+   "p": "biografia-de-jorge-luis-borges",
+   "f": "2027-01-07",
+   "h": "18:00",
+   "formato": "2D",
+   "idioma": "En castellano",
+   "compra": "https://cineartecacodelphia.com.ar/pelicula/86/2bd7db3851134dd6a9ca90a911a24e88",
+   "src": "cacodelphia"
+  },
+  {
+   "c": "cacodelphia",
+   "p": "historias-extraordinarias",
+   "f": "2027-01-09",
+   "h": "11:00",
+   "formato": "2D",
+   "idioma": "En castellano",
+   "compra": "https://cineartecacodelphia.com.ar/pelicula/86/94b8b2e8eb42d6eff66b32f13f47e7c5",
+   "src": "cacodelphia"
+  },
+  {
+   "c": "trilce",
+   "p": "pena-sin-cadenas-pelicula-sorpresa",
+   "f": "2027-01-13",
+   "h": "19:00",
+   "formato": "Fílmico",
+   "compra": "https://publico.alternativateatral.com/entradas75124-pena-sin-cadenas?o=14",
+   "precio": "$10.000",
+   "src": "trilce"
+  },
+  {
+   "c": "trilce",
+   "p": "pena-sin-cadenas-pelicula-sorpresa",
+   "f": "2027-01-13",
+   "h": "21:00",
+   "formato": "Fílmico",
+   "compra": "https://publico.alternativateatral.com/entradas75124-pena-sin-cadenas?o=14",
+   "precio": "$10.000",
+   "src": "trilce"
+  },
+  {
+   "c": "cacodelphia",
+   "p": "biografia-de-jorge-luis-borges",
+   "f": "2027-01-14",
+   "h": "18:00",
+   "formato": "2D",
+   "idioma": "En castellano",
+   "compra": "https://cineartecacodelphia.com.ar/pelicula/86/2bd7db3851134dd6a9ca90a911a24e88",
+   "src": "cacodelphia"
+  },
+  {
+   "c": "malba",
+   "p": "ciudad-de-maria",
+   "formato": "DCP",
+   "f": "2027-01-14",
+   "h": "18:00",
+   "ciclo": "MADO 2027",
+   "info": "https://otroscines.com/post/toda-la-programacion-de-mado-2027-tercera-semana-del-cine-recuperado",
+   "src": "mado"
+  },
+  {
+   "c": "malba",
+   "p": "los-demonios",
+   "formato": "DCP",
+   "f": "2027-01-14",
+   "h": "20:00",
+   "ciclo": "MADO 2027",
+   "info": "https://otroscines.com/post/toda-la-programacion-de-mado-2027-tercera-semana-del-cine-recuperado",
+   "src": "mado"
+  },
+  {
+   "c": "malba",
+   "p": "la-fuerza-del-mal",
+   "formato": "16mm",
+   "f": "2027-01-14",
+   "h": "22:30",
+   "ciclo": "MADO 2027",
+   "info": "https://otroscines.com/post/toda-la-programacion-de-mado-2027-tercera-semana-del-cine-recuperado",
+   "src": "mado"
+  },
+  {
+   "c": "museodelcine",
+   "p": "bajo-dos-banderas",
+   "formato": "16mm",
+   "f": "2027-01-15",
+   "h": "15:00",
+   "ciclo": "MADO 2027",
+   "info": "https://otroscines.com/post/toda-la-programacion-de-mado-2027-tercera-semana-del-cine-recuperado",
+   "gratis": true,
+   "src": "mado"
+  },
+  {
+   "c": "museodelcine",
+   "p": "las-pistas-lanhoyij-nmitaxanaxac",
+   "formato": "Digital",
+   "f": "2027-01-15",
+   "h": "17:00",
+   "ciclo": "MADO 2027",
+   "info": "https://otroscines.com/post/toda-la-programacion-de-mado-2027-tercera-semana-del-cine-recuperado",
+   "gratis": true,
+   "junto": [
+    "Los mensú · Augusto Daniel Pasquet · 1986 · 19 min"
+   ],
+   "src": "mado"
+  },
+  {
+   "c": "malba",
+   "p": "sofia-y-la-educacion-sexual",
+   "formato": "DCP",
+   "f": "2027-01-15",
+   "h": "18:00",
+   "ciclo": "MADO 2027",
+   "info": "https://otroscines.com/post/toda-la-programacion-de-mado-2027-tercera-semana-del-cine-recuperado",
+   "src": "mado"
+  },
+  {
+   "c": "malba",
+   "p": "ciudadano-peligroso-vida-y-epoca-de-abraham-polonsky",
+   "formato": "DCP",
+   "f": "2027-01-15",
+   "h": "20:00",
+   "ciclo": "MADO 2027",
+   "info": "https://otroscines.com/post/toda-la-programacion-de-mado-2027-tercera-semana-del-cine-recuperado",
+   "src": "mado"
+  },
+  {
+   "c": "malba",
+   "p": "the-argyle-secrets",
+   "formato": "DCP",
+   "f": "2027-01-15",
+   "h": "22:15",
+   "ciclo": "MADO 2027",
+   "info": "https://otroscines.com/post/toda-la-programacion-de-mado-2027-tercera-semana-del-cine-recuperado",
+   "src": "mado"
+  },
+  {
+   "c": "malba",
+   "p": "la-mujer-de-todos",
+   "formato": "DCP",
+   "f": "2027-01-15",
+   "h": "24:00",
+   "ciclo": "MADO 2027",
+   "info": "https://otroscines.com/post/toda-la-programacion-de-mado-2027-tercera-semana-del-cine-recuperado",
+   "src": "mado"
+  },
+  {
+   "c": "cacodelphia",
+   "p": "la-flor-parte-1",
+   "f": "2027-01-16",
+   "h": "11:00",
+   "formato": "2D",
+   "idioma": "En castellano",
+   "compra": "https://cineartecacodelphia.com.ar/pelicula/86/9f4097a426892f3466441fe16d6cfc9f",
+   "src": "cacodelphia"
+  },
+  {
+   "c": "museodelcine",
+   "p": "conversacion-con-eddie-muller",
+   "f": "2027-01-16",
+   "h": "15:00",
+   "ciclo": "MADO 2027",
+   "info": "https://otroscines.com/post/toda-la-programacion-de-mado-2027-tercera-semana-del-cine-recuperado",
+   "gratis": true,
+   "src": "mado"
+  },
+  {
+   "c": "museodelcine",
+   "p": "taller-de-cine-minero-un-cine-a-ras-de-tierra",
+   "formato": "Digital",
+   "f": "2027-01-16",
+   "h": "16:00",
+   "ciclo": "MADO 2027",
+   "info": "https://otroscines.com/post/toda-la-programacion-de-mado-2027-tercera-semana-del-cine-recuperado",
+   "gratis": true,
+   "src": "mado"
+  },
+  {
+   "c": "malba",
+   "p": "oxido-de-hierro-rescates-del-idac",
+   "formato": "Digital",
+   "f": "2027-01-16",
+   "h": "18:00",
+   "ciclo": "MADO 2027",
+   "info": "https://otroscines.com/post/toda-la-programacion-de-mado-2027-tercera-semana-del-cine-recuperado",
+   "src": "mado"
+  },
+  {
+   "c": "moderno",
+   "p": "programa-horacio-vallereggio",
+   "formato": "Super 8mm y digital",
+   "f": "2027-01-16",
+   "h": "18:00",
+   "ciclo": "MADO 2027",
+   "info": "https://otroscines.com/post/toda-la-programacion-de-mado-2027-tercera-semana-del-cine-recuperado",
+   "gratis": true,
+   "src": "mado"
+  },
+  {
+   "c": "museodelcine",
+   "p": "iracema-una-transa-amazonica",
+   "formato": "Digital",
+   "f": "2027-01-16",
+   "h": "18:00",
+   "ciclo": "MADO 2027",
+   "info": "https://otroscines.com/post/toda-la-programacion-de-mado-2027-tercera-semana-del-cine-recuperado",
+   "gratis": true,
+   "src": "mado"
+  },
+  {
+   "c": "lucida",
+   "p": "la-10-de-c4",
+   "f": "2027-01-16",
+   "h": "18:30",
+   "compra": "https://portal.salalucida.org/eventos/la-10-de-c4-todos-por-venezuela-e396",
+   "precio": "desde $10.000",
+   "src": "lucida"
+  },
+  {
+   "c": "helios",
+   "p": "la-bestia-humana",
+   "formato": "DCP",
+   "f": "2027-01-16",
+   "h": "20:00",
+   "ciclo": "MADO 2027",
+   "info": "https://otroscines.com/post/toda-la-programacion-de-mado-2027-tercera-semana-del-cine-recuperado",
+   "src": "mado"
+  },
+  {
+   "c": "malba",
+   "p": "la-bestia-humana",
+   "formato": "DCP",
+   "f": "2027-01-16",
+   "h": "20:00",
+   "ciclo": "MADO 2027",
+   "info": "https://otroscines.com/post/toda-la-programacion-de-mado-2027-tercera-semana-del-cine-recuperado",
+   "src": "mado"
+  },
+  {
+   "c": "malba",
+   "p": "muchacha-con-jacintos",
+   "formato": "DCP",
+   "f": "2027-01-16",
+   "h": "22:15",
+   "ciclo": "MADO 2027",
+   "info": "https://otroscines.com/post/toda-la-programacion-de-mado-2027-tercera-semana-del-cine-recuperado",
+   "src": "mado"
+  },
+  {
+   "c": "malba",
+   "p": "asesinatos-anunciados",
+   "formato": "DCP",
+   "f": "2027-01-16",
+   "h": "24:00",
+   "ciclo": "MADO 2027",
+   "info": "https://otroscines.com/post/toda-la-programacion-de-mado-2027-tercera-semana-del-cine-recuperado",
+   "src": "mado"
+  },
+  {
+   "c": "moderno",
+   "p": "programa-sinde-filipe",
+   "formato": "Digital",
+   "f": "2027-01-17",
+   "h": "17:00",
+   "ciclo": "MADO 2027",
+   "info": "https://otroscines.com/post/toda-la-programacion-de-mado-2027-tercera-semana-del-cine-recuperado",
+   "gratis": true,
+   "src": "mado"
+  },
+  {
+   "c": "museodelcine",
+   "p": "taller-de-cine-minero-un-cine-a-ras-de-tierra",
+   "formato": "Digital",
+   "f": "2027-01-17",
+   "h": "17:00",
+   "ciclo": "MADO 2027",
+   "info": "https://otroscines.com/post/toda-la-programacion-de-mado-2027-tercera-semana-del-cine-recuperado",
+   "gratis": true,
+   "src": "mado"
+  },
+  {
+   "c": "museodelcine",
+   "p": "programa-len-lye",
+   "formato": "Digital",
+   "f": "2027-01-17",
+   "h": "19:00",
+   "ciclo": "MADO 2027",
+   "info": "https://otroscines.com/post/toda-la-programacion-de-mado-2027-tercera-semana-del-cine-recuperado",
+   "gratis": true,
+   "junto": [
+    "Animaciones del Grupo Sur · 35 min"
+   ],
+   "src": "mado"
+  },
+  {
+   "c": "museodelcine",
+   "p": "copacabana-mon-amour",
+   "formato": "Digital",
+   "f": "2027-01-18",
+   "h": "15:00",
+   "ciclo": "MADO 2027",
+   "info": "https://otroscines.com/post/toda-la-programacion-de-mado-2027-tercera-semana-del-cine-recuperado",
+   "gratis": true,
+   "src": "mado"
+  },
+  {
+   "c": "museodelcine",
+   "p": "senda-sin-culpa",
+   "formato": "35mm",
+   "f": "2027-01-18",
+   "h": "17:00",
+   "ciclo": "MADO 2027",
+   "info": "https://otroscines.com/post/toda-la-programacion-de-mado-2027-tercera-semana-del-cine-recuperado",
+   "gratis": true,
+   "src": "mado"
+  },
+  {
+   "c": "malba",
+   "p": "los-demonios",
+   "formato": "DCP",
+   "f": "2027-01-18",
+   "h": "21:00",
+   "ciclo": "MADO 2027",
+   "info": "https://otroscines.com/post/toda-la-programacion-de-mado-2027-tercera-semana-del-cine-recuperado",
+   "src": "mado"
+  },
+  {
+   "c": "malba",
+   "p": "en-alas-de-papel",
+   "formato": "DCP",
+   "f": "2027-01-18",
+   "h": "23:30",
+   "ciclo": "MADO 2027",
+   "info": "https://otroscines.com/post/toda-la-programacion-de-mado-2027-tercera-semana-del-cine-recuperado",
+   "src": "mado"
+  },
+  {
+   "c": "fuc",
+   "p": "teverdad-orfila",
+   "formato": "Digital y 16mm",
+   "f": "2027-01-19",
+   "h": "17:00",
+   "ciclo": "MADO 2027",
+   "info": "https://otroscines.com/post/toda-la-programacion-de-mado-2027-tercera-semana-del-cine-recuperado",
+   "gratis": true,
+   "src": "mado"
+  },
+  {
+   "c": "trilce",
+   "p": "filomena-marturano",
+   "formato": "35mm",
+   "f": "2027-01-19",
+   "h": "19:00",
+   "ciclo": "MADO 2027",
+   "info": "https://otroscines.com/post/toda-la-programacion-de-mado-2027-tercera-semana-del-cine-recuperado",
+   "src": "mado"
+  },
+  {
+   "c": "trilce",
+   "p": "casamiento-en-buenos-aires",
+   "formato": "35mm",
+   "f": "2027-01-19",
+   "h": "21:00",
+   "ciclo": "MADO 2027",
+   "info": "https://otroscines.com/post/toda-la-programacion-de-mado-2027-tercera-semana-del-cine-recuperado",
+   "src": "mado"
+  },
+  {
+   "c": "museodelcine",
+   "p": "turbion",
+   "formato": "16mm",
+   "f": "2027-01-20",
+   "h": "15:00",
+   "ciclo": "MADO 2027",
+   "info": "https://otroscines.com/post/toda-la-programacion-de-mado-2027-tercera-semana-del-cine-recuperado",
+   "gratis": true,
+   "src": "mado"
+  },
+  {
+   "c": "museodelcine",
+   "p": "hollywood-studios",
+   "formato": "Digital",
+   "f": "2027-01-20",
+   "h": "17:00",
+   "ciclo": "MADO 2027",
+   "info": "https://otroscines.com/post/toda-la-programacion-de-mado-2027-tercera-semana-del-cine-recuperado",
+   "gratis": true,
+   "src": "mado"
+  },
+  {
+   "c": "trilce",
+   "p": "pena-sin-cadenas-pelicula-sorpresa",
+   "f": "2027-01-20",
+   "h": "19:00",
+   "formato": "Fílmico",
+   "compra": "https://publico.alternativateatral.com/entradas75124-pena-sin-cadenas?o=14",
+   "precio": "$10.000",
+   "src": "trilce"
+  },
+  {
+   "c": "malba",
+   "p": "los-desesperados",
+   "formato": "DCP",
+   "f": "2027-01-20",
+   "h": "21:00",
+   "ciclo": "MADO 2027",
+   "info": "https://otroscines.com/post/toda-la-programacion-de-mado-2027-tercera-semana-del-cine-recuperado",
+   "src": "mado"
+  },
+  {
+   "c": "trilce",
+   "p": "pena-sin-cadenas-pelicula-sorpresa",
+   "f": "2027-01-20",
+   "h": "21:00",
+   "formato": "Fílmico",
+   "compra": "https://publico.alternativateatral.com/entradas75124-pena-sin-cadenas?o=14",
+   "precio": "$10.000",
+   "src": "trilce"
+  },
+  {
+   "c": "malba",
+   "p": "del-sabado-al-domingo",
+   "formato": "DCP",
+   "f": "2027-01-20",
+   "h": "23:00",
+   "ciclo": "MADO 2027",
+   "info": "https://otroscines.com/post/toda-la-programacion-de-mado-2027-tercera-semana-del-cine-recuperado",
+   "src": "mado"
+  },
+  {
+   "c": "museodelcine",
+   "p": "los-ojos-azules-de-yonta",
+   "formato": "Digital",
+   "f": "2027-01-21",
+   "h": "15:00",
+   "ciclo": "MADO 2027",
+   "info": "https://otroscines.com/post/toda-la-programacion-de-mado-2027-tercera-semana-del-cine-recuperado",
+   "gratis": true,
+   "src": "mado"
+  },
+  {
+   "c": "museodelcine",
+   "p": "la-mesa-llena-films-de-la-filmoteca-narcisa-hirsch",
+   "formato": "Digital",
+   "f": "2027-01-21",
+   "h": "17:00",
+   "ciclo": "MADO 2027",
+   "info": "https://otroscines.com/post/toda-la-programacion-de-mado-2027-tercera-semana-del-cine-recuperado",
+   "gratis": true,
+   "src": "mado"
+  },
+  {
+   "c": "cacodelphia",
+   "p": "biografia-de-jorge-luis-borges",
+   "f": "2027-01-21",
+   "h": "18:00",
+   "formato": "2D",
+   "idioma": "En castellano",
+   "compra": "https://cineartecacodelphia.com.ar/pelicula/86/2bd7db3851134dd6a9ca90a911a24e88",
+   "src": "cacodelphia"
+  },
+  {
+   "c": "malba",
+   "p": "el-cine-de-las-escuelas-de-cine",
+   "formato": "Digital y 16mm",
+   "f": "2027-01-21",
+   "h": "19:00",
+   "ciclo": "MADO 2027",
+   "info": "https://otroscines.com/post/toda-la-programacion-de-mado-2027-tercera-semana-del-cine-recuperado",
+   "src": "mado"
+  },
+  {
+   "c": "malba",
+   "p": "athens-ga-inside-out",
+   "formato": "DCP",
+   "f": "2027-01-21",
+   "h": "21:00",
+   "ciclo": "MADO 2027",
+   "info": "https://otroscines.com/post/toda-la-programacion-de-mado-2027-tercera-semana-del-cine-recuperado",
+   "src": "mado"
+  },
+  {
+   "c": "malba",
+   "p": "el-trueno-entre-las-hojas",
+   "formato": "35mm",
+   "f": "2027-01-21",
+   "h": "23:00",
+   "ciclo": "MADO 2027",
+   "info": "https://otroscines.com/post/toda-la-programacion-de-mado-2027-tercera-semana-del-cine-recuperado",
+   "src": "mado"
+  },
+  {
+   "c": "museodelcine",
+   "p": "una-tarde-en-uncipar",
+   "formato": "Super 8mm",
+   "f": "2027-01-22",
+   "h": "14:00",
+   "ciclo": "MADO 2027",
+   "info": "https://otroscines.com/post/toda-la-programacion-de-mado-2027-tercera-semana-del-cine-recuperado",
+   "gratis": true,
+   "src": "mado"
+  },
+  {
+   "c": "museodelcine",
+   "p": "hay-unos-tipos-abajo",
+   "formato": "35mm",
+   "f": "2027-01-22",
+   "h": "16:30",
+   "ciclo": "MADO 2027",
+   "info": "https://otroscines.com/post/toda-la-programacion-de-mado-2027-tercera-semana-del-cine-recuperado",
+   "gratis": true,
+   "src": "mado"
+  },
+  {
+   "c": "malba",
+   "p": "pasion-lejana",
+   "formato": "DCP",
+   "f": "2027-01-22",
+   "h": "18:00",
+   "ciclo": "MADO 2027",
+   "info": "https://otroscines.com/post/toda-la-programacion-de-mado-2027-tercera-semana-del-cine-recuperado",
+   "src": "mado"
+  },
+  {
+   "c": "york",
+   "p": "la-bestia-humana",
+   "formato": "DCP",
+   "f": "2027-01-22",
+   "h": "18:30",
+   "ciclo": "MADO 2027",
+   "info": "https://otroscines.com/post/toda-la-programacion-de-mado-2027-tercera-semana-del-cine-recuperado",
+   "gratis": true,
+   "src": "mado"
+  },
+  {
+   "c": "arthaus",
+   "p": "buster-and-billie",
+   "formato": "Digital",
+   "f": "2027-01-22",
+   "h": "20:00",
+   "ciclo": "MADO 2027",
+   "info": "https://otroscines.com/post/toda-la-programacion-de-mado-2027-tercera-semana-del-cine-recuperado",
+   "src": "mado"
+  },
+  {
+   "c": "malba",
+   "p": "un-casco-alla-un-casco-aca",
+   "formato": "DCP",
+   "f": "2027-01-22",
+   "h": "20:00",
+   "ciclo": "MADO 2027",
+   "info": "https://otroscines.com/post/toda-la-programacion-de-mado-2027-tercera-semana-del-cine-recuperado",
+   "src": "mado"
+  },
+  {
+   "c": "york",
+   "p": "documentales-musicales-de-la-universidad-de-yale",
+   "formato": "Digital",
+   "f": "2027-01-22",
+   "h": "20:30",
+   "ciclo": "MADO 2027",
+   "info": "https://otroscines.com/post/toda-la-programacion-de-mado-2027-tercera-semana-del-cine-recuperado",
+   "gratis": true,
+   "src": "mado"
+  },
+  {
+   "c": "malba",
+   "p": "la-buena-vida",
+   "formato": "DCP",
+   "f": "2027-01-22",
+   "h": "22:30",
+   "ciclo": "MADO 2027",
+   "info": "https://otroscines.com/post/toda-la-programacion-de-mado-2027-tercera-semana-del-cine-recuperado",
+   "src": "mado"
+  },
+  {
+   "c": "malba",
+   "p": "espantapajaros-en-un-huerto-de-pepinos",
+   "formato": "DCP",
+   "f": "2027-01-22",
+   "h": "24:00",
+   "ciclo": "MADO 2027",
+   "info": "https://otroscines.com/post/toda-la-programacion-de-mado-2027-tercera-semana-del-cine-recuperado",
+   "src": "mado"
+  },
+  {
+   "c": "cacodelphia",
+   "p": "la-flor-parte-2",
+   "f": "2027-01-23",
+   "h": "11:00",
+   "formato": "2D",
+   "idioma": "En castellano",
+   "compra": "https://cineartecacodelphia.com.ar/pelicula/86/8ac020e613bda7cedc0711ca218aae93",
+   "src": "cacodelphia"
+  },
+  {
+   "c": "museodelcine",
+   "p": "en-busca-de-arauco-radal",
+   "f": "2027-01-23",
+   "h": "14:00",
+   "ciclo": "MADO 2027",
+   "info": "https://otroscines.com/post/toda-la-programacion-de-mado-2027-tercera-semana-del-cine-recuperado",
+   "gratis": true,
+   "src": "mado"
+  },
+  {
+   "c": "museodelcine",
+   "p": "un-instante-cualquiera-animacion-peruana",
+   "formato": "Digital",
+   "f": "2027-01-23",
+   "h": "16:00",
+   "ciclo": "MADO 2027",
+   "info": "https://otroscines.com/post/toda-la-programacion-de-mado-2027-tercera-semana-del-cine-recuperado",
+   "gratis": true,
+   "junto": [
+    "El barrilete · Dino Minitti · 1958 · 11 min"
+   ],
+   "src": "mado"
+  },
+  {
+   "c": "malba",
+   "p": "el-cine-en-casa-edison-home-kinetoscope",
+   "formato": "Digital",
+   "musica": true,
+   "f": "2027-01-23",
+   "h": "18:00",
+   "ciclo": "MADO 2027",
+   "info": "https://otroscines.com/post/toda-la-programacion-de-mado-2027-tercera-semana-del-cine-recuperado",
+   "src": "mado"
+  },
+  {
+   "c": "museodelcine",
+   "p": "cien-anos-de-sergio-bravo",
+   "formato": "Digital",
+   "f": "2027-01-23",
+   "h": "18:00",
+   "ciclo": "MADO 2027",
+   "info": "https://otroscines.com/post/toda-la-programacion-de-mado-2027-tercera-semana-del-cine-recuperado",
+   "gratis": true,
+   "src": "mado"
+  },
+  {
+   "c": "arthaus",
+   "p": "nuevediario",
+   "formato": "Digital",
+   "f": "2027-01-23",
+   "h": "19:30",
+   "ciclo": "MADO 2027",
+   "info": "https://otroscines.com/post/toda-la-programacion-de-mado-2027-tercera-semana-del-cine-recuperado",
+   "src": "mado"
+  },
+  {
+   "c": "malba",
+   "p": "pasiones-tragicas",
+   "formato": "DCP",
+   "musica": true,
+   "f": "2027-01-23",
+   "h": "19:30",
+   "ciclo": "MADO 2027",
+   "info": "https://otroscines.com/post/toda-la-programacion-de-mado-2027-tercera-semana-del-cine-recuperado",
+   "src": "mado"
+  },
+  {
+   "c": "helios",
+   "p": "la-buena-vida",
+   "formato": "DCP",
+   "f": "2027-01-23",
+   "h": "20:00",
+   "ciclo": "MADO 2027",
+   "info": "https://otroscines.com/post/toda-la-programacion-de-mado-2027-tercera-semana-del-cine-recuperado",
+   "src": "mado"
+  },
+  {
+   "c": "york",
+   "p": "ciudadano-peligroso-vida-y-epoca-de-abraham-polonsky",
+   "formato": "DCP",
+   "f": "2027-01-23",
+   "h": "20:30",
+   "ciclo": "MADO 2027",
+   "info": "https://otroscines.com/post/toda-la-programacion-de-mado-2027-tercera-semana-del-cine-recuperado",
+   "gratis": true,
+   "src": "mado"
+  },
+  {
+   "c": "malba",
+   "p": "esposas-imprudentes",
+   "formato": "DCP",
+   "musica": true,
+   "f": "2027-01-23",
+   "h": "21:30",
+   "ciclo": "MADO 2027",
+   "info": "https://otroscines.com/post/toda-la-programacion-de-mado-2027-tercera-semana-del-cine-recuperado",
+   "src": "mado"
+  },
+  {
+   "c": "museodelcine",
+   "p": "el-corazon-de-los-andes",
+   "formato": "Digital",
+   "f": "2027-01-24",
+   "h": "16:00",
+   "ciclo": "MADO 2027",
+   "info": "https://otroscines.com/post/toda-la-programacion-de-mado-2027-tercera-semana-del-cine-recuperado",
+   "gratis": true,
+   "junto": [
+    "La Facultad de Química Industrial e Ingeniería de Santa Fe · Producción de Federico Valle · 1928 · 30 min"
+   ],
+   "src": "mado"
+  },
+  {
+   "c": "malba",
+   "p": "wildwood-nj",
+   "formato": "DCP",
+   "f": "2027-01-24",
+   "h": "18:00",
+   "ciclo": "MADO 2027",
+   "info": "https://otroscines.com/post/toda-la-programacion-de-mado-2027-tercera-semana-del-cine-recuperado",
+   "src": "mado"
+  },
+  {
+   "c": "museodelcine",
+   "p": "paseos-sin-rumbo-entre-generos-fotografia-y-cine-de-vanguardia-checos",
+   "formato": "Digital",
+   "f": "2027-01-24",
+   "h": "18:00",
+   "ciclo": "MADO 2027",
+   "info": "https://otroscines.com/post/toda-la-programacion-de-mado-2027-tercera-semana-del-cine-recuperado",
+   "gratis": true,
+   "src": "mado"
+  },
+  {
+   "c": "arthaus",
+   "p": "el-amor-primera-parte",
+   "formato": "Digital",
+   "f": "2027-01-24",
+   "h": "20:00",
+   "ciclo": "MADO 2027",
+   "info": "https://otroscines.com/post/toda-la-programacion-de-mado-2027-tercera-semana-del-cine-recuperado",
+   "src": "mado"
+  },
+  {
+   "c": "malba",
+   "p": "el-topo",
+   "formato": "DCP",
+   "f": "2027-01-24",
+   "h": "20:00",
+   "ciclo": "MADO 2027",
+   "info": "https://otroscines.com/post/toda-la-programacion-de-mado-2027-tercera-semana-del-cine-recuperado",
+   "src": "mado"
+  },
+  {
+   "c": "malba",
+   "p": "amanecer",
+   "formato": "DCP",
+   "musica": true,
+   "f": "2027-01-24",
+   "h": "22:00",
+   "ciclo": "MADO 2027",
+   "info": "https://otroscines.com/post/toda-la-programacion-de-mado-2027-tercera-semana-del-cine-recuperado",
+   "junto": [
+    "¡Un Chaplin criollo! · Oscar Sagarra y Estanislao Leski · 6 min"
+   ],
+   "src": "mado"
+  },
+  {
+   "c": "trilce",
+   "p": "pena-sin-cadenas-pelicula-sorpresa",
+   "f": "2027-01-27",
+   "h": "19:00",
+   "formato": "Fílmico",
+   "compra": "https://publico.alternativateatral.com/entradas75124-pena-sin-cadenas?o=14",
+   "precio": "$10.000",
+   "src": "trilce"
+  },
+  {
+   "c": "trilce",
+   "p": "pena-sin-cadenas-pelicula-sorpresa",
+   "f": "2027-01-27",
+   "h": "21:00",
+   "formato": "Fílmico",
+   "compra": "https://publico.alternativateatral.com/entradas75124-pena-sin-cadenas?o=14",
+   "precio": "$10.000",
+   "src": "trilce"
+  },
+  {
+   "c": "cacodelphia",
+   "p": "biografia-de-jorge-luis-borges",
+   "f": "2027-01-28",
+   "h": "18:00",
+   "formato": "2D",
+   "idioma": "En castellano",
+   "compra": "https://cineartecacodelphia.com.ar/pelicula/86/2bd7db3851134dd6a9ca90a911a24e88",
+   "src": "cacodelphia"
+  }
+ ]
+}
