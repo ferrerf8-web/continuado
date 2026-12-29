@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-29T20:02:06.298Z",
+ "generado": "2026-12-29T20:08:00.582Z",
  "desde": "2026-12-29",
  "hasta": "2027-01-29",
  "fuentes": {
@@ -8,28 +8,28 @@
    "funciones": 0,
    "hasta": null,
    "ultimaPublicada": "2027-03-05",
-   "revisado": "2026-12-29T20:01:31.599Z"
-  },
-  "trilce": {
-   "ok": true,
-   "funciones": 6,
-   "hasta": "2027-01-27",
-   "ultimaPublicada": "2027-01-27",
-   "revisado": "2026-12-29T20:01:32.509Z"
+   "revisado": "2026-12-29T20:07:27.069Z"
   },
   "amorina": {
    "ok": true,
    "funciones": 2,
    "hasta": "2026-12-31",
    "ultimaPublicada": "2026-12-31",
-   "revisado": "2026-12-29T20:01:32.597Z"
+   "revisado": "2026-12-29T20:07:28.486Z"
   },
   "recoleta": {
    "ok": true,
    "funciones": 0,
    "hasta": null,
    "ultimaPublicada": null,
-   "revisado": "2026-12-29T20:01:32.687Z"
+   "revisado": "2026-12-29T20:07:28.541Z"
+  },
+  "trilce": {
+   "ok": true,
+   "funciones": 6,
+   "hasta": "2027-01-27",
+   "ultimaPublicada": "2027-01-27",
+   "revisado": "2026-12-29T20:07:28.656Z"
   },
   "lugones": {
    "ok": false,
@@ -40,13 +40,6 @@
    "aviso": "Nos reencontramos con más cine en febrero de 2027",
    "error": "complejoteatral.gob.ar: HTTP 403"
   },
-  "mado": {
-   "ok": true,
-   "funciones": 61,
-   "hasta": "2027-01-24",
-   "ultimaPublicada": "2027-01-24",
-   "revisado": "2026-12-29T20:01:33.041Z"
-  },
   "cc25": {
    "ok": false,
    "funciones": 0,
@@ -55,31 +48,38 @@
    "revisado": "2026-12-29T15:39:09.204Z",
    "error": "cc25.org: HTTP 403"
   },
-  "lucida": {
+  "mado": {
    "ok": true,
-   "funciones": 1,
-   "hasta": "2027-01-16",
-   "ultimaPublicada": "2027-01-16",
-   "revisado": "2026-12-29T20:01:33.375Z"
-  },
-  "caligari": {
-   "ok": true,
-   "funciones": 21,
-   "hasta": "2027-01-29",
-   "ultimaPublicada": "2027-02-03",
-   "revisado": "2026-12-29T20:01:33.699Z"
+   "funciones": 61,
+   "hasta": "2027-01-24",
+   "ultimaPublicada": "2027-01-24",
+   "revisado": "2026-12-29T20:07:28.946Z"
   },
   "palacio": {
    "ok": false,
    "error": "palaciolibertad.gob.ar: HTTP 403",
    "funciones": 0
   },
+  "lucida": {
+   "ok": true,
+   "funciones": 1,
+   "hasta": "2027-01-16",
+   "ultimaPublicada": "2027-01-16",
+   "revisado": "2026-12-29T20:07:29.637Z"
+  },
+  "caligari": {
+   "ok": true,
+   "funciones": 21,
+   "hasta": "2027-01-29",
+   "ultimaPublicada": "2027-02-03",
+   "revisado": "2026-12-29T20:07:29.648Z"
+  },
   "arthaus": {
    "ok": true,
    "funciones": 0,
    "hasta": null,
    "ultimaPublicada": "2026-12-05",
-   "revisado": "2026-12-29T20:01:34.049Z",
+   "revisado": "2026-12-29T20:07:29.857Z",
    "aviso": "Reabre el 21 de enero"
   },
   "cosmos": {
@@ -87,31 +87,24 @@
    "funciones": 16,
    "hasta": "2026-12-30",
    "ultimaPublicada": "2026-12-30",
-   "revisado": "2026-12-29T20:01:34.108Z"
+   "revisado": "2026-12-29T20:07:30.020Z"
   },
   "gaumont": {
    "ok": true,
    "funciones": 91,
    "hasta": "2027-01-06",
    "ultimaPublicada": "2027-01-06",
-   "revisado": "2026-12-29T20:01:37.814Z"
+   "revisado": "2026-12-29T20:07:34.509Z"
   },
   "cacodelphia": {
    "ok": true,
    "funciones": 66,
    "hasta": "2027-01-28",
    "ultimaPublicada": "2027-01-30",
-   "revisado": "2026-12-29T20:02:04.780Z"
+   "revisado": "2026-12-29T20:08:00.274Z"
   }
  },
  "pelis": {
-  "pena-sin-cadenas-pelicula-sorpresa": {
-   "titulo": "Peña sin cadenas: película sorpresa",
-   "dir": "Presenta Fernando Martín Peña",
-   "dur": 120,
-   "genero": "Sorpresa",
-   "frase": "Una película en fílmico que nadie sabe cuál es hasta que se apaga la luz."
-  },
   "felicidades": {
    "titulo": "Felicidades",
    "dir": "Lucho Bender",
@@ -132,6 +125,13 @@
    "poster": "posters/el-hilo-fantasma.jpg",
    "frase": "Un modisto obsesivo, una musa que no obedece y un amor servido con hongos.",
    "lb": "phantom-thread"
+  },
+  "pena-sin-cadenas-pelicula-sorpresa": {
+   "titulo": "Peña sin cadenas: película sorpresa",
+   "dir": "Presenta Fernando Martín Peña",
+   "dur": 120,
+   "genero": "Sorpresa",
+   "frase": "Una película en fílmico que nadie sabe cuál es hasta que se apaga la luz."
   },
   "ciudad-de-maria": {
    "titulo": "Ciudad de María",
