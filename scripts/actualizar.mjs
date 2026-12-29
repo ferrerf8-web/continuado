@@ -167,6 +167,58 @@ const FUENTES = {
     const base = 'https://www.amorina.club', ev = await bajar(base + '/upcoming-events.json', 'json');
     return ev.flatMap(e => e.films.map(p => ({ peli: { titulo: p.title, anio: p.year, poster: url(p.poster, base) }, f: e.date, h: hora(p.time), compra: base + '/#cartelera', ciclo: e.films.length > 1 ? 'Doble programa' : null })));
   },
+  async palacio() {
+    // Cada ciclo trae una "Agenda" (día, hora y película) y después la "Programación" con las fichas.
+    const ev = await bajar('https://palaciolibertad.gob.ar/wp-json/wp/v2/mec-events?per_page=40&mec_category=153&_fields=title,link,date,excerpt,content', 'json');
+    if (!Array.isArray(ev) || !ev.length) throw new Error('no se encontró la programación de cine');
+    const out = [], DS = ['domingo', 'lunes', 'martes', 'miercoles', 'jueves', 'viernes', 'sabado'], n = x => clave(x || ''), HS = /(\d{1,2})(?:[:.](\d{2}))?(?= ?(?:h|y \d))/g;
+    const horas = x => [...x.matchAll(HS)].map(m => m[1].padStart(2, '0') + ':' + (m[2] || '00'));
+    // "Domingos 6 y 13 de diciembre": devuelve [día, mes] de cada número.
+    const dias = x => [...x.matchAll(/((?:\d{1,2}(?:, | y | e )?)+) de (\p{L}+)/gu)].flatMap(m => { const mes = MESES.indexOf(m[2].toLowerCase()) + 1; return mes ? (m[1].match(/\d+/g) || []).map(d => [+d, mes]) : []; });
+    for (const e of ev) {
+      // La fecha se cuenta desde que se publicó la nota, así un ciclo viejo no aparece como nuevo.
+      const pub = e.date.slice(0, 10), armar = (d, mes) => { const a = +pub.slice(0, 4), f = fecha(d, mes, a); return f < masDias(pub, -20) ? fecha(d, mes, a + 1) : f; };
+      const tit = texto(e.title.rendered), res = texto(e.excerpt.rendered), t = texto(e.content.rendered), [antes, prog = ''] = t.split(/\nProgramación\n/), agenda = (antes.split(/(?:^|\n)Agenda ?\n/)[1] || '').split('\n');
+      const deRes = dias(res), info = e.link, fichas = {}, ls = prog.split('\n');
+      ls.forEach((l, i) => { const m = l.match(/^(.{3,80}?)\. (\d{4})[’']?\. (\d+) ?(?:[’']|min)[^.]*\.(?: ([^.]+)\.)?/); if (!i || !m) return; const [, orig, dir] = m[1].match(/^(.+)\. (.+)$/) || [, null, m[1]]; fichas[n(ls[i - 1])] = { titulo: ls[i - 1].trim(), orig, dir, anio: +m[2], dur: +m[3], genero: m[4], sinopsis: ls[i + 1] }; });
+      const poner = (titulo, f, h) => { titulo = titulo.replace(/^Largometraje: /i, '').replace(/(?: \+ charlas?\b|, con música en vivo).*$/i, '').trim(); if (titulo && !/^cortometrajes?\b/i.test(titulo)) out.push({ peli: fichas[n(titulo)] || (([, a, b]) => ({ titulo: a, dir: b }))(titulo.match(/^(.+), de (\p{Lu}.+)$/u) || [, titulo]), f, h, info, ciclo: tit.length < 60 && n(tit) !== n(titulo) ? tit : null, gratis: true }); };
+      let dia = deRes.length === 1 ? armar(...deRes[0]) : null, hubo = false;
+      for (const l of agenda) {
+        const c = l.match(/^(\p{L}+?)s? (\d{1,2})(?: de (\p{L}+))?\s*$/u), k = c && DS.indexOf(n(c[1]).replace(/^(sabado|domingo)s$/, '$1'));
+        if (c && k >= 0) { const mes = c[3] ? MESES.indexOf(c[3].toLowerCase()) + 1 : deRes.find(x => x[0] === +c[2])?.[1]; dia = mes ? armar(+c[2], mes) : null; if (dia && diaSem(dia) !== k) dia = null; continue; }
+        const p = l.match(/^(\d{1,2}(?:[:.]\d{2})?) ?h(?:s|oras)?\b[^:]*: *(.+)$/); if (p) { hubo = true; if (dia) poner(p[2], dia, horas(p[1] + ' h')[0]); }
+      }
+      // Ciclos de una sola película: "Sábados 5 y 12 de diciembre, 19 h".
+      const una = Object.values(fichas), solo = tit.match(/^(.+), de (.+)$/);
+      if (!hubo && (una.length === 1 || solo)) for (const l of [agenda.find(x => dias(x).length) || res]) for (const [d, mes] of dias(l)) for (const h of horas(l.replace(/^.* de \p{L}+/u, ''))) out.push({ peli: una[0] || { titulo: solo[1], dir: solo[2] }, f: armar(d, mes), h, info, gratis: true });
+    }
+    const aviso = texto(await bajar('https://palaciolibertad.gob.ar/').catch(() => '')).match(/a partir del (\d{1,2} de \p{L}+)/iu);
+    return Object.assign(out, { aviso: aviso && !out.some(x => x.f >= hoy) ? 'Reabre el ' + aviso[1].toLowerCase() : null });
+  },
+  async recoleta(desde) {
+    // Su sitio solo responde por http. La agenda filtrada por cine (categoría 9) lista películas sueltas y ciclos.
+    const base = 'http://www.centroculturalrecoleta.org', links = h => [...new Set([...h.matchAll(/href="(?:https?:\/\/(?:www\.)?centroculturalrecoleta\.org)?(\/agenda\/[^"#?]+)"/g)].map(m => m[1]))], out = [];
+    const DS = ['dom', 'lun', 'mar', 'mie', 'jue', 'vie', 'sab'], ag = desde ? '' : await bajar(base + '/agenda?categoria=9');
+    if (!desde && !/filter-category-select/.test(ag)) throw new Error('cambió la agenda');
+    const vistos = new Set(), leer = async (l, ciclo) => {
+      if (vistos.has(l)) return; vistos.add(l);
+      const h = await bajar(base + l), i = h.indexOf('<h2>Actividades</h2>');
+      const t = texto(h).split(/\n#Cine\n/)[1]?.split('\n#elrecoleta')[0]; if (!t) return;
+      const [titulo, cuando = '', ...resto] = t.split('\n');
+      if (l.startsWith('/agenda/ciclos/')) { for (const x of links(i < 0 ? '' : h.slice(i, h.indexOf('</ul>', i)))) await leer(x, titulo); return; }
+      const f = resto.join('\n').match(/dirigida por ([^\n]+?)\. ([^\n]*?),? (\d{4})[.,] *Duraci[óo]n: *(\d+)/), hs = [...cuando.matchAll(/(\d{1,2})(?:[:.](\d{2}))? ?h/g)].map(m => m[1].padStart(2, '0') + ':' + (m[2] || '00'));
+      const peli = { titulo, dir: f?.[1], pais: f?.[2].replace(/^EE\.? ?UU\.?$/, 'Estados Unidos'), anio: +f?.[3] || 0, dur: +f?.[4] || 0, sinopsis: resto[0] };
+      // "Vie. 11.12" viene sin año: vale el año más cercano en que esa fecha cae en ese día de la semana.
+      let ds = null;
+      for (const m of cuando.split('|')[0].matchAll(/(?:(\p{L}{3})\p{L}*\.? )?(\d{1,2})\.(\d{1,2})/gu)) {
+        const d = m[1] ? DS.indexOf(clave(m[1])) : -1; if (d >= 0) ds = d;
+        const a = +hoy.slice(0, 4), dia = [a, a + 1, a - 1].map(y => fecha(m[2], m[3], y)).filter(x => ds === null || diaSem(x) === ds).sort((x, y) => Math.abs(new Date(x) - new Date(hoy)) - Math.abs(new Date(y) - new Date(hoy)))[0];
+        if (dia) for (const h of hs) out.push({ peli, f: dia, h, ciclo: ciclo || null, info: base + l, gratis: true });
+      }
+    };
+    for (const l of desde || links(ag.slice(ag.indexOf('filter-category-select')))) await leer(l);
+    return out;
+  },
   async cc25() {
     const h = await bajar('https://cc25.org/cine/'), out = [];
     // Los títulos vienen como "07-02 – Blondi"; la hora está en la ficha.
