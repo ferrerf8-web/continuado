@@ -268,6 +268,8 @@ funciones.sort((a, b) => (a.f + a.h).localeCompare(b.f + b.h) || a.c.localeCompa
 if (!funciones.length) { console.error('No se obtuvo ninguna función: se conserva la cartelera anterior.', fuentes); process.exit(1); }
 const usadas = new Set(funciones.map(x => x.p));
 for (const k in pelis) if (!usadas.has(k)) delete pelis[k];
+const fichas = await leer('letterboxd.json', {});
+for (const k in pelis) if (fichas[k]) pelis[k].lb = fichas[k];
 // posters.tar trae los pósters en un solo paquete; un archivo suelto en posters/ le gana.
 if (existsSync(path.join(RAIZ, 'posters.tar'))) { const t = await mkdtemp(path.join(tmpdir(), 'posters-')); execFileSync('tar', ['-xf', path.join(RAIZ, 'posters.tar'), '-C', t]); await cp(path.join(t, 'posters'), path.join(RAIZ, 'posters'), { recursive: true, force: false }); }
 // Los pósters originales guardados en posters/ tienen prioridad sobre el que manda la sala.
