@@ -23,7 +23,7 @@ const desc = `${fs.length} funciones en salas alternativas de Buenos Aires: hora
 const cabeza = (t, d, ruta) => `<title>${esc(t)}</title>
 <meta name="description" content="${esc(d)}">
 <link rel="canonical" href="${esc(base + ruta)}">
-<link rel="icon" href="${esc(base)}favicon.svg" type="image/svg+xml">
+<link rel="icon" href="${esc(base)}icono.svg" type="image/svg+xml">
 <meta name="theme-color" content="#17110e">
 <meta property="og:type" content="website"><meta property="og:locale" content="es_AR"><meta property="og:site_name" content="Brandy">
 <meta property="og:title" content="${esc(t)}"><meta property="og:description" content="${esc(d)}"><meta property="og:url" content="${esc(base + ruta)}">
