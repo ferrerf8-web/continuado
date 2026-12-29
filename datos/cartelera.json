@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-29T15:39:16.835Z",
+ "generado": "2026-12-29T15:52:32.389Z",
  "desde": "2026-12-29",
  "hasta": "2027-01-29",
  "fuentes": {
@@ -8,79 +8,81 @@
    "funciones": 0,
    "hasta": null,
    "ultimaPublicada": "2027-03-05",
-   "revisado": "2026-12-29T15:39:07.966Z"
-  },
-  "arthaus": {
-   "ok": true,
-   "funciones": 0,
-   "hasta": null,
-   "ultimaPublicada": "2026-12-05",
-   "revisado": "2026-12-29T15:39:07.988Z",
-   "aviso": "Reabre el 21 de enero"
+   "revisado": "2026-12-29T15:52:23.675Z"
   },
   "amorina": {
    "ok": true,
    "funciones": 2,
    "hasta": "2026-12-31",
    "ultimaPublicada": "2026-12-31",
-   "revisado": "2026-12-29T15:39:08.049Z"
-  },
-  "cosmos": {
-   "ok": true,
-   "funciones": 16,
-   "hasta": "2026-12-30",
-   "ultimaPublicada": "2026-12-30",
-   "revisado": "2026-12-29T15:39:08.108Z"
-  },
-  "lugones": {
-   "ok": true,
-   "funciones": 0,
-   "hasta": null,
-   "ultimaPublicada": null,
-   "revisado": "2026-12-29T15:39:08.547Z",
-   "aviso": "Nos reencontramos con más cine en febrero de 2027"
-  },
-  "lucida": {
-   "ok": true,
-   "funciones": 1,
-   "hasta": "2027-01-16",
-   "ultimaPublicada": "2027-01-16",
-   "revisado": "2026-12-29T15:39:08.684Z"
-  },
-  "cc25": {
-   "ok": true,
-   "funciones": 0,
-   "hasta": null,
-   "ultimaPublicada": null,
-   "revisado": "2026-12-29T15:39:09.204Z"
+   "revisado": "2026-12-29T15:52:24.329Z"
   },
   "trilce": {
    "ok": true,
    "funciones": 6,
    "hasta": "2027-01-27",
    "ultimaPublicada": "2027-01-27",
-   "revisado": "2026-12-29T15:39:09.248Z"
+   "revisado": "2026-12-29T15:52:24.663Z"
+  },
+  "lugones": {
+   "ok": false,
+   "funciones": 0,
+   "hasta": null,
+   "ultimaPublicada": null,
+   "revisado": "2026-12-29T15:39:08.547Z",
+   "aviso": "Nos reencontramos con más cine en febrero de 2027",
+   "error": "complejoteatral.gob.ar: HTTP 403"
+  },
+  "cc25": {
+   "ok": false,
+   "funciones": 0,
+   "hasta": null,
+   "ultimaPublicada": null,
+   "revisado": "2026-12-29T15:39:09.204Z",
+   "error": "cc25.org: HTTP 403"
   },
   "mado": {
    "ok": true,
    "funciones": 61,
    "hasta": "2027-01-24",
    "ultimaPublicada": "2027-01-24",
-   "revisado": "2026-12-29T15:39:09.406Z"
+   "revisado": "2026-12-29T15:52:25.144Z"
+  },
+  "lucida": {
+   "ok": true,
+   "funciones": 1,
+   "hasta": "2027-01-16",
+   "ultimaPublicada": "2027-01-16",
+   "revisado": "2026-12-29T15:52:25.694Z"
+  },
+  "cosmos": {
+   "ok": true,
+   "funciones": 16,
+   "hasta": "2026-12-30",
+   "ultimaPublicada": "2026-12-30",
+   "revisado": "2026-12-29T15:52:25.828Z"
+  },
+  "arthaus": {
+   "ok": true,
+   "funciones": 0,
+   "hasta": null,
+   "ultimaPublicada": "2026-12-05",
+   "revisado": "2026-12-29T15:52:25.978Z",
+   "aviso": "Reabre el 21 de enero"
   },
   "gaumont": {
    "ok": true,
    "funciones": 93,
    "hasta": "2027-01-06",
    "ultimaPublicada": "2027-01-06",
-   "revisado": "2026-12-29T15:39:12.217Z"
+   "revisado": "2026-12-29T15:52:29.105Z"
   },
   "cacodelphia": {
    "ok": true,
    "funciones": 64,
    "hasta": "2027-01-28",
    "ultimaPublicada": "2027-01-30",
-   "revisado": "2026-12-29T15:39:16.821Z"
+   "revisado": "2026-12-29T15:52:32.378Z"
   }
  },
  "pelis": {
@@ -102,94 +104,6 @@
    "genero": "Drama",
    "poster": "https://www.amorina.club/assets/posters/diciembre-2026/phantom-thread-poster.webp",
    "frase": "Un modisto obsesivo, una musa que no obedece y un amor servido con hongos."
-  },
-  "tiempos-de-ilusion": {
-   "titulo": "Tiempos de ilusión",
-   "dir": "Olivier Nakache y Éric Toledano",
-   "pais": "Francia",
-   "anio": 2026,
-   "dur": 119,
-   "genero": "Comedia",
-   "poster": "https://cosmos.uba.ar/uploads/854bc0f16e2b89c65956cef5bcc8ed11.jpg",
-   "frase": "Tener trece años en un suburbio de París, en 1985, con toda la música de la época."
-  },
-  "el-gran-arco": {
-   "titulo": "El gran arco",
-   "dir": "Stéphan Demoustier",
-   "pais": "Francia",
-   "anio": 2025,
-   "dur": 107,
-   "genero": "Drama",
-   "poster": "https://cosmos.uba.ar/uploads/6e70f7659f08422b8b6bc19a8de04492.jpg",
-   "frase": "Un arquitecto casi desconocido gana el concurso del siglo y tiene que construir el Arco de La Défense."
-  },
-  "la-pequena-hermana": {
-   "titulo": "La pequeña hermana",
-   "dir": "Hafsia Herzi",
-   "pais": "Francia",
-   "anio": 2025,
-   "dur": 108,
-   "genero": "Drama",
-   "poster": "https://cosmos.uba.ar/uploads/ed8c421dc0b12a0d0ad85ea72e46a071.jpg",
-   "frase": "Fátima entra a la universidad y busca cómo hacer convivir la fe, la familia y el deseo."
-  },
-  "padre-madre-hermana-hermano": {
-   "titulo": "Padre madre hermana hermano",
-   "dir": "Jim Jarmusch",
-   "pais": "Estados Unidos",
-   "anio": 2025,
-   "dur": 110,
-   "genero": "Drama",
-   "poster": "https://cosmos.uba.ar/uploads/32b2ebff8125d30072b7a364d096ba1c.jpg",
-   "frase": "Tres reencuentros familiares, en tres países, con todo lo que nadie se anima a decir."
-  },
-  "el-heroe-de-berlin": {
-   "titulo": "El héroe de Berlín",
-   "dir": "Wolfgang Becker y Achim von Borries",
-   "pais": "Alemania",
-   "anio": 2025,
-   "genero": "Comedia",
-   "poster": "https://cosmos.uba.ar/uploads/7aa44bf2b07ed6c6755095da6e441cdc.jpg",
-   "frase": "Un dueño de videoclub se vuelve héroe nacional por una hazaña que no fue tan así."
-  },
-  "la-cena": {
-   "titulo": "La cena",
-   "dir": "Manuel Gómez Pereira",
-   "pais": "España",
-   "anio": 2025,
-   "dur": 106,
-   "genero": "Comedia",
-   "poster": "https://cosmos.uba.ar/uploads/36e4939d0c032a1cd7726f88f3f86fc3.jpg",
-   "frase": "Franco quiere festejar en el Palace, y en la cocina los republicanos preparan una fuga."
-  },
-  "cronicas-de-un-affair": {
-   "titulo": "Crónicas de un affair",
-   "dir": "Emmanuel Mouret",
-   "pais": "Francia",
-   "anio": 2022,
-   "dur": 100,
-   "genero": "Romance",
-   "poster": "https://cosmos.uba.ar/uploads/389cdb169dd8845ae3a0a760a872bc0a.jpg",
-   "frase": "Prometieron que era solo una aventura. El problema es lo bien que la pasan."
-  },
-  "los-colores-del-tiempo": {
-   "titulo": "Los colores del tiempo",
-   "dir": "Cédric Klapisch",
-   "pais": "Francia",
-   "anio": 2025,
-   "dur": 126,
-   "genero": "Comedia",
-   "poster": "https://cosmos.uba.ar/uploads/797d915b9e1384a8fec40c89cbe41cb9.jpg",
-   "frase": "Una casa heredada en Normandía abre la puerta al París de los impresionistas."
-  },
-  "la-10-de-c4": {
-   "titulo": "La 10 de C4",
-   "dir": "Hernán Jabes",
-   "pais": "Venezuela",
-   "anio": 2015,
-   "genero": "Documental musical",
-   "poster": "https://serv1.evento-simple.com/imagenes/productores/639/eventos/396/286_xl.jpg",
-   "frase": "C4 Trío celebra diez años de música venezolana. Función solidaria."
   },
   "pena-sin-cadenas-pelicula-sorpresa": {
    "titulo": "Peña sin cadenas: película sorpresa",
@@ -682,6 +596,94 @@
    "genero": "Cine mudo",
    "frase": "Cien años de una de las películas más hermosas del mundo, restaurada y con música en vivo."
   },
+  "la-10-de-c4": {
+   "titulo": "La 10 de C4",
+   "dir": "Hernán Jabes",
+   "pais": "Venezuela",
+   "anio": 2015,
+   "genero": "Documental musical",
+   "poster": "https://serv1.evento-simple.com/imagenes/productores/639/eventos/396/286_xl.jpg",
+   "frase": "C4 Trío celebra diez años de música venezolana. Función solidaria."
+  },
+  "tiempos-de-ilusion": {
+   "titulo": "Tiempos de ilusión",
+   "dir": "Olivier Nakache y Éric Toledano",
+   "pais": "Francia",
+   "anio": 2026,
+   "dur": 119,
+   "genero": "Comedia",
+   "poster": "https://cosmos.uba.ar/uploads/854bc0f16e2b89c65956cef5bcc8ed11.jpg",
+   "frase": "Tener trece años en un suburbio de París, en 1985, con toda la música de la época."
+  },
+  "el-gran-arco": {
+   "titulo": "El gran arco",
+   "dir": "Stéphan Demoustier",
+   "pais": "Francia",
+   "anio": 2025,
+   "dur": 107,
+   "genero": "Drama",
+   "poster": "https://cosmos.uba.ar/uploads/6e70f7659f08422b8b6bc19a8de04492.jpg",
+   "frase": "Un arquitecto casi desconocido gana el concurso del siglo y tiene que construir el Arco de La Défense."
+  },
+  "la-pequena-hermana": {
+   "titulo": "La pequeña hermana",
+   "dir": "Hafsia Herzi",
+   "pais": "Francia",
+   "anio": 2025,
+   "dur": 108,
+   "genero": "Drama",
+   "poster": "https://cosmos.uba.ar/uploads/ed8c421dc0b12a0d0ad85ea72e46a071.jpg",
+   "frase": "Fátima entra a la universidad y busca cómo hacer convivir la fe, la familia y el deseo."
+  },
+  "padre-madre-hermana-hermano": {
+   "titulo": "Padre madre hermana hermano",
+   "dir": "Jim Jarmusch",
+   "pais": "Estados Unidos",
+   "anio": 2025,
+   "dur": 110,
+   "genero": "Drama",
+   "poster": "https://cosmos.uba.ar/uploads/32b2ebff8125d30072b7a364d096ba1c.jpg",
+   "frase": "Tres reencuentros familiares, en tres países, con todo lo que nadie se anima a decir."
+  },
+  "el-heroe-de-berlin": {
+   "titulo": "El héroe de Berlín",
+   "dir": "Wolfgang Becker y Achim von Borries",
+   "pais": "Alemania",
+   "anio": 2025,
+   "genero": "Comedia",
+   "poster": "https://cosmos.uba.ar/uploads/7aa44bf2b07ed6c6755095da6e441cdc.jpg",
+   "frase": "Un dueño de videoclub se vuelve héroe nacional por una hazaña que no fue tan así."
+  },
+  "la-cena": {
+   "titulo": "La cena",
+   "dir": "Manuel Gómez Pereira",
+   "pais": "España",
+   "anio": 2025,
+   "dur": 106,
+   "genero": "Comedia",
+   "poster": "https://cosmos.uba.ar/uploads/36e4939d0c032a1cd7726f88f3f86fc3.jpg",
+   "frase": "Franco quiere festejar en el Palace, y en la cocina los republicanos preparan una fuga."
+  },
+  "cronicas-de-un-affair": {
+   "titulo": "Crónicas de un affair",
+   "dir": "Emmanuel Mouret",
+   "pais": "Francia",
+   "anio": 2022,
+   "dur": 100,
+   "genero": "Romance",
+   "poster": "https://cosmos.uba.ar/uploads/389cdb169dd8845ae3a0a760a872bc0a.jpg",
+   "frase": "Prometieron que era solo una aventura. El problema es lo bien que la pasan."
+  },
+  "los-colores-del-tiempo": {
+   "titulo": "Los colores del tiempo",
+   "dir": "Cédric Klapisch",
+   "pais": "Francia",
+   "anio": 2025,
+   "dur": 126,
+   "genero": "Comedia",
+   "poster": "https://cosmos.uba.ar/uploads/797d915b9e1384a8fec40c89cbe41cb9.jpg",
+   "frase": "Una casa heredada en Normandía abre la puerta al París de los impresionistas."
+  },
   "pinocho-sin-cuerdas": {
    "titulo": "Pinocho sin cuerdas",
    "dir": "Rhys Frake-Waterfield",
@@ -930,7 +932,7 @@
    "dur": 210,
    "genero": "Aventura",
    "clasif": "R-13",
-   "poster": "https://apiv2.gaf.adro.studio/uploads/86/poster/6b3166b4ded0a6.05365152.webp",
+   "poster": "https://apiv2.gaf.adro.studio/uploads/86/poster/6b33d5c02ed9e1.98057596.webp",
    "frase": "Cuatro actrices, seis historias, catorce horas: acá empieza todo."
   },
   "la-flor-parte-2": {
@@ -941,7 +943,7 @@
    "dur": 312,
    "genero": "Aventura",
    "clasif": "R-13",
-   "poster": "https://apiv2.gaf.adro.studio/uploads/86/poster/6b3166c8a852e9.54189098.webp",
+   "poster": "https://apiv2.gaf.adro.studio/uploads/86/poster/6b33d5d591c7c5.23911457.webp",
    "frase": "Espías, frío y guerra fría: el corazón de la película más larga del cine argentino."
   },
   "cobarde": {
