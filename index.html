@@ -2,107 +2,38 @@
 <html lang="es-AR">
 <head>
 <meta charset="utf-8">
-<title>Continuado</title>
-<meta name="claude:search" content="Cartelera de los cines alternativos de Buenos Aires, con todas las funciones del próximo mes por día, película o sala. Se filtra, se guarda una lista propia, se llega al link de entradas y a la ruta en transporte público, y hay un mapa con barrios y subte. Se ve como una sala de cine con telón rojo, pantalla y entradas troqueladas. También: agenda de cine arte, guía de cineclubes.">
+<title>Brandy</title>
+<meta name="claude:search" content="Cartelera de los cines alternativos de Buenos Aires. Las películas de cada día van en los fotogramas de un carrete de fílmico gigante que se arrastra o se pasa con flechas. De cada una se ven horarios, sala, dirección, cómo llegar en transporte público y link de entradas, hasta un mes adelante. También: agenda de cine arte, qué dan hoy en el Gaumont, Cacodelphia o Cosmos.">
 <meta name="description" content="Todas las funciones de los cines alternativos de Buenos Aires, a un mes vista: horarios, entradas y cómo llegar.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&family=League+Gothic&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400..700&family=Limelight&display=swap">
 <link rel="stylesheet" href="estilo.css">
 </head>
 <body>
-<a class="saltar" href="#cartelera">Ir a la cartelera</a>
-
-<header id="barra">
-  <a class="logo" href="#inicio" aria-label="Continuado, inicio">Continuado</a>
-  <nav aria-label="Secciones">
-    <a href="#cartelera">Cartelera</a><a href="#ciclos">Festival</a><a href="#salas">Salas y mapa</a>
-  </nav>
-  <button id="ver-lista" type="button">Mi lista <b id="n-lista">0</b></button>
+<header>
+  <h1><svg viewBox="36 14 128 170" aria-hidden="true"><path d="M66 22C36 66 32 118 68 142Q100 158 132 142C168 118 164 66 134 22Z" fill="none" stroke="#f3e9da" stroke-width="9" stroke-linejoin="round"/><path d="M93 148h14v24h-14z" fill="#f3e9da"/><rect x="58" y="170" width="84" height="11" rx="5.5" fill="#f3e9da"/><circle cx="100" cy="95" r="47" fill="#d9822b"/><g fill="#17110e"><circle cx="100" cy="67" r="11.5"/><circle cx="126.6" cy="86.3" r="11.5"/><circle cx="116.5" cy="117.7" r="11.5"/><circle cx="83.5" cy="117.7" r="11.5"/><circle cx="73.4" cy="86.3" r="11.5"/></g><circle cx="100" cy="95" r="6" fill="#f3e9da"/></svg>Brandy</h1>
+  <div class="filtro" id="filtro" role="group" aria-label="Qué películas mostrar"></div>
+  <button type="button" id="ver-salas">Salas</button>
 </header>
-
+<nav id="dias" aria-label="Elegir día"></nav>
 <main>
-<section class="teatro" id="inicio">
-  <div class="escena">
-    <canvas id="haz" aria-hidden="true"></canvas>
-    <div class="pantalla" id="pantalla">
-      <div id="fotogramas"></div>
-      <div class="lider" id="lider" aria-hidden="true"><i></i><b>3</b></div>
-      <div class="grano" aria-hidden="true"></div>
-    </div>
-    <div class="telon izq" aria-hidden="true"></div>
-    <div class="telon der" aria-hidden="true"></div>
-    <svg class="bambalina" viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true" id="bambalina"></svg>
-    <svg class="platea" viewBox="0 0 1400 260" preserveAspectRatio="xMidYMin slice" aria-hidden="true" id="platea"></svg>
-    <div class="cartel">
-      <h1>Todo lo que dan los cines alternativos de Buenos Aires</h1>
-      <p id="resumen"></p>
-      <div class="acciones">
-        <a class="boton" href="#cartelera">Ver la cartelera</a>
-        <button class="boton claro" type="button" id="sorteo">Elegí por mí</button>
-      </div>
-    </div>
-  </div>
-</section>
-
-<div class="marquesina" aria-hidden="true"><div id="letrero"></div></div>
-
-<section id="cartelera" class="cartelera">
-  <div class="tira-cont">
-    <button class="flecha" id="dia-ant" type="button" aria-label="Días anteriores">‹</button>
-    <div class="tira" id="tira" role="group" aria-label="Elegir día"></div>
-    <button class="flecha" id="dia-sig" type="button" aria-label="Días siguientes">›</button>
-  </div>
-  <div class="ancho">
-    <div class="cabeza">
-      <h2 id="titulo-dia"></h2>
-      <div class="vistas" role="group" aria-label="Ver cartelera por">
-        <button type="button" data-vista="hora" id="v-hora">Por hora</button>
-        <button type="button" data-vista="peli" id="v-peli">Por película</button>
-        <button type="button" data-vista="sala" id="v-sala">Por sala</button>
-      </div>
-    </div>
-    <div class="filtros" id="filtros">
-      <label class="buscar"><span class="oculto">Buscar en todo el mes</span><input id="buscar" type="search" placeholder="Película, director o país" autocomplete="off"></label>
-      <label><span class="oculto">Sala</span><select id="f-sala"></select></label>
-      <label><span class="oculto">Barrio</span><select id="f-barrio"></select></label>
-      <div class="chips" id="chips" role="group" aria-label="Filtros rápidos"></div>
-      <button type="button" class="limpiar" id="limpiar" hidden>Limpiar</button>
-    </div>
-    <div id="lista" aria-live="polite"></div>
-  </div>
-</section>
-
-<section id="ciclos" class="ciclos"></section>
-
-<section id="salas" class="salas">
-  <div class="ancho">
-    <h2>Las salas</h2>
-    <p class="bajada">Tocá una sala para ver dirección, cómo llegar y lo próximo que proyecta. Barrios, subte y colectivos salen de los datos abiertos de la Ciudad.</p>
-    <div class="plano">
-      <div class="mapa"><svg id="mapa" role="group" aria-label="Mapa de salas en la Ciudad de Buenos Aires"></svg>
-        <div class="zoom"><button type="button" id="z-centro">Centro</button><button type="button" id="z-todo">Toda la ciudad</button></div>
-      </div>
-      <article id="ficha-sala" aria-live="polite"></article>
-    </div>
-    <div class="indice" id="indice"></div>
-  </div>
+<section id="mesa" aria-label="Películas del día">
+  <canvas id="film" aria-hidden="true"></canvas>
+  <div id="cuadros"></div>
+  <button type="button" class="flecha" id="ant" aria-label="Película anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button>
+  <button type="button" class="flecha" id="sig" aria-label="Película siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></button>
+  <div id="detalle" aria-live="polite"></div>
 </section>
 </main>
-
-<footer>
-  <div class="ancho">
-    <p class="logo">Continuado</p>
-    <div><p id="fecha-datos"></p><p>Los horarios salen de lo que publica cada sala y pueden cambiar a último momento. Antes de salir, confirmá en el link de la función.</p></div>
-    <details><summary>De dónde sale cada dato</summary><ul id="fuentes"></ul></details>
-  </div>
-</footer>
-
-<dialog id="peli" aria-labelledby="peli-t"></dialog>
-<dialog id="guardadas" aria-labelledby="lista-t"></dialog>
-<dialog id="ruleta" aria-labelledby="ruleta-t"></dialog>
-<div id="aviso" role="status"></div>
-
+<dialog id="mas" aria-labelledby="mas-t"></dialog>
+<dialog id="salas" aria-labelledby="salas-t">
+  <button type="button" class="cerrar" data-cerrar aria-label="Cerrar">✕</button>
+  <h2 id="salas-t">Salas</h2>
+  <ul id="lista-salas"></ul>
+  <p id="fecha-datos"></p>
+  <details><summary>De dónde sale cada dato</summary><ul id="fuentes"></ul></details>
+</dialog>
 <script src="datos/cartelera.js"></script>
 <script src="app.js"></script>
 </body>
