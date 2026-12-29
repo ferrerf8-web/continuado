@@ -30,9 +30,10 @@ function compra(x) {
   const c = x.cine;
   if (x.agotada) return { corto: 'Agotada', largo: 'Entradas agotadas' };
   if (x.pronto) return { url: x.info, corto: 'Próximamente', largo: 'Entradas a la venta próximamente' };
+  if (x.gratis && x.compra) return { url: x.compra, corto: 'Gratis', largo: 'Entrada gratuita, reservar' };
   if (x.compra) return { url: x.compra, corto: 'Comprar', largo: 'Comprar entrada' };
   if (x.gratis || c.entradas === 'gratis') return { corto: 'Gratis', largo: 'Entrada gratuita', nota: 'Entrada gratuita. Conviene llegar con tiempo.', url2: c.web };
-  if (c.entradas === 'boleteria') return { corto: 'En boletería', largo: 'Se compra en boletería', nota: 'Se compra en la boletería' + (c.precio ? `: ${c.precio}` : '') };
+  if (c.entradas === 'boleteria') return { corto: 'En boletería', largo: 'Se compra en boletería', nota: 'Se compra en la boletería' };
   return { url: c.compra || c.web, corto: 'Entradas', largo: 'Entradas en la web de la sala' };
 }
 const dura = m => !m ? '' : m < 60 ? `${m} min` : `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60} min` : ''}`;
@@ -223,10 +224,12 @@ function armar(desde = 0, dejar = false) {
   if (!rollo.length) { pintar('<div class="vacio"><h2>No hay funciones para mostrar</h2><button type="button" class="boton" data-todo>Ver todas las películas</button></div>'); $('ant').disabled = $('sig').disabled = true; }
   dibujar(); girar();
 }
+// Siempre se dice algo del precio: el que publica la sala, que es gratis o que todavía no se sabe.
+const precio = x => x.gratis || x.cine.entradas === 'gratis' ? 'Entrada gratuita' : x.precio ? x.precio[0].toUpperCase() + x.precio.slice(1) : 'Precio a confirmar';
 const horario = x => { const k = compra(x), t = `<strong>${esc(x.h)}</strong>${esc(k.corto)}`; return k.url ? `<a class="hora-b" href="${seguro(k.url)}" target="_blank" rel="noopener" aria-label="${esc(`${k.largo}, ${x.h}, ${x.cine.nombre}`)}">${t}</a>` : `<span class="hora-b">${t}</span>`; };
 function porCine(xs, conDia) {
-  const m = new Map(); xs.forEach(x => { const k = [conDia && x.f, x.c, x.idioma, FILMICO.test(x.formato || '') && x.formato].join(); (m.get(k) || m.set(k, []).get(k)).push(x); });
-  return `<ul class="cines">${[...m.values()].map(v => { const c = v[0].cine, linea = [...new Set(v.flatMap(x => [x.idioma, FILMICO.test(x.formato || '') && x.formato, x.musica && 'Música en vivo', x.ciclo && x.ciclo.startsWith('Hitchcock') && 'Ciclo ' + x.ciclo]).filter(Boolean))].join(', '), precio = v.some(x => compra(x).corto === 'En boletería') && c.precio; return `<li><div>${conDia ? `<span class="fecha">${esc(diaCorto(v[0].f))}</span>` : ''}<b class="sala">${esc(c.nombre)}</b>${linea ? `<span class="idioma">${esc(linea)}</span>` : ''}<p>${esc(c.dir)}, ${esc(c.zona)}. <a href="${esc(llegar(c))}" target="_blank" rel="noopener">Cómo llegar</a></p>${precio ? `<p>${esc(precio)}</p>` : ''}</div><div class="horas">${v.map(horario).join('')}</div></li>`; }).join('')}</ul>`;
+  const m = new Map(); xs.forEach(x => { const k = [conDia && x.f, x.c, x.idioma, FILMICO.test(x.formato || '') && x.formato, precio(x)].join(); (m.get(k) || m.set(k, []).get(k)).push(x); });
+  return `<ul class="cines">${[...m.values()].map(v => { const c = v[0].cine, linea = [...new Set(v.flatMap(x => [x.idioma, FILMICO.test(x.formato || '') && x.formato, x.musica && 'Música en vivo', x.ciclo && x.ciclo.startsWith('Hitchcock') && 'Ciclo ' + x.ciclo]).filter(Boolean))].join(', '); return `<li><div>${conDia ? `<span class="fecha">${esc(diaCorto(v[0].f))}</span>` : ''}<b class="sala">${esc(c.nombre)}</b>${linea ? `<span class="idioma">${esc(linea)}</span>` : ''}<p>${esc(c.dir)}, ${esc(c.zona)}. <a href="${esc(llegar(c))}" target="_blank" rel="noopener">Cómo llegar</a></p><p class="precio">${esc(precio(v[0]))}</p></div><div class="horas">${v.map(horario).join('')}</div></li>`; }).join('')}</ul>`;
 }
 // El texto viejo sale hacia un lado y el nuevo entra del otro, renglón por renglón.
 let tp = 0, sale = false;
