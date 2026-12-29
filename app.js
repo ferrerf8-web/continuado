@@ -158,20 +158,34 @@ $('filtro').innerHTML = '<i class="marca"></i>' + Object.entries(FILTROS).map(([
 // La marca de lo elegido se desliza de un botón a otro.
 function marcar(caja) {
   const b = caja.querySelector('[aria-pressed=true]'), m = caja.querySelector('.marca'); if (!b || !m) return;
-  const primera = !m.style.width, w = b.offsetWidth, x = b.offsetLeft, rueda = m.querySelector('svg');
-  if (rueda) { if (!primera && !quieto && m.dataset.dia !== b.dataset.dia) rodar(m, x, w); m.dataset.dia = b.dataset.dia; }
-  else if (primera) m.style.transition = 'none';
+  const w = b.offsetWidth, x = b.offsetLeft;
+  if (caja.id === 'dias') { rodar(m, { c: x + w / 2, h: w / 2 - R, g: 0, a: 0 }, m.dataset.dia && !quieto && m.dataset.dia !== b.dataset.dia); m.dataset.dia = b.dataset.dia; return b; }
+  const primera = !m.style.width; if (primera) m.style.transition = 'none';
   m.style.width = w + 'px'; m.style.transform = `translateX(${x}px)`; if (primera) { m.offsetWidth; m.style.transition = ''; }
   return b;
 }
-// La cápsula del día elegido se cierra en un carrete, rueda hasta el día nuevo y se vuelve a abrir.
-const CARRETE = '<svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22.0" cy="9.5" r="5.2"/><circle cx="33.9" cy="18.1" r="5.2"/><circle cx="29.3" cy="32.1" r="5.2"/><circle cx="14.7" cy="32.1" r="5.2"/><circle cx="10.1" cy="18.1" r="5.2"/><circle cx="22" cy="22" r="2.6"/></svg>';
-function rodar(m, x1, w1) {
-  const c = getComputedStyle(m), w0 = parseFloat(c.width), x0 = new DOMMatrix(c.transform).e, D = 32, a = x0 + (w0 - D) / 2, z = x1 + (w1 - D) / 2;
-  const rueda = m.lastElementChild, o = { duration: 640 + Math.min(420, Math.abs(z - a) * .6) }, giro = (z - a) / (D / 2), suave = 'cubic-bezier(.45,0,.3,1)', t = 'translateX(';
-  for (const e of [m, rueda]) e.getAnimations().forEach(k => k.cancel());
-  m.animate([{ width: w0 + 'px', transform: `${t}${x0}px)`, easing: 'ease-in' }, { width: D + 'px', transform: `${t}${a}px)`, offset: .22, easing: suave }, { width: D + 'px', transform: `${t}${z}px)`, offset: .78, easing: 'cubic-bezier(.2,.8,.2,1)' }, { width: w1 + 'px', transform: `${t}${x1}px)` }], o);
-  rueda.animate([{ opacity: 0, transform: 'rotate(0rad)' }, { opacity: 1, transform: 'rotate(0rad)', offset: .22, easing: suave }, { opacity: 1, transform: `rotate(${giro}rad)`, offset: .78 }, { opacity: 0, transform: `rotate(${giro}rad)` }], o);
+// La cápsula del día elegido se cierra en un carrete, rueda hasta el día nuevo y se vuelve a abrir, todo en un solo movimiento.
+// Son dos puntas redondas, un relleno y la rueda: solo se mueven, giran o se estiran, así no se traba aunque la página esté ocupada.
+// c: centro; h: distancia del centro a cada punta; g: cuánto se ve la rueda; a: giro.
+const R = 16, CARRETE = '<i></i><i></i><i></i><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22.0" cy="9.5" r="5.2"/><circle cx="33.9" cy="18.1" r="5.2"/><circle cx="29.3" cy="32.1" r="5.2"/><circle cx="14.7" cy="32.1" r="5.2"/><circle cx="10.1" cy="18.1" r="5.2"/><circle cx="22" cy="22" r="2.6"/></svg>';
+const curva = t => (t = Math.max(0, Math.min(1, t)), t * t * t * (t * (6 * t - 15) + 10));
+const piezas = ({ c, h, g, a }) => [{ transform: `translateX(${c - h - R}px)` }, { transform: `translateX(${c + h - R}px)` }, { transform: `translateX(${c - h}px) scaleX(${h / 50})` }, { transform: `translateX(${c - R}px) rotate(${a}rad)`, opacity: g }];
+function rodar(m, fin, anima) {
+  const p = [...m.children], v = m.viaje, t0 = v && v.k.playState !== 'finished' ? v.k.currentTime / v.dura : 1;
+  if (!anima && t0 < 1 && Math.abs(v.fin.c - fin.c) < 1) return;
+  // Si lo interrumpen a mitad de camino, sigue desde donde está y con el envión que traía.
+  const ini = v && t0 < 1 ? v.en(t0) : m.fin, dura = anima ? 760 + Math.min(440, Math.abs(fin.c - ini.c) * .6) : 0;
+  const envion = v && t0 < .99 ? (v.en(t0 + .01).c - ini.c) / .01 * dura / v.dura : 0;
+  for (const x of p) x.getAnimations().forEach(k => k.cancel());
+  piezas(fin).forEach((e, n) => Object.assign(p[n].style, e)); m.fin = fin; m.viaje = null;
+  if (!anima) return;
+  const en = t => {
+    const c = ini.c + (fin.c - ini.c) * curva(t) + envion * t * (1 - t) ** 3;
+    return { c, h: ini.h * (1 - curva(t / .46)) + fin.h * curva((t - .54) / .46), g: (ini.g + (1 - ini.g) * curva(t / .36)) * (1 - curva((t - .64) / .36)), a: ini.a + (c - ini.c) / R };
+  };
+  const cuadros = Array.from({ length: 61 }, (_, n) => piezas(en(n / 60)));
+  const ks = p.map((x, n) => x.animate(cuadros.map(q => q[n]), { duration: dura }));
+  m.viaje = { k: ks[0], dura, en, fin }; m.parentNode.style.setProperty('--llega', dura * .5 + 'ms');
 }
 let diasPuestos = '';
 function pestanas(dias) {
