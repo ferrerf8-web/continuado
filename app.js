@@ -15,7 +15,7 @@ const fmt = (f, o) => new Intl.DateTimeFormat('es-AR', { timeZone: 'UTC', ...o }
 const mins = (f, h) => dd(f) / 6e4 + +h.slice(0, 2) * 60 + +h.slice(3);
 const HOY = reloj().f, ahora = () => { const r = reloj(); return mins(r.f, r.h); };
 const rel = f => f === HOY ? 'Hoy' : null;
-const diaCorto = f => rel(f) || fmt(f, { weekday: 'short', day: 'numeric', month: 'numeric' }).replace(',', '');
+const diaCorto = f => { const s = rel(f) || fmt(f, { weekday: 'long', day: 'numeric', month: 'long' }).replace(',', ''); return s[0].toUpperCase() + s.slice(1); };
 
 /* ---------- datos ---------- */
 const ACENTO = { 'San Nicolas': 'San Nicolás', 'Saenz Peña': 'Sáenz Peña', Peru: 'Perú', Bolivar: 'Bolívar', 'Callao - Maestro Alfredo Bravo': 'Callao', 'Juan Manuel De Rosas - Villa Urquiza': 'Juan Manuel de Rosas', 'Pasteur - Amia': 'Pasteur-AMIA', 'Facultad De Medicina': 'Facultad de Medicina', 'Independencia - Beata Mama Antula': 'Independencia', 'Plaza De Mayo': 'Plaza de Mayo', 'Av. De Mayo': 'Avenida de Mayo', 'Tribunales - Teatro Colón': 'Tribunales', 'Echeverría - Mártires Palotinos': 'Echeverría', 'Congreso De Tucuman': 'Congreso de Tucumán', 'C. Pellegrini': 'Carlos Pellegrini', '9 De Julio': '9 de Julio', 'Once - 30 De Diciembre': 'Once', 'Santa Fe - Carlos Jauregui': 'Santa Fe' };
@@ -192,8 +192,9 @@ function rebobinar() {
 // Todo se genera acá, sin archivos. Los navegadores solo dejan sonar después del primer toque.
 let son = null, callado = false, vaAntes = null, tAntes = 0, diaAntes = null;
 try { callado = localStorage.getItem('brandy-sonido') === 'no'; } catch {}
+const VOLUMEN = .08; // bien bajo: es un detalle
 function crearSonido(c) {
-  const sr = c.sampleRate, sal = c.createGain(), lim = c.createDynamicsCompressor(); sal.gain.value = .5; sal.connect(lim).connect(c.destination);
+  const sr = c.sampleRate, sal = c.createGain(), tapa = c.createBiquadFilter(); sal.gain.value = VOLUMEN; tapa.type = 'lowpass'; tapa.frequency.value = 3200; sal.connect(tapa).connect(c.destination);
   const clics = Array.from({ length: 6 }, () => {
     const b = c.createBuffer(1, Math.round(sr * .06), sr), d = b.getChannelData(0), f = .92 + Math.random() * .16; let r = 0;
     for (let i = 0; i < d.length; i++) { const t = i / sr; r += (Math.random() * 2 - 1 - r) * .55; d[i] = Math.min(1, t / .0004) * (r * .8 * Math.exp(-t / .0022) + .2 * Math.sin(6.283 * 1850 * f * t) * Math.exp(-t / .005) + .1 * Math.sin(6.283 * 3100 * f * t) * Math.exp(-t / .003) + .42 * Math.sin(6.283 * 210 * f * t) * Math.exp(-t / .013)); }
@@ -220,7 +221,7 @@ function sonar(va, n, f) {
   const v = d / dt, ya = son.c.currentTime, dientes = n * 2, pasan = Math.abs(Math.floor(va * dientes + .5) - Math.floor(a * dientes + .5)), k = Math.min(4, pasan);
   for (let i = 0; i < k; i++) son.clic(ya + i * dt / k, (.24 + .42 * Math.min(1, v / 5)) * (k > 1 ? .75 : 1));
   // El paso de un día a otro suena más grave, como un diente grande.
-  if (roce && f && fa && f !== fa) son.clic(ya, 1.1, .55);
+  if (roce && f && fa && f !== fa) son.clic(ya, .9, .55);
   const g = son.roza.gain; g.cancelScheduledValues(ya); g.setTargetAtTime(.16 * Math.min(1, v / 14), ya, .03); g.setTargetAtTime(0, ya + .07, .05);
 }
 const botonSonido = () => { $('sonido').setAttribute('aria-pressed', !callado); $('sonido').title = callado ? 'Activar el sonido' : 'Silenciar'; };
@@ -312,9 +313,9 @@ function elegir(i) {
   actual = i; const r = rollo[i]; if (!r) return;
   nodos.forEach((c, k) => { c.classList.toggle('on', k === i); c.tabIndex = k === i ? 0 : -1; });
   $('ant').disabled = i === 0; $('sig').disabled = i === rollo.length - 1;
-  const p = D.pelis[r.p], otras = vigentes().filter(x => x.p === r.p && x.f !== r.f).length;
+  const p = D.pelis[r.p], otras = new Set(vigentes().filter(x => x.p === r.p && x.f !== r.f).map(x => x.f)).size;
   const f = [['Dirección', p.dir], ['Duración', dura(p.dur)], ['Origen', origen(p)]].filter(x => x[1]);
-  pintar(`<h2 class="${nombre(p).length > 26 ? 'largo' : ''}">${esc(nombre(p))}</h2>${castellano(p)}<dl class="ficha">${f.map(([a, b]) => `<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>${porCine(r.xs)}<div class="otras">${p.frase || otras || seguro(p.trailer) ? `<button type="button" data-mas="${esc(r.p)}">${otras ? `De qué trata y otros días (${otras})` : 'De qué trata'}</button>` : ''}${letterboxd(p)}</div>`, s);
+  pintar(`<h2 class="${nombre(p).length > 26 ? 'largo' : ''}">${esc(nombre(p))}</h2>${castellano(p)}<dl class="ficha">${f.map(([a, b]) => `<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>${porCine(r.xs)}<div class="otras">${p.frase || seguro(p.trailer) ? `<button type="button" data-mas="${esc(r.p)}">${p.frase ? 'De qué trata' : 'Ver tráiler'}</button>` : ''}${otras ? `<button type="button" data-otros="${esc(r.p)}">Otros días <span>${otras}</span></button>` : ''}${letterboxd(p)}</div>`, s);
 }
 const ANDROID = /Android/i.test(navigator.userAgent), IOS = !ANDROID && (/iPhone|iPad|iPod/.test(navigator.userAgent) || navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 // Ficha exacta si la conocemos; si no, la búsqueda por título. Los programas de cortos no llevan link.
@@ -327,10 +328,14 @@ function letterboxd(p) {
 }
 function abrir(d) { d.classList.remove('sale'); d.showModal(); d.scrollTop = 0; entrar([...d.children].flatMap(x => x.matches('ul') ? [...x.children].slice(0, 12) : x.matches('.cerrar') ? [] : x)); }
 function cerrar(d) { if (quieto) return d.close(); if (d.classList.contains('sale')) return; d.classList.add('sale'); setTimeout(() => { d.close(); d.classList.remove('sale'); }, 230); }
+// Dos ventanas aparte: de qué trata la película y qué otros días se puede ver.
+const ventana = (p, resto) => { $('mas').innerHTML = `<button type="button" class="cerrar" data-cerrar aria-label="Cerrar">✕</button><h2 id="mas-t">${esc(nombre(p))}</h2>${castellano(p)}${resto}`; abrir($('mas')); };
 function verMas(id) {
-  const p = D.pelis[id], xs = vigentes().filter(x => x.p === id); if (!p) return;
-  $('mas').innerHTML = `<button type="button" class="cerrar" data-cerrar aria-label="Cerrar">✕</button><h2 id="mas-t">${esc(nombre(p))}</h2>${castellano(p)}${p.frase ? `<p class="frase">${esc(p.frase)}</p>` : ''}<p class="enlaces">${seguro(p.trailer) ? `<a href="${seguro(p.trailer)}" target="_blank" rel="noopener">Ver tráiler</a>` : ''}${letterboxd(p)}</p><h3>Todas las funciones</h3>${porCine(xs, true)}`;
-  abrir($('mas'));
+  const p = D.pelis[id]; if (!p) return; if (!p.frase && !seguro(p.trailer)) return verOtros(id);
+  ventana(p, `${p.frase ? `<p class="frase">${esc(p.frase)}</p>` : ''}<p class="enlaces">${seguro(p.trailer) ? `<a href="${seguro(p.trailer)}" target="_blank" rel="noopener">Ver tráiler</a>` : ''}${letterboxd(p)}</p>`);
+}
+function verOtros(id) {
+  const xs = vigentes().filter(x => x.p === id && x.f !== rollo[actual]?.f); if (xs.length) ventana(D.pelis[id], `<h3>Otros días</h3>${porCine(xs, true)}`);
 }
 {
   const n = {}; vigentes().forEach(x => n[x.c] = (n[x.c] || 0) + 1);
@@ -375,11 +380,11 @@ $('ant').onclick = () => ir(meta - 1); $('sig').onclick = () => ir(meta + 1);
 $('inicio').onclick = e => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); history.replaceState(null, '', location.pathname); rebobinar(); scrollTo({ top: 0, behavior: quieto ? 'auto' : 'smooth' }); };
 $('ver-salas').onclick = () => abrir($('salas'));
 document.addEventListener('click', e => {
-  const b = e.target.closest('[data-i],[data-dia],[data-todo],[data-sede],[data-filtro],[data-mas],[data-cerrar]'); if (!b || rebobina) return; const d = b.dataset;
+  const b = e.target.closest('[data-i],[data-dia],[data-todo],[data-sede],[data-filtro],[data-mas],[data-otros],[data-cerrar]'); if (!b || rebobina) return; const d = b.dataset;
   if (d.i) { if (arrastro) return; const r = rollo[+d.i]; if (+d.i !== meta) ir(+d.i); else verMas(r.p); }
   else if ('todo' in d) { todo(); armar(true); }
   else if ('sede' in d) { menu(false); $('sede').focus(); if (d.sede !== sede) { ponerSede(d.sede); armar(true); } }
-  else if (d.dia) saltar(d.dia); else if (d.filtro) { if (d.filtro !== filtro) { filtro = d.filtro; armar(true); } } else if (d.mas) verMas(d.mas); else cerrar(b.closest('dialog'));
+  else if (d.dia) saltar(d.dia); else if (d.filtro) { if (d.filtro !== filtro) { filtro = d.filtro; armar(true); } } else if (d.mas) verMas(d.mas); else if (d.otros) verOtros(d.otros); else cerrar(b.closest('dialog'));
 });
 document.querySelectorAll('dialog').forEach(d => { d.addEventListener('click', e => { if (e.target === d) cerrar(d); }); d.addEventListener('cancel', e => { e.preventDefault(); cerrar(d); }); });
 
