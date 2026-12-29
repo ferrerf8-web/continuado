@@ -324,7 +324,8 @@ function normal(p) {
 
 const geo = await leer('geo.json', {}), mapa = await leer('mapa.json', null);
 const cines = await leer('cines.json'), pelis = {}, funciones = [], fuentes = {}, vistas = new Set();
-const enVentana = e => e.f >= hoy && e.f <= hasta && e.h;
+// Un mes para adelante. El ciclo de Hitchcock entra completo aunque sus últimas funciones pasen ese límite.
+const enVentana = e => e.f >= hoy && (e.f <= hasta || e.ciclo === 'Hitchcock de verano') && e.h;
 function sumar(e, cine) {
   const p = normal(e.peli), id = arreglos[clave(e.peli.titulo)]?.id || clave(p.titulo), k = [cine, id, e.f, e.h].join('|');
   pelis[id] = { ...p, ...Object.fromEntries(Object.entries(pelis[id] || {}).filter(([, v]) => v)) };
