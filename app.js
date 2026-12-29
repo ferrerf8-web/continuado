@@ -70,9 +70,9 @@ document.addEventListener('error', e => { if (e.target.matches?.('.afiche img'))
 
 
 /* ---------- estado ---------- */
-const FILTROS = { todo: ['Todas', () => true], arg: ['Argentinas', x => /argentina/i.test(x.peli.pais || '')], inter: ['Internacionales', x => x.peli.pais && !/argentina/i.test(x.peli.pais)], gratis: ['Gratis', x => compra(x).corto === 'Gratis'] };
-let dia = HOY, filtro = 'todo', rollo = [], pos = 0, meta = 0, actual = -1, G = {};
-const disponibles = () => vigentes().filter(FILTROS[filtro][1]);
+const FILTROS = { todo: ['Todas', () => true], arg: ['Argentinas', x => /argentina/i.test(x.peli.pais || '')], inter: ['Internacionales', x => x.peli.pais && !/argentina/i.test(x.peli.pais)] };
+let dia = HOY, filtro = 'todo', sede = '', previo = null, bloqueo = 0, rollo = [], pos = 0, meta = 0, actual = -1, G = {};
+const disponibles = () => vigentes().filter(x => (!sede || x.c === sede) && FILTROS[filtro][1](x));
 const mesa = $('mesa'), cv = $('film'), cx = cv.getContext('2d');
 
 /* ---------- el carrete ---------- */
@@ -81,6 +81,7 @@ function medir() {
   const W = mesa.clientWidth, arriba = mesa.getBoundingClientRect().top + scrollY, libre = innerHeight - arriba, chico = W < 640;
   const h = Math.round(Math.max(210, Math.min(560, libre - (chico ? 372 : 396)))), w = Math.round(h * 2 / 3), banda = h + 96, R = Math.max(1000, W * 1.15);
   G = { W, h, w, banda, R, cy: 8 + banda / 2 + R, paso: (w + 20) / R, x: W / 2, y: 8 + banda / 2 };
+  marcar($('dias')); marcar($('filtro'));
   mesa.style.setProperty('--h', h + 'px'); mesa.style.setProperty('--w', w + 'px');
   $('detalle').style.marginTop = 8 + banda + (chico ? 34 : 40) + 'px';
   for (const b of [$('ant'), $('sig')]) b.style.top = G.y + (chico ? 12 : 60) + 'px';
@@ -105,51 +106,129 @@ function dibujar() {
     for (const r of [R + banda / 2 - 14, R - banda / 2 + 14]) { const px = x + r * s, py = cy - r * c; cx.save(); cx.translate(px, py); cx.rotate(a); cx.roundRect(-8, -6.5, 16, 13, 3.5); cx.restore(); }
   }
   cx.fill();
-  const cs = $('cuadros').children;
-  for (let i = 0; i < cs.length; i++) { const a = (i - pos) * paso, ve = Math.abs(a) < medio + paso; cs[i].style.visibility = ve ? '' : 'hidden'; if (ve) cs[i].style.transform = `translate(${(x + R * Math.sin(a)).toFixed(2)}px,${(cy - R * Math.cos(a)).toFixed(2)}px) rotate(${a.toFixed(5)}rad)`; }
-  const c = Math.max(0, Math.min(cs.length - 1, Math.round(pos))); if (c !== actual) elegir(c);
+  const cs = $('cuadros').children, poner = (el, i) => { const a = (i - pos) * paso, ve = Math.abs(a) < medio + paso; el.style.visibility = ve ? '' : 'hidden'; if (ve) el.style.transform = `translate(${(x + R * Math.sin(a)).toFixed(2)}px,${(cy - R * Math.cos(a)).toFixed(2)}px) rotate(${a.toFixed(5)}rad)`; };
+  for (let i = 0; i < cs.length; i++) poner(cs[i], i);
+  for (const v of $('viejos').children) poner(v, +v.dataset.k);
+  if (!quieto) $('logo-rollo').style.transform = `rotate(${(-pos * 72).toFixed(1)}deg)`;
+  const c = Math.max(0, Math.min(cs.length - 1, Math.round(pos))); if (c !== actual && !rebobina && (!viaje || c === viaje.a)) elegir(c);
 }
-let corre = 0, antes = 0, ultimo = 0, drag = null;
+let viaje = null, rebobina = false, corre = 0, antes = 0, ultimo = 0, drag = null;
 function mover(t) {
   const dt = Math.min(.05, (t - antes) / 1000 || .016); antes = ultimo = t;
-  if (!drag) { pos += (meta - pos) * (1 - Math.exp(-dt * 7)); if (Math.abs(meta - pos) < .0015) { pos = meta; corre = 0; dibujar(); return; } }
+  if (viaje) {
+    const u = Math.min(1, Math.max(0, (t - viaje.t0) / viaje.dura)), e = u < .5 ? 4 * u ** 3 : 1 - (2 - 2 * u) ** 3 / 2;
+    pos = viaje.de + (viaje.a - viaje.de) * e; if (u < 1) { dibujar(); corre = requestAnimationFrame(mover); return; }
+    viaje = null; pos = meta;
+  }
+  if (!drag && rollo[meta]?.sig && Math.abs(meta - pos) < .12) { corre = 0; return llego(); }
+  if (!drag) { pos += (meta - pos) * (1 - Math.exp(-dt * 7)); if (Math.abs(meta - pos) < .0015) { pos = meta; corre = 0; dibujar(); despedir(); return; } }
   dibujar(); corre = drag ? 0 : requestAnimationFrame(mover);
 }
-const girar = () => { if (quieto) { pos = meta; dibujar(); return; } if (!corre) { antes = performance.now(); corre = requestAnimationFrame(mover); } const d = meta; setTimeout(() => { if (!drag && meta === d && performance.now() - ultimo > 900 && pos !== meta) { cancelAnimationFrame(corre); corre = 0; pos = meta; dibujar(); } }, 1400); };
-const ir = i => { meta = Math.max(0, Math.min(rollo.length - 1, i)); girar(); };
+// Al pasar el último fotograma sigue el rollo del día siguiente; antes del primero, el del anterior.
+function llego() { const r = rollo[meta]; if (!drag && r?.sig) pasar(r.sig, 1); }
+// Los fotogramas del rollo anterior salen de cuadro girando con la rueda y se borran al frenar.
+function despedir() { const v = [...$('viejos').children]; if (!v.length) return; v.forEach(x => x.classList.add('fuera')); setTimeout(() => v.forEach(x => x.remove()), 450); }
+// Un salto a otro día o filtro: la rueda gira hacia adelante o hacia atrás hasta el rollo nuevo.
+const saltar = f => { if (f === dia) return ir(0); const s = f > dia ? 2 : -2; dia = f; armar(s); };
+function pasar(f, s) { dia = f; bloqueo = performance.now(); armar(s); }
+const peliFinal = () => rollo.length - (rollo.at(-1)?.sig ? 2 : 1);
+const girar = () => { if (quieto) { pos = meta; dibujar(); return llego(); } if (!corre) { antes = performance.now(); corre = requestAnimationFrame(mover); } const d = meta; setTimeout(() => { if (!drag && meta === d && performance.now() - ultimo > 900 && pos !== meta) { cancelAnimationFrame(corre); corre = 0; viaje = null; pos = meta; dibujar(); despedir(); llego(); } }, 1400); };
+const ir = i => { if (rebobina) return; if (i < 0 && previo) return pasar(previo, -1); viaje = null; meta = Math.max(0, Math.min(rollo.length - 1, i)); girar(); };
+
+// Brandy rebobina: pasan hacia atrás los fotogramas de los días del medio (hasta 30) y frena en la primera de hoy.
+function rebobinar() {
+  if (rebobina) return;
+  const ahora = rollo[Math.round(meta)], desdeDia = dia, i0 = actual, limpio = filtro === 'todo' && !sede; todo();
+  const porDia = f => { const v = new Set(); return vigentes().filter(x => x.f === f && !v.has(x.p) && v.add(x.p)).map(x => ({ p: x.p, xs: [x] })); };
+  const dias = [...new Set(vigentes().map(x => x.f))], hoy = dias[0]; if (!hoy) return armar();
+  const lista = porDia(hoy); let fin = lista.length - 1;
+  if (desdeDia === hoy && limpio) fin = Math.max(0, Math.min(fin, i0));
+  else { const medio = dias.filter(f => f > hoy && f <= desdeDia).flatMap(porDia), paso = Math.max(1, medio.length / 30); for (let k = 0; k < medio.length; k += paso) lista.push(medio[Math.floor(k)]); if (ahora?.p) lista.push(ahora); fin = lista.length - 1; }
+  const listo = () => { if (!rebobina) return; cancelAnimationFrame(corre); corre = 0; rebobina = false; $('detalle').classList.remove('pasa'); $('cuadros').classList.remove('rapido'); dia = hoy; armar(0, true); pos = 0; dibujar(); };
+  cancelAnimationFrame(corre); corre = 0; viaje = null; drag = null; rebobina = true; $('viejos').replaceChildren(); $('cuadros').classList.add('rapido'); $('detalle').classList.add('pasa'); $('dias').scrollTo({ left: 0, behavior: quieto ? 'auto' : 'smooth' });
+  rollo = lista; $('cuadros').innerHTML = lista.map(cuadro).join(''); if (quieto || !fin) return listo();
+  pos = fin; meta = 0; const t0 = performance.now(), dura = 550 + Math.min(1150, fin * 45);
+  const cuadroAtras = t => { const u = Math.min(1, Math.max(0, (t - t0) / dura)), e = u < .5 ? 4 * u ** 3 : 1 - (2 - 2 * u) ** 3 / 2; pos = fin * (1 - e); dibujar(); if (u < 1) corre = requestAnimationFrame(cuadroAtras); else listo(); };
+  dibujar(); corre = requestAnimationFrame(cuadroAtras); setTimeout(listo, dura + 500);
+}
 
 /* ---------- contenido ---------- */
-function armar(entra = true) {
+const cuadro = (r, i) => r.sig ? `<button type="button" class="cuadro cola" data-i="${i}"><span class="afiche"><i>${esc(rel(r.sig) || diaLargo(r.sig))}</i><span aria-hidden="true">→</span></span></button>` : `<button type="button" class="cuadro" data-i="${i}" aria-label="${esc(nombre(D.pelis[r.p]))}, ${esc(r.xs[0].h)}"><span class="hora"><span>${esc(r.xs[0].h)}</span><span>${esc(r.xs[0].cine.corto)}</span></span>${afiche(r.p)}</button>`;
+$('filtro').innerHTML = '<i class="marca"></i>' + Object.entries(FILTROS).map(([k, [t]]) => `<button type="button" id="f-${k}" data-filtro="${k}">${t}</button>`).join('');
+// La marca de lo elegido se desliza de un botón a otro.
+function marcar(caja) { const b = caja.querySelector('[aria-pressed=true]'), m = caja.querySelector('.marca'); if (!b || !m) return; m.style.width = b.offsetWidth + 'px'; m.style.transform = `translateX(${b.offsetLeft}px)`; return b; }
+let diasPuestos = '';
+function pestanas(dias) {
+  const q = $('dias'), nuevos = dias.join() !== diasPuestos, antes = new Map();
+  if (nuevos) {
+    for (const b of q.querySelectorAll('button')) antes.set(b.dataset.dia, b.offsetLeft - q.scrollLeft);
+    const m = q.querySelector('.marca')?.cloneNode() || Object.assign(document.createElement('i'), { className: 'marca' });
+    q.innerHTML = dias.map(f => `<button type="button" data-dia="${f}">${rel(f) ? `<b>${rel(f)}</b>` : `${esc(fmt(f, { weekday: 'short' }).replace('.', ''))} <b>${dd(f).getUTCDate()}${dd(f).getUTCDate() === 1 || f === dias[0] ? ' ' + esc(fmt(f, { month: 'short' }).replace('.', '')) : ''}</b>`}</button>`).join(''); q.prepend(m); diasPuestos = dias.join();
+  }
+  for (const b of q.querySelectorAll('button')) b.setAttribute('aria-pressed', b.dataset.dia === dia);
+  for (const b of $('filtro').querySelectorAll('button')) b.setAttribute('aria-pressed', b.dataset.filtro === filtro);
+  marcar($('filtro')); const b = marcar(q); if (b) q.scrollTo({ left: b.offsetLeft - (q.clientWidth - b.offsetWidth) / 2, behavior: nuevos || quieto ? 'instant' : 'smooth' });
+  // Los días que siguen se corren a su lugar nuevo; los que aparecen, entran.
+  if (nuevos && antes.size && !quieto) for (const b of q.querySelectorAll('button')) { const x = b.offsetLeft - q.scrollLeft, v = antes.get(b.dataset.dia); if (x > q.clientWidth) break; b.animate(v == null ? [{ opacity: 0, transform: 'translateY(-14px)' }, { opacity: 1, transform: 'none' }] : [{ transform: `translateX(${v - x}px)` }, { transform: 'none' }], { duration: 480, easing: 'cubic-bezier(.2,.8,.2,1)' }); }
+}
+function armar(desde = 0, dejar = false) {
   const todas = disponibles(), dias = [...new Set(todas.map(x => x.f))]; if (!dias.includes(dia)) dia = dias.find(f => f >= dia) || dias.at(-1) || HOY;
   const m = new Map(); todas.filter(x => x.f === dia).forEach(x => (m.get(x.p) || m.set(x.p, []).get(x.p)).push(x));
-  rollo = [...m].map(([p, xs]) => ({ p, xs })); const sig = dias.find(f => f > dia); if (sig) rollo.push({ sig });
-  $('dias').innerHTML = dias.map(f => `<button type="button" data-dia="${f}" aria-pressed="${f === dia}">${rel(f) ? `<b>${rel(f)}</b>` : `${esc(fmt(f, { weekday: 'short' }).replace('.', ''))} <b>${dd(f).getUTCDate()}${dd(f).getUTCDate() === 1 || f === dias[0] ? ' ' + esc(fmt(f, { month: 'short' }).replace('.', '')) : ''}</b>`}</button>`).join('');
-  $('filtro').innerHTML = Object.entries(FILTROS).map(([k, [t]]) => `<button type="button" id="f-${k}" data-filtro="${k}" aria-pressed="${k === filtro}">${t}</button>`).join('');
-  $('cuadros').innerHTML = rollo.map((r, i) => r.sig ? `<button type="button" class="cuadro cola" data-i="${i}"><span class="afiche"><i>${esc(rel(r.sig) || diaLargo(r.sig))}</i><span aria-hidden="true">→</span></span></button>` : `<button type="button" class="cuadro" data-i="${i}" aria-label="${esc(nombre(D.pelis[r.p]))}, ${esc(r.xs[0].h)}"><span class="hora"><span>${esc(r.xs[0].h)}</span><span>${esc(r.xs[0].cine.corto)}</span></span>${afiche(r.p)}</button>`).join('');
-  actual = -1; meta = 0; pos = entra && !quieto ? Math.min(6, rollo.length - 1) : 0;
-  if (!rollo.length) { $('detalle').innerHTML = '<div class="vacio"><h2>No hay funciones para mostrar</h2><p>Probá con “Todas”.</p></div>'; }
+  rollo = [...m].map(([p, xs]) => ({ p, xs })); const sig = dias.find(f => f > dia); previo = dias.filter(f => f < dia).at(-1) || null; if (sig) rollo.push({ sig });
+  pestanas(dias);
+  if (dejar) { const q = $('cuadros'), n = peliFinal() + 1; while (q.children.length > n) q.lastChild.remove(); if (rollo[n]) q.insertAdjacentHTML('beforeend', cuadro(rollo[n], n)); }
+  else {
+    // Empalme: los fotogramas que estaban a la vista quedan de un lado de la cinta y el rollo nuevo entra del otro.
+    const c0 = Math.round(pos), lejos = Math.ceil(Math.asin(Math.min(1, (G.W / 2 + 60) / G.R)) / G.paso) + 1, n = rollo.length;
+    const corrido = desde === 1 ? -meta - 1 : desde === -1 ? peliFinal() + 2 : desde > 0 ? -c0 - lejos : n - 1 + lejos - c0;
+    if (quieto || !desde) $('viejos').replaceChildren();
+    else $('viejos').replaceChildren(...[...$('cuadros').children].filter((x, i) => { const k = i + corrido; x.dataset.k = k; return Math.abs(i - pos) <= lejos && (k < 0 || k >= n); }));
+    for (const v of $('viejos').children) { v.removeAttribute('data-i'); v.classList.remove('on'); v.tabIndex = -1; }
+    $('cuadros').innerHTML = rollo.map(cuadro).join('');
+    if (desde && !quieto) pos += corrido;
+  }
+  cancelAnimationFrame(corre); corre = 0; viaje = null; actual = -1; meta = desde === -1 ? peliFinal() : 0; bloqueo = performance.now();
+  if (quieto) pos = meta; else if (!desde) pos = Math.min(3, peliFinal());
+  else if (Math.abs(desde) > 1) viaje = { de: pos, a: meta, t0: performance.now(), dura: 620 + Math.min(700, Math.abs(pos - meta) * 32) };
+  if (!rollo.length) { pintar('<div class="vacio"><h2>No hay funciones para mostrar</h2><button type="button" class="boton" data-todo>Ver todas las películas</button></div>'); $('ant').disabled = $('sig').disabled = true; }
   dibujar(); girar();
-  const b = $('dias').querySelector('[aria-pressed=true]'); if (b) $('dias').scrollLeft = b.offsetLeft - ($('dias').clientWidth - b.offsetWidth) / 2;
 }
 const horario = x => { const k = compra(x), t = `<strong>${esc(x.h)}</strong>${esc(k.corto)}`; return k.url ? `<a class="hora-b" href="${seguro(k.url)}" target="_blank" rel="noopener" aria-label="${esc(`${k.largo}, ${x.h}, ${x.cine.nombre}`)}">${t}</a>` : `<span class="hora-b">${t}</span>`; };
 function porCine(xs, conDia) {
-  const m = new Map(); xs.forEach(x => { const k = (conDia ? x.f : '') + x.c; (m.get(k) || m.set(k, []).get(k)).push(x); });
-  return `<ul class="cines">${[...m.values()].map(v => { const c = v[0].cine, extra = [...new Set(v.flatMap(x => [x.idioma, FILMICO.test(x.formato || '') && x.formato, x.musica && 'música en vivo', x.ciclo && x.ciclo.startsWith('Hitchcock') && 'ciclo ' + x.ciclo, compra(x).corto === 'En boletería' && c.precio]).filter(Boolean))]; return `<li><div>${conDia ? `<b>${esc(diaCorto(v[0].f))}</b> en ` : ''}<b>${esc(c.nombre)}</b>${extra.length ? `, ${esc(extra.join(', '))}` : ''}<p>${esc(c.dir)}, ${esc(c.zona)}. <a href="${esc(llegar(c))}" target="_blank" rel="noopener">Cómo llegar</a></p></div><div class="horas">${v.map(horario).join('')}</div></li>`; }).join('')}</ul>`;
+  const m = new Map(); xs.forEach(x => { const k = [conDia && x.f, x.c, x.idioma, FILMICO.test(x.formato || '') && x.formato].join(); (m.get(k) || m.set(k, []).get(k)).push(x); });
+  return `<ul class="cines">${[...m.values()].map(v => { const c = v[0].cine, linea = [...new Set(v.flatMap(x => [x.idioma, FILMICO.test(x.formato || '') && x.formato, x.musica && 'Música en vivo', x.ciclo && x.ciclo.startsWith('Hitchcock') && 'Ciclo ' + x.ciclo]).filter(Boolean))].join(', '), precio = v.some(x => compra(x).corto === 'En boletería') && c.precio; return `<li><div>${conDia ? `<span class="fecha">${esc(diaCorto(v[0].f))}</span>` : ''}<b class="sala">${esc(c.nombre)}</b>${linea ? `<span class="idioma">${esc(linea)}</span>` : ''}<p>${esc(c.dir)}, ${esc(c.zona)}. <a href="${esc(llegar(c))}" target="_blank" rel="noopener">Cómo llegar</a></p>${precio ? `<p>${esc(precio)}</p>` : ''}</div><div class="horas">${v.map(horario).join('')}</div></li>`; }).join('')}</ul>`;
 }
+// El texto viejo sale hacia un lado y el nuevo entra del otro, renglón por renglón.
+let tp = 0, sale = false;
+function pintar(html, s = 1) {
+  const d = $('detalle'), poner = () => { sale = false; d.innerHTML = html; entrar([...d.children].flatMap(x => x.matches('.ficha,.cines') ? [...x.children] : x), s); };
+  clearTimeout(tp); if (quieto || !d.children.length) return poner();
+  if (!sale) { sale = true; for (const c of d.children) c.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: `translateX(${-s * 26}px)` }], { duration: 130, easing: 'ease-in', fill: 'forwards' }); }
+  tp = setTimeout(poner, 130);
+}
+function entrar(xs, s = 0) { if (!quieto) xs.forEach((x, k) => x.animate([{ opacity: 0, transform: s ? `translateX(${s * 34}px)` : 'translateY(16px)' }, { opacity: 1, transform: 'none' }], { duration: 420, delay: Math.min(k, 9) * 38, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards' })); }
 function elegir(i) {
+  const s = viaje ? Math.sign(viaje.a - viaje.de) : i < actual ? -1 : 1;
   actual = i; const r = rollo[i]; if (!r) return;
   [...$('cuadros').children].forEach((c, k) => { c.classList.toggle('on', k === i); c.tabIndex = k === i ? 0 : -1; });
-  $('ant').disabled = i === 0; $('sig').disabled = i === rollo.length - 1;
-  if (r.sig) { $('detalle').innerHTML = `<div class="vacio"><h2>${esc(diaLargo(r.sig))}</h2><p>Se terminó el rollo de este día.</p><button type="button" class="boton" data-dia="${r.sig}">Ver las películas</button></div>`; return; }
+  $('ant').disabled = i === 0 && !previo; $('sig').disabled = i === rollo.length - 1;
+  if (r.sig) { pintar(`<div class="vacio"><h2>${esc(diaLargo(r.sig))}</h2></div>`, s); return; }
   const p = D.pelis[r.p], otras = vigentes().filter(x => x.p === r.p && x.f !== dia).length;
   const f = [['Dirección', p.dir], ['Duración', dura(p.dur)], ['Origen', origen(p)]].filter(x => x[1]);
-  $('detalle').innerHTML = `<h2 class="${nombre(p).length > 26 ? 'largo' : ''}">${esc(nombre(p))}</h2>${castellano(p)}<dl class="ficha">${f.map(([a, b]) => `<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>${porCine(r.xs)}<div class="otras"><button type="button" data-mas="${esc(r.p)}">${otras ? `De qué trata y otros días (${otras})` : 'De qué trata'}</button></div>`;
-  if (!p.frase && !otras && !p.trailer) $('detalle').querySelector('.otras').remove();
+  pintar(`<h2 class="${nombre(p).length > 26 ? 'largo' : ''}">${esc(nombre(p))}</h2>${castellano(p)}<dl class="ficha">${f.map(([a, b]) => `<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>${porCine(r.xs)}<div class="otras">${p.frase || otras || seguro(p.trailer) ? `<button type="button" data-mas="${esc(r.p)}">${otras ? `De qué trata y otros días (${otras})` : 'De qué trata'}</button>` : ''}${letterboxd(p)}</div>`, s);
 }
+// Ficha exacta si la conocemos; si no, la búsqueda por título. Los programas de cortos no llevan link.
+function letterboxd(p) {
+  if (!p.lb && (!p.dir || /varios|presenta/i.test(p.dir) || /^(programa|cien años)/i.test(p.titulo))) return '';
+  const u = p.lb ? `film/${encodeURIComponent(p.lb)}/` : `search/films/${encodeURIComponent(nombre(p).replace(/, parte \d+$/i, '').replace(/[/·].*/, '').trim())}/`;
+  return `<a href="https://letterboxd.com/${u}" target="_blank" rel="noopener">${p.lb ? 'Ver en Letterboxd' : 'Buscar en Letterboxd'}</a>`;
+}
+function abrir(d) { d.classList.remove('sale'); d.showModal(); d.scrollTop = 0; entrar([...d.children].flatMap(x => x.matches('ul') ? [...x.children].slice(0, 12) : x.matches('.cerrar') ? [] : x)); }
+function cerrar(d) { if (quieto) return d.close(); if (d.classList.contains('sale')) return; d.classList.add('sale'); setTimeout(() => { d.close(); d.classList.remove('sale'); }, 230); }
 function verMas(id) {
   const p = D.pelis[id], xs = vigentes().filter(x => x.p === id); if (!p) return;
-  $('mas').innerHTML = `<button type="button" class="cerrar" data-cerrar aria-label="Cerrar">✕</button><h2 id="mas-t">${esc(nombre(p))}</h2>${castellano(p)}${p.frase ? `<p class="frase">${esc(p.frase)}</p>` : ''}${seguro(p.trailer) ? `<p><a class="boton" href="${seguro(p.trailer)}" target="_blank" rel="noopener">Ver tráiler</a></p>` : ''}<h3>Todas las funciones</h3>${porCine(xs, true)}`;
-  $('mas').showModal(); $('mas').scrollTop = 0;
+  $('mas').innerHTML = `<button type="button" class="cerrar" data-cerrar aria-label="Cerrar">✕</button><h2 id="mas-t">${esc(nombre(p))}</h2>${castellano(p)}${p.frase ? `<p class="frase">${esc(p.frase)}</p>` : ''}<p class="enlaces">${seguro(p.trailer) ? `<a href="${seguro(p.trailer)}" target="_blank" rel="noopener">Ver tráiler</a>` : ''}${letterboxd(p)}</p><h3>Todas las funciones</h3>${porCine(xs, true)}`;
+  abrir($('mas'));
 }
 {
   const n = {}; vigentes().forEach(x => n[x.c] = (n[x.c] || 0) + 1);
@@ -158,8 +237,22 @@ function verMas(id) {
   $('fuentes').innerHTML = Object.entries(D.fuentes).map(([k, f]) => `<li>${esc(cine[k]?.nombre || (k === 'caligari' ? 'Hitchcock de verano, en el Gaumont (grilla de Caligari)' : 'MADO 2027 (grilla de Otros Cines)'))}: ${f.ok ? f.n ? `publicó hasta el ${esc(fmt(f.hasta, { day: 'numeric', month: 'numeric' }))}` : esc(f.aviso || 'sin funciones publicadas') : 'no respondió, se muestra lo anterior'}</li>`).join('');
 }
 
+const todo = () => { filtro = 'todo'; ponerSede(''); };
+const SEDES = [['', 'Todas las sedes'], ...[...new Set(vigentes().map(x => x.c))].map(c => [c, cine[c].nombre]).sort((a, b) => a[1].localeCompare(b[1], 'es'))];
+$('sedes').innerHTML = SEDES.map(([k, t]) => `<button type="button" data-sede="${esc(k)}" aria-pressed="${!k}">${esc(t)}</button>`).join('');
+function ponerSede(k) {
+  const t = $('sede').firstElementChild, n = SEDES.find(x => x[0] === k)?.[1]; sede = k;
+  for (const b of $('sedes').children) b.setAttribute('aria-pressed', b.dataset.sede === k);
+  if (t.textContent !== n) { t.textContent = n; entrar([t]); }
+}
+function menu(v) { const a = $('sede').getAttribute('aria-expanded') === 'true'; if (a === v) return; $('sede').setAttribute('aria-expanded', v); $('sede-caja').classList.toggle('abre', v); if (v) { entrar([...$('sedes').children]); $('sedes').querySelector('[aria-pressed=true]').focus({ preventScroll: true }); } }
+$('sede').onclick = () => menu($('sede').getAttribute('aria-expanded') !== 'true');
+document.addEventListener('pointerdown', e => { if (!e.target.closest('#sede-caja')) menu(false); });
+$('sede-caja').addEventListener('keydown', e => { if (e.key === 'Escape') { menu(false); $('sede').focus(); } const p = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (!p) return; e.preventDefault(); menu(true); const b = [...$('sedes').children]; b[(b.indexOf(document.activeElement) + p + b.length) % b.length].focus(); });
+$('sede-caja').addEventListener('focusout', e => { if (e.relatedTarget && !e.relatedTarget.closest('#sede-caja')) menu(false); });
+
 /* ---------- gestos ---------- */
-mesa.addEventListener('pointerdown', e => { if (e.button || e.target.closest('#detalle,.flecha')) return; cancelAnimationFrame(corre); corre = 0; drag = { x: e.clientX, y: e.clientY, p: pos, v: 0, ux: e.clientX, ut: e.timeStamp, lejos: false, id: e.pointerId }; });
+mesa.addEventListener('pointerdown', e => { if (rebobina || viaje || e.button || e.target.closest('#detalle,.flecha')) return; cancelAnimationFrame(corre); corre = 0; drag = { x: e.clientX, y: e.clientY, p: pos, v: 0, ux: e.clientX, ut: e.timeStamp, lejos: false, id: e.pointerId }; });
 addEventListener('pointermove', e => {
   if (!drag || e.pointerId !== drag.id) return; const dx = e.clientX - drag.x;
   if (!drag.lejos) { if (Math.abs(dx) < 6) return; drag.lejos = true; mesa.classList.add('arrastra'); }
@@ -167,21 +260,28 @@ addEventListener('pointermove', e => {
   let p = drag.p - dx / largo; const max = rollo.length - 1; if (p < 0) p *= .3; if (p > max) p = max + (p - max) * .3; pos = p; dibujar();
 });
 let arrastro = false;
-const soltar = e => { if (!drag || e.pointerId !== drag.id) return; const d = drag; drag = null; mesa.classList.remove('arrastra'); arrastro = d.lejos; setTimeout(() => arrastro = false, 0); if (e.timeStamp - d.ut > 90) d.v = 0; ir(d.lejos ? Math.round(pos - Math.max(-3, Math.min(3, d.v * 200 / (G.w + 20)))) : Math.round(meta)); };
+const soltar = e => { if (!drag || e.pointerId !== drag.id) return; const d = drag; drag = null; mesa.classList.remove('arrastra'); arrastro = d.lejos; setTimeout(() => arrastro = false, 0); if (e.timeStamp - d.ut > 90) d.v = 0; 
+  if (!d.lejos) return ir(meta); if (pos < -.1 && d.p > -.1) return ir(-1);
+  const n = Math.max(0, Math.round(pos - Math.max(-3, Math.min(3, d.v * 200 / (G.w + 20))))); ir(pos < peliFinal() - .6 ? Math.min(n, peliFinal()) : n);
+};
 addEventListener('pointerup', soltar); addEventListener('pointercancel', soltar);
-let tr; mesa.addEventListener('wheel', e => { const alto = document.documentElement.scrollHeight > innerHeight + 4, d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : alto || e.target.closest('#detalle') ? 0 : e.deltaY; if (!d) return; e.preventDefault(); cancelAnimationFrame(corre); corre = 0; pos = Math.max(-.2, Math.min(rollo.length - .8, pos + d / (G.w + 20))); dibujar(); clearTimeout(tr); tr = setTimeout(() => ir(Math.round(pos)), 130); }, { passive: false });
-addEventListener('keydown', e => { if (document.querySelector('dialog[open]') || e.target.closest('#dias,#filtro')) return; if (e.key === 'ArrowRight') ir(Math.round(meta) + 1); else if (e.key === 'ArrowLeft') ir(Math.round(meta) - 1); else return; e.preventDefault(); });
-$('ant').onclick = () => ir(Math.round(meta) - 1); $('sig').onclick = () => ir(Math.round(meta) + 1); $('ver-salas').onclick = () => $('salas').showModal();
+let tr; mesa.addEventListener('wheel', e => { const alto = document.documentElement.scrollHeight > innerHeight + 4, d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : alto || e.target.closest('#detalle') ? 0 : e.deltaY; if (!d) return; e.preventDefault(); if (rebobina || viaje || performance.now() - bloqueo < 700) return; cancelAnimationFrame(corre); corre = 0; pos = Math.max(-.4, Math.min(rollo.length - .8, pos + d / (G.w + 20))); dibujar(); clearTimeout(tr); tr = setTimeout(() => ir(pos < -.25 ? -1 : Math.max(0, Math.round(pos))), 130); }, { passive: false });
+addEventListener('keydown', e => { if (document.querySelector('dialog[open]') || e.target.closest('#dias,#filtro,#sede-caja')) return; if (e.key === 'ArrowRight') ir(Math.round(meta) + 1); else if (e.key === 'ArrowLeft') ir(Math.round(meta) - 1); else return; e.preventDefault(); });
+$('ant').onclick = () => ir(Math.round(meta) - 1); $('sig').onclick = () => ir(Math.round(meta) + 1);
+$('inicio').onclick = e => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); history.replaceState(null, '', location.pathname); rebobinar(); scrollTo({ top: 0, behavior: quieto ? 'auto' : 'smooth' }); };
+$('ver-salas').onclick = () => abrir($('salas'));
 document.addEventListener('click', e => {
-  const b = e.target.closest('[data-i],[data-dia],[data-filtro],[data-mas],[data-cerrar]'); if (!b) return; const d = b.dataset;
-  if (d.i) { if (arrastro) return; const r = rollo[+d.i]; if (+d.i !== Math.round(meta)) ir(+d.i); else if (r.sig) { dia = r.sig; armar(); } else verMas(r.p); }
-  else if (d.dia) { dia = d.dia; armar(); } else if (d.filtro) { filtro = d.filtro; armar(); $('f-' + filtro).focus(); } else if (d.mas) verMas(d.mas); else b.closest('dialog').close();
+  const b = e.target.closest('[data-i],[data-dia],[data-todo],[data-sede],[data-filtro],[data-mas],[data-cerrar]'); if (!b || rebobina) return; const d = b.dataset;
+  if (d.i) { if (arrastro) return; const r = rollo[+d.i]; if (+d.i !== Math.round(meta)) ir(+d.i); else if (!r.sig) verMas(r.p); }
+  else if ('todo' in d) { todo(); armar(2); }
+  else if ('sede' in d) { menu(false); $('sede').focus(); if (d.sede !== sede) { ponerSede(d.sede); armar(2); } }
+  else if (d.dia) saltar(d.dia); else if (d.filtro) { if (d.filtro !== filtro) { filtro = d.filtro; armar(2); } } else if (d.mas) verMas(d.mas); else cerrar(b.closest('dialog'));
 });
-document.querySelectorAll('dialog').forEach(d => d.addEventListener('click', e => { if (e.target === d) d.close(); }));
+document.querySelectorAll('dialog').forEach(d => { d.addEventListener('click', e => { if (e.target === d) cerrar(d); }); d.addEventListener('cancel', e => { e.preventDefault(); cerrar(d); }); });
 
 /* ---------- arranque ---------- */
-function ruta() { const id = decodeURIComponent(location.hash.slice(1)).replace(/^peli-/, ''), x = id && vigentes().find(x => x.p === id); if (!x) return false; filtro = 'todo'; dia = x.f; armar(false); pos = meta = rollo.findIndex(r => r.p === id); dibujar(); girar(); return true; }
+function ruta() { const id = decodeURIComponent(location.hash.slice(1)).replace(/^peli-/, ''), x = id && vigentes().find(x => x.p === id); if (!x) return false; todo(); dia = x.f; armar(); viaje = null; pos = meta = rollo.findIndex(r => r.p === id); dibujar(); girar(); return true; }
 addEventListener('hashchange', ruta);
-medir(); if (!ruta()) armar();
+medir(); if (!ruta()) armar(); document.fonts?.ready.then(medir);
 const ro = new ResizeObserver(() => { const w = mesa.clientWidth, h = mesa.clientHeight; if (w !== G.W || h !== G.H) medir(); }); ro.observe(mesa); addEventListener('resize', medir);
 }

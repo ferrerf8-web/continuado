@@ -12,14 +12,16 @@
 </head>
 <body>
 <header>
-  <h1><svg viewBox="36 14 128 170" aria-hidden="true"><path d="M66 22C36 66 32 118 68 142Q100 158 132 142C168 118 164 66 134 22Z" fill="none" stroke="#f3e9da" stroke-width="9" stroke-linejoin="round"/><path d="M93 148h14v24h-14z" fill="#f3e9da"/><rect x="58" y="170" width="84" height="11" rx="5.5" fill="#f3e9da"/><circle cx="100" cy="95" r="47" fill="#d9822b"/><g fill="#17110e"><circle cx="100" cy="67" r="11.5"/><circle cx="126.6" cy="86.3" r="11.5"/><circle cx="116.5" cy="117.7" r="11.5"/><circle cx="83.5" cy="117.7" r="11.5"/><circle cx="73.4" cy="86.3" r="11.5"/></g><circle cx="100" cy="95" r="6" fill="#f3e9da"/></svg>Brandy</h1>
+  <h1><a href="./" id="inicio" aria-label="Brandy, ir a hoy"><svg viewBox="36 14 128 170" aria-hidden="true"><path d="M66 22C36 66 32 118 68 142Q100 158 132 142C168 118 164 66 134 22Z" fill="none" stroke="#f3e9da" stroke-width="9" stroke-linejoin="round"/><path d="M93 148h14v24h-14z" fill="#f3e9da"/><rect x="58" y="170" width="84" height="11" rx="5.5" fill="#f3e9da"/><g id="logo-rollo"><circle cx="100" cy="95" r="47" fill="#d9822b"/><g fill="#17110e"><circle cx="100" cy="67" r="11.5"/><circle cx="126.6" cy="86.3" r="11.5"/><circle cx="116.5" cy="117.7" r="11.5"/><circle cx="83.5" cy="117.7" r="11.5"/><circle cx="73.4" cy="86.3" r="11.5"/></g><circle cx="100" cy="95" r="6" fill="#f3e9da"/></g></svg>Brandy</a></h1>
   <div class="filtro" id="filtro" role="group" aria-label="Qué películas mostrar"></div>
+  <div class="sede" id="sede-caja"><button type="button" id="sede" aria-expanded="false" aria-controls="sedes"><span>Todas las sedes</span></button><div id="sedes" role="group" aria-label="Filtrar por sede"></div></div>
   <button type="button" id="ver-salas">Salas</button>
 </header>
 <nav id="dias" aria-label="Elegir día"></nav>
 <main>
 <section id="mesa" aria-label="Películas del día">
   <canvas id="film" aria-hidden="true"></canvas>
+  <div id="viejos" aria-hidden="true"></div>
   <div id="cuadros"></div>
   <button type="button" class="flecha" id="ant" aria-label="Película anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button>
   <button type="button" class="flecha" id="sig" aria-label="Película siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></button>
