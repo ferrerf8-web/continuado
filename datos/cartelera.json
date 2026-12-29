@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-29T21:44:30.449Z",
+ "generado": "2026-12-29T23:00:43.426Z",
  "desde": "2026-12-29",
  "hasta": "2027-01-29",
  "fuentes": {
@@ -8,28 +8,28 @@
    "funciones": 0,
    "hasta": null,
    "ultimaPublicada": "2027-03-05",
-   "revisado": "2026-12-29T21:43:57.336Z"
-  },
-  "amorina": {
-   "ok": true,
-   "funciones": 2,
-   "hasta": "2026-12-31",
-   "ultimaPublicada": "2026-12-31",
-   "revisado": "2026-12-29T21:43:58.540Z"
+   "revisado": "2026-12-29T23:00:09.134Z"
   },
   "trilce": {
    "ok": true,
    "funciones": 6,
    "hasta": "2027-01-27",
    "ultimaPublicada": "2027-01-27",
-   "revisado": "2026-12-29T21:43:58.564Z"
+   "revisado": "2026-12-29T23:00:10.308Z"
+  },
+  "amorina": {
+   "ok": true,
+   "funciones": 2,
+   "hasta": "2026-12-31",
+   "ultimaPublicada": "2026-12-31",
+   "revisado": "2026-12-29T23:00:10.405Z"
   },
   "recoleta": {
    "ok": true,
    "funciones": 0,
    "hasta": null,
    "ultimaPublicada": null,
-   "revisado": "2026-12-29T21:43:58.621Z"
+   "revisado": "2026-12-29T23:00:10.532Z"
   },
   "lugones": {
    "ok": false,
@@ -45,7 +45,7 @@
    "funciones": 61,
    "hasta": "2027-01-24",
    "ultimaPublicada": "2027-01-24",
-   "revisado": "2026-12-29T21:43:58.865Z"
+   "revisado": "2026-12-29T23:00:10.716Z"
   },
   "cc25": {
    "ok": false,
@@ -60,7 +60,7 @@
    "funciones": 1,
    "hasta": "2027-01-16",
    "ultimaPublicada": "2027-01-16",
-   "revisado": "2026-12-29T21:43:59.286Z"
+   "revisado": "2026-12-29T23:00:11.131Z"
   },
   "palacio": {
    "ok": false,
@@ -69,17 +69,17 @@
   },
   "caligari": {
    "ok": true,
-   "funciones": 21,
-   "hasta": "2027-01-29",
+   "funciones": 26,
+   "hasta": "2027-02-03",
    "ultimaPublicada": "2027-02-03",
-   "revisado": "2026-12-29T21:43:59.593Z"
+   "revisado": "2026-12-29T23:00:11.520Z"
   },
   "arthaus": {
    "ok": true,
    "funciones": 0,
    "hasta": null,
    "ultimaPublicada": "2026-12-05",
-   "revisado": "2026-12-29T21:43:59.847Z",
+   "revisado": "2026-12-29T23:00:11.775Z",
    "aviso": "Reabre el 21 de enero"
   },
   "cosmos": {
@@ -87,24 +87,31 @@
    "funciones": 16,
    "hasta": "2026-12-30",
    "ultimaPublicada": "2026-12-30",
-   "revisado": "2026-12-29T21:43:59.886Z"
+   "revisado": "2026-12-29T23:00:11.905Z"
   },
   "gaumont": {
    "ok": true,
    "funciones": 89,
    "hasta": "2027-01-06",
    "ultimaPublicada": "2027-01-06",
-   "revisado": "2026-12-29T21:44:03.945Z"
+   "revisado": "2026-12-29T23:00:14.065Z"
   },
   "cacodelphia": {
    "ok": true,
    "funciones": 66,
    "hasta": "2027-01-28",
    "ultimaPublicada": "2027-01-30",
-   "revisado": "2026-12-29T21:44:30.229Z"
+   "revisado": "2026-12-29T23:00:43.178Z"
   }
  },
  "pelis": {
+  "pena-sin-cadenas-pelicula-sorpresa": {
+   "titulo": "Peña sin cadenas: película sorpresa",
+   "dir": "Presenta Fernando Martín Peña",
+   "dur": 120,
+   "genero": "Sorpresa",
+   "frase": "Una película en fílmico que nadie sabe cuál es hasta que se apaga la luz."
+  },
   "felicidades": {
    "titulo": "Felicidades",
    "dir": "Lucho Bender",
@@ -125,13 +132,6 @@
    "poster": "posters/el-hilo-fantasma.jpg",
    "frase": "Un modisto obsesivo, una musa que no obedece y un amor servido con hongos.",
    "lb": "phantom-thread"
-  },
-  "pena-sin-cadenas-pelicula-sorpresa": {
-   "titulo": "Peña sin cadenas: película sorpresa",
-   "dir": "Presenta Fernando Martín Peña",
-   "dur": 120,
-   "genero": "Sorpresa",
-   "frase": "Una película en fílmico que nadie sabe cuál es hasta que se apaga la luz."
   },
   "ciudad-de-maria": {
    "titulo": "Ciudad de María",
@@ -1184,23 +1184,12 @@
    "frase": "Una radio de madrugada transmite desde un pueblo donde pasan cosas raras.",
    "lb": "the-kirlian-frequency"
   },
-  "sanguine": {
-   "titulo": "Sanguine",
-   "dir": "Marion Le Corroller",
-   "pais": "Francia",
-   "anio": 2026,
-   "dur": 103,
-   "genero": "Terror",
-   "clasif": "R-17",
-   "poster": "https://apiv2.gaf.adro.studio/uploads/86/poster/6b33d24a6619d7.88559054.webp",
-   "trailer": "https://www.youtube.com/watch?v=L-TXzml_nT4",
-   "frase": "Una residente de guardia descubre que lo que enferma a sus pacientes también la alcanza. Ganó Sitges.",
-   "lb": "species-2026"
-  },
   "drunken-noodles": {
    "titulo": "Drunken noodles",
    "dur": 81,
-   "clasif": "R-17"
+   "clasif": "R-17",
+   "poster": "https://apiv2.gaf.adro.studio/uploads/86/poster/6b342aac68df58.06216253.webp",
+   "trailer": "https://www.youtube.com/watch?v=kNT7y7-T_G8"
   },
   "historias-extraordinarias": {
    "titulo": "Historias extraordinarias",
@@ -1214,6 +1203,19 @@
    "trailer": "https://www.youtube.com/watch?v=bC7EW5X54F4",
    "frase": "Tres hombres, la provincia de Buenos Aires y cuatro horas de aventuras encadenadas.",
    "lb": "extraordinary-stories"
+  },
+  "sanguine": {
+   "titulo": "Sanguine",
+   "dir": "Marion Le Corroller",
+   "pais": "Francia",
+   "anio": 2026,
+   "dur": 103,
+   "genero": "Terror",
+   "clasif": "R-17",
+   "poster": "https://apiv2.gaf.adro.studio/uploads/86/poster/6b33d24a6619d7.88559054.webp",
+   "trailer": "https://www.youtube.com/watch?v=L-TXzml_nT4",
+   "frase": "Una residente de guardia descubre que lo que enferma a sus pacientes también la alcanza. Ganó Sitges.",
+   "lb": "species-2026"
   },
   "la-flor-parte-1": {
    "titulo": "La flor, parte 1",
@@ -3072,7 +3074,7 @@
    "h": "21:00",
    "formato": "2D",
    "idioma": "Subtitulada",
-   "compra": "https://cineartecacodelphia.com.ar/pelicula/86/94a736f7b206225d434d4087989d7459",
+   "compra": "https://cineartecacodelphia.com.ar/pelicula/86/68ad5732ee4dde2d8abe6fc44c565c9b",
    "precio": "$12.000 general",
    "src": "cacodelphia"
   },
@@ -3083,7 +3085,7 @@
    "h": "11:00",
    "formato": "2D",
    "idioma": "En castellano",
-   "compra": "https://cineartecacodelphia.com.ar/pelicula/86/94b8b2e8eb42d6eff66b32f13f47e7c5",
+   "compra": "https://cineartecacodelphia.com.ar/pelicula/86/32223c3ba7c19ec4256897ae0552b369",
    "precio": "$15.000 general",
    "src": "cacodelphia"
   },
@@ -3260,7 +3262,7 @@
    "h": "21:00",
    "formato": "2D",
    "idioma": "Subtitulada",
-   "compra": "https://cineartecacodelphia.com.ar/pelicula/86/94a736f7b206225d434d4087989d7459",
+   "compra": "https://cineartecacodelphia.com.ar/pelicula/86/68ad5732ee4dde2d8abe6fc44c565c9b",
    "precio": "$12.000 general",
    "src": "cacodelphia"
   },
@@ -4059,6 +4061,56 @@
    "c": "gaumont",
    "p": "trama-macabra",
    "f": "2027-01-29",
+   "h": "19:00",
+   "ciclo": "Hitchcock de verano",
+   "info": "https://caligari.com.ar/autores/",
+   "pronto": true,
+   "src": "caligari"
+  },
+  {
+   "c": "gaumont",
+   "p": "tuyo-es-mi-corazon",
+   "f": "2027-01-30",
+   "h": "19:00",
+   "ciclo": "Hitchcock de verano",
+   "info": "https://caligari.com.ar/autores/",
+   "pronto": true,
+   "src": "caligari"
+  },
+  {
+   "c": "gaumont",
+   "p": "para-atrapar-al-ladron",
+   "f": "2027-01-31",
+   "h": "19:00",
+   "ciclo": "Hitchcock de verano",
+   "info": "https://caligari.com.ar/autores/",
+   "pronto": true,
+   "src": "caligari"
+  },
+  {
+   "c": "gaumont",
+   "p": "el-hombre-que-sabia-demasiado",
+   "f": "2027-02-01",
+   "h": "19:00",
+   "ciclo": "Hitchcock de verano",
+   "info": "https://caligari.com.ar/autores/",
+   "pronto": true,
+   "src": "caligari"
+  },
+  {
+   "c": "gaumont",
+   "p": "cuentame-tu-vida",
+   "f": "2027-02-02",
+   "h": "19:00",
+   "ciclo": "Hitchcock de verano",
+   "info": "https://caligari.com.ar/autores/",
+   "pronto": true,
+   "src": "caligari"
+  },
+  {
+   "c": "gaumont",
+   "p": "la-llamada-fatal",
+   "f": "2027-02-03",
    "h": "19:00",
    "ciclo": "Hitchcock de verano",
    "info": "https://caligari.com.ar/autores/",
