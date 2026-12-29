@@ -145,7 +145,7 @@ function rebobinar() {
   if (desdeDia === hoy && limpio) fin = Math.max(0, Math.min(fin, i0));
   else { const medio = dias.filter(f => f > hoy && f <= desdeDia).flatMap(porDia), paso = Math.max(1, medio.length / 30); for (let k = 0; k < medio.length; k += paso) lista.push(medio[Math.floor(k)]); if (ahora?.p) lista.push(ahora); fin = lista.length - 1; }
   const listo = () => { if (!rebobina) return; cancelAnimationFrame(corre); corre = 0; rebobina = false; $('detalle').classList.remove('pasa'); $('cuadros').classList.remove('rapido'); dia = hoy; armar(0, true); pos = 0; dibujar(); };
-  cancelAnimationFrame(corre); corre = 0; viaje = null; drag = null; rebobina = true; $('viejos').replaceChildren(); $('cuadros').classList.add('rapido'); $('detalle').classList.add('pasa'); $('dias').scrollTo({ left: 0, behavior: quieto ? 'auto' : 'smooth' });
+  cancelAnimationFrame(corre); corre = 0; viaje = null; drag = null; rebobina = true; $('viejos').replaceChildren(); $('cuadros').classList.add('rapido'); $('detalle').classList.add('pasa'); dia = hoy; pestanas(dias);
   rollo = lista; $('cuadros').innerHTML = lista.map(cuadro).join(''); if (quieto || !fin) return listo();
   pos = fin; meta = 0; const t0 = performance.now(), dura = 550 + Math.min(1150, fin * 45);
   const cuadroAtras = t => { const u = Math.min(1, Math.max(0, (t - t0) / dura)), e = u < .5 ? 4 * u ** 3 : 1 - (2 - 2 * u) ** 3 / 2; pos = fin * (1 - e); dibujar(); if (u < 1) corre = requestAnimationFrame(cuadroAtras); else listo(); };
@@ -156,13 +156,31 @@ function rebobinar() {
 const cuadro = (r, i) => r.sig ? `<button type="button" class="cuadro cola" data-i="${i}"><span class="afiche"><i>${esc(rel(r.sig) || diaLargo(r.sig))}</i><span aria-hidden="true">→</span></span></button>` : `<button type="button" class="cuadro" data-i="${i}" aria-label="${esc(nombre(D.pelis[r.p]))}, ${esc(r.xs[0].h)}"><span class="hora"><span>${esc(r.xs[0].h)}</span><span>${esc(r.xs[0].cine.corto)}</span></span>${afiche(r.p)}</button>`;
 $('filtro').innerHTML = '<i class="marca"></i>' + Object.entries(FILTROS).map(([k, [t]]) => `<button type="button" id="f-${k}" data-filtro="${k}">${t}</button>`).join('');
 // La marca de lo elegido se desliza de un botón a otro.
-function marcar(caja) { const b = caja.querySelector('[aria-pressed=true]'), m = caja.querySelector('.marca'); if (!b || !m) return; m.style.width = b.offsetWidth + 'px'; m.style.transform = `translateX(${b.offsetLeft}px)`; return b; }
+function marcar(caja) {
+  const b = caja.querySelector('[aria-pressed=true]'), m = caja.querySelector('.marca'); if (!b || !m) return;
+  const primera = !m.style.width, w = b.offsetWidth, x = b.offsetLeft, rueda = m.querySelector('svg');
+  if (rueda) { if (!primera && !quieto && m.dataset.dia !== b.dataset.dia) rodar(m, x, w); m.dataset.dia = b.dataset.dia; }
+  else if (primera) m.style.transition = 'none';
+  m.style.width = w + 'px'; m.style.transform = `translateX(${x}px)`; if (primera) { m.offsetWidth; m.style.transition = ''; }
+  return b;
+}
+// El arco del día elegido se cierra en un carrete, rueda hasta el día nuevo y se vuelve a abrir.
+const CARRETE = '<span class="arco"></span><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22.0" cy="9.5" r="5.2"/><circle cx="33.9" cy="18.1" r="5.2"/><circle cx="29.3" cy="32.1" r="5.2"/><circle cx="14.7" cy="32.1" r="5.2"/><circle cx="10.1" cy="18.1" r="5.2"/><circle cx="22" cy="22" r="2.6"/></svg>';
+function rodar(m, x1, w1) {
+  const c = getComputedStyle(m), w0 = parseFloat(c.width), x0 = new DOMMatrix(c.transform).e, D = 44, a = x0 + (w0 - D) / 2, z = x1 + (w1 - D) / 2;
+  const [arco, rueda] = m.children, o = { duration: 640 + Math.min(420, Math.abs(z - a) * .6) }, giro = (z - a) / (D / 2), suave = 'cubic-bezier(.45,0,.3,1)', t = 'translateX(';
+  for (const e of [m, arco, rueda]) e.getAnimations().forEach(k => k.cancel());
+  m.animate([{ width: w0 + 'px', transform: `${t}${x0}px)`, easing: 'ease-in' }, { width: D + 'px', transform: `${t}${a}px)`, offset: .22, easing: suave }, { width: D + 'px', transform: `${t}${z}px)`, offset: .78, easing: 'cubic-bezier(.2,.8,.2,1)' }, { width: w1 + 'px', transform: `${t}${x1}px)` }], o);
+  const abierto = w => ({ height: '56px', borderRadius: `${w / 2}px ${w / 2}px 4px 4px` }), cerrado = { height: D + 'px', borderRadius: '22px 22px 22px 22px' };
+  arco.animate([abierto(w0), { ...cerrado, offset: .22 }, { ...cerrado, offset: .78 }, abierto(w1)], o);
+  rueda.animate([{ opacity: 0, transform: 'rotate(0rad)' }, { opacity: 1, transform: 'rotate(0rad)', offset: .22, easing: suave }, { opacity: 1, transform: `rotate(${giro}rad)`, offset: .78 }, { opacity: 0, transform: `rotate(${giro}rad)` }], o);
+}
 let diasPuestos = '';
 function pestanas(dias) {
   const q = $('dias'), nuevos = dias.join() !== diasPuestos, antes = new Map();
   if (nuevos) {
     for (const b of q.querySelectorAll('button')) antes.set(b.dataset.dia, b.offsetLeft - q.scrollLeft);
-    const m = q.querySelector('.marca')?.cloneNode() || Object.assign(document.createElement('i'), { className: 'marca' });
+    const m = q.querySelector('.marca') || Object.assign(document.createElement('i'), { className: 'marca', innerHTML: CARRETE });
     q.innerHTML = dias.map(f => `<button type="button" data-dia="${f}">${rel(f) ? `<b>${rel(f)}</b>` : `${esc(fmt(f, { weekday: 'short' }).replace('.', ''))} <b>${dd(f).getUTCDate()}${dd(f).getUTCDate() === 1 || f === dias[0] ? ' ' + esc(fmt(f, { month: 'short' }).replace('.', '')) : ''}</b>`}</button>`).join(''); q.prepend(m); diasPuestos = dias.join();
   }
   for (const b of q.querySelectorAll('button')) b.setAttribute('aria-pressed', b.dataset.dia === dia);

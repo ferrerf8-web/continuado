@@ -81,7 +81,7 @@ h1 a{display:flex;align-items:center;gap:9px;color:inherit;text-decoration:none}
 /* movimiento */
 header{position:relative;z-index:6}.filtro,#dias{position:relative}.filtro button,#dias button{position:relative;z-index:1;transition:color .35s,background .25s}#dias button b{transition:color .35s}
 .marca{position:absolute;left:0;pointer-events:none;transition:transform .55s var(--suave),width .55s var(--suave)}
-#dias .marca{top:2px;height:44px;border-radius:4px;background:var(--ambar)}
+#dias .marca{top:0;height:56px;transition:none}.arco{position:absolute;inset:auto 0 0;height:56px;border-radius:999px 999px 4px 4px;background:var(--ambar)}#dias .marca svg{position:absolute;bottom:0;left:calc(50% - 22px);width:44px;height:44px;fill:var(--noche);opacity:0}
 .filtro .marca{bottom:5px;height:3px}.filtro .marca::before{content:"";position:absolute;inset:0 12px;background:var(--ambar)}
 .sede{position:relative}#sede{position:relative;width:218px;min-height:44px;padding:4px 30px 0 12px;border:1px solid var(--linea);border-radius:4px;background:none;color:var(--tinta);font-weight:550;text-align:left;transition:border-color .25s}
 #sede span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#sede:hover,.abre #sede{border-color:var(--ambar)}
@@ -102,3 +102,8 @@ dialog[open]{animation:sube .42s var(--suave)}dialog[open]::backdrop{animation:v
 #sedes{z-index:5}
 @media(max-width:640px){#sede{width:100%}}
 .lb img{display:block;width:146px;height:17px;margin-top:-4px;transition:transform .3s var(--suave),opacity .2s}.lb:hover img{transform:scale(1.05)}.lb:active img{transform:scale(.96)}.lb{text-decoration:none}
+
+/* el encabezado es una franja propia; los días van aparte, sobre el carrete */
+header{background:var(--brillo);border-bottom:1px solid var(--linea);box-shadow:0 6px 22px #0005;padding-block:12px}
+#dias{margin-top:12px;padding-block:0 10px}#dias button{min-height:56px;padding-top:18px;border-radius:999px 999px 4px 4px}#dias [aria-pressed=true],#dias [aria-pressed=true] b{transition-delay:.38s}
+@media(max-width:640px){header{padding-block:10px 4px}#dias{margin-top:10px}}
