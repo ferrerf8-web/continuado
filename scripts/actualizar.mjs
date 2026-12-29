@@ -180,6 +180,22 @@ const FUENTES = {
 };
 
 /* ---------- Ciclo que el Gaumont todavía no cargó: la grilla la publica Caligari, que lo organiza ---------- */
+// Fichas de Letterboxd de las películas nuevas, según Wikidata: tienen que coincidir director, título y año.
+async function buscarFichas(pelis) {
+  const faltan = Object.values(pelis).filter(p => !p.lb && p.dir && !/varios|presenta/i.test(p.dir)); if (!faltan.length) return;
+  const n = s => (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+  const dires = p => p.dir.split(/ y |, /).map(d => d.trim()).filter(Boolean);
+  const vals = [...new Set(faltan.flatMap(dires))].flatMap(d => ['es', 'en', 'mul'].map(l => `${JSON.stringify(d)}@${l}`)).join(' ');
+  const q = `SELECT DISTINCT ?n ?lb ?t ?y WHERE { VALUES ?n { ${vals} } ?d rdfs:label ?n. ?f wdt:P57 ?d; wdt:P6127 ?lb. { ?f wdt:P1476 ?t } UNION { ?f rdfs:label ?t FILTER(LANG(?t) IN ("es","en","fr","pt","mul")) } OPTIONAL { ?f wdt:P577 ?x BIND(YEAR(?x) AS ?y) } }`;
+  const r = await fetch('https://query.wikidata.org/sparql', { method: 'POST', headers: { 'User-Agent': 'BrandyBot/1.0 (cartelera de cines)', Accept: 'application/sparql-results+json', 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ query: q }), signal: AbortSignal.timeout(40000) });
+  if (!r.ok) throw new Error('HTTP ' + r.status); const filas = (await r.json()).results.bindings; let c = 0;
+  for (const p of faltan) {
+    const ds = dires(p), ts = [n(p.titulo), n(p.orig)].filter(Boolean);
+    const lb = new Set(filas.filter(f => ds.includes(f.n.value) && ts.includes(n(f.t.value)) && (!f.y || !p.anio || Math.abs(f.y.value - p.anio) <= 1)).map(f => f.lb.value));
+    if (lb.size === 1) { p.lb = [...lb][0]; c++; }
+  }
+  console.log(`Letterboxd: ${c} fichas nuevas, ${faltan.length - c} sin ficha`);
+}
 async function hitchcock() {
   const h = await bajar('https://caligari.com.ar/autores/'), i = h.search(/class="hv-lista"/), out = [];
   if (i < 0) throw new Error('caligari.com.ar ya no publica la grilla');
@@ -270,6 +286,7 @@ const usadas = new Set(funciones.map(x => x.p));
 for (const k in pelis) if (!usadas.has(k)) delete pelis[k];
 const fichas = await leer('letterboxd.json', {});
 for (const k in pelis) if (fichas[k]) pelis[k].lb = fichas[k];
+await buscarFichas(pelis).catch(e => console.log('Letterboxd: no se pudieron buscar fichas nuevas (' + e.message + ')'));
 // posters.tar trae los pósters en un solo paquete; un archivo suelto en posters/ le gana.
 if (existsSync(path.join(RAIZ, 'posters.tar'))) { const t = await mkdtemp(path.join(tmpdir(), 'posters-')); execFileSync('tar', ['-xf', path.join(RAIZ, 'posters.tar'), '-C', t]); await cp(path.join(t, 'posters'), path.join(RAIZ, 'posters'), { recursive: true, force: false }); }
 // Los pósters originales guardados en posters/ tienen prioridad sobre el que manda la sala.
