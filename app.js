@@ -76,8 +76,9 @@ document.addEventListener('error', e => { if (e.target.matches?.('.afiche img'))
 /* ---------- estado ---------- */
 const E = { dia: HOY, vista: 'hora', sala: '', barrio: '', chips: [], q: '', ...(guardado('vista') || {}), dia: HOY, q: '' };
 let lista = guardado('lista') || [];
-const CHIPS = { gratis: ['Gratis', x => x.gratis || compra(x).corto === 'Gratis'], noche: ['Desde las 19', x => x.h >= '19:00'], filmico: ['En fílmico', x => FILMICO.test(x.formato || '')], arg: ['Cine argentino', x => /argentina/i.test(x.peli.pais || '')], clasico: ['Antes de 1990', x => x.peli.anio && x.peli.anio < 1990], corta: ['Menos de 100 min', x => x.peli.dur && x.peli.dur < 100] };
+const CHIPS = { gratis: ['Gratis', x => x.gratis || compra(x).corto === 'Gratis'], arg: ['Cine argentino', x => /argentina/i.test(x.peli.pais || '')], inter: ['Cine internacional', x => x.peli.pais && !/argentina/i.test(x.peli.pais)], clasico: ['Antes de 1990', x => x.peli.anio && x.peli.anio < 1990], corta: ['Menos de 100 min', x => x.peli.dur && x.peli.dur < 100] };
 E.chips = E.chips.filter(c => CHIPS[c]);
+const OPUESTO = { arg: 'inter', inter: 'arg' }; // elegir uno suelta el otro
 const pasa = x => (!E.sala || x.c === E.sala) && (!E.barrio || x.cine.zona === E.barrio) && E.chips.every(c => CHIPS[c][1](x)) && (!E.q || plano([x.peli.titulo, x.peli.orig, x.peli.dir, x.peli.pais, x.peli.genero, x.cine.nombre, x.ciclo, ...(x.junto || [])].join(' ')).includes(plano(E.q)));
 
 /* ---------- vistas ---------- */
@@ -287,7 +288,7 @@ document.addEventListener('click', e => {
   if (b.id === 'otra') sortear();
   else if (d.guardar) { guardar(d.guardar); const en = lista.includes(d.guardar); b.textContent = en ? 'En mi lista ✓' : 'Guardar en mi lista'; b.setAttribute('aria-pressed', en); }
   else if (d.peli) abrirPeli(d.peli); else if (d.dia) irADia(d.dia); else if (d.vista) { E.vista = d.vista; pintar(); }
-  else if (d.chip) { E.chips = E.chips.includes(d.chip) ? E.chips.filter(c => c !== d.chip) : [...E.chips, d.chip]; pintar(); }
+  else if (d.chip) { E.chips = E.chips.includes(d.chip) ? E.chips.filter(c => c !== d.chip) : [...E.chips.filter(c => c !== OPUESTO[d.chip]), d.chip]; pintar(); }
   else if (d.solo) { Object.assign(E, { sala: d.solo, barrio: '', chips: [], q: '', vista: 'hora' }); E.dia = vigentes().find(x => x.c === d.solo)?.f || HOY; pintar(); centrarDia(); }
   else if (d.sala) { verSala(d.sala); if (b.closest('#indice')) document.querySelector('.plano').scrollIntoView({ behavior: quieto ? 'auto' : 'smooth', block: 'start' }); }
   else if ('cerrar' in d) b.closest('dialog').close();
