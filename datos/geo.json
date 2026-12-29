@@ -705,5 +705,118 @@
    "146",
    "180"
   ]
+ },
+ "elsanmartin": {
+  "lat": -34.605371,
+  "lon": -58.388586,
+  "barrio": "San Nicolas",
+  "subte": [
+   [
+    "B",
+    "Uruguay",
+    185
+   ],
+   [
+    "A",
+    "Saenz Peña",
+    479
+   ],
+   [
+    "D",
+    "Tribunales - Teatro Colón",
+    526
+   ]
+  ],
+  "tren": [],
+  "colectivos": [
+   "7",
+   "8",
+   "24",
+   "26",
+   "37",
+   "50",
+   "60",
+   "102",
+   "105",
+   "115",
+   "146",
+   "150",
+   "180"
+  ]
+ },
+ "frufru": {
+  "lat": -34.592179,
+  "lon": -58.380072,
+  "barrio": "Retiro",
+  "subte": [
+   [
+    "C",
+    "San Martin",
+    381
+   ],
+   [
+    "E",
+    "Retiro",
+    387
+   ],
+   [
+    "D",
+    "Tribunales - Teatro Colón",
+    1144
+   ]
+  ],
+  "tren": [
+   [
+    "Mitre",
+    "Retiro",
+    478
+   ]
+  ],
+  "colectivos": [
+   "61",
+   "62",
+   "67",
+   "70",
+   "92",
+   "93",
+   "100",
+   "129",
+   "130",
+   "152"
+  ]
+ },
+ "recoleta": {
+  "lat": -34.586496,
+  "lon": -58.391578,
+  "barrio": "Recoleta",
+  "subte": [
+   [
+    "H",
+    "Facultad De Derecho - Julieta Lanteri",
+    388
+   ],
+   [
+    "D",
+    "Pueyrredon",
+    1326
+   ],
+   [
+    "E",
+    "Retiro",
+    1569
+   ]
+  ],
+  "tren": [],
+  "colectivos": [
+   "17",
+   "61",
+   "62",
+   "67",
+   "92",
+   "93",
+   "110",
+   "124",
+   "130"
+  ]
  }
 }
