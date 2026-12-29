@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-29T20:15:38.530Z",
+ "generado": "2026-12-29T21:44:30.449Z",
  "desde": "2026-12-29",
  "hasta": "2027-01-29",
  "fuentes": {
@@ -8,7 +8,28 @@
    "funciones": 0,
    "hasta": null,
    "ultimaPublicada": "2027-03-05",
-   "revisado": "2026-12-29T20:15:05.663Z"
+   "revisado": "2026-12-29T21:43:57.336Z"
+  },
+  "amorina": {
+   "ok": true,
+   "funciones": 2,
+   "hasta": "2026-12-31",
+   "ultimaPublicada": "2026-12-31",
+   "revisado": "2026-12-29T21:43:58.540Z"
+  },
+  "trilce": {
+   "ok": true,
+   "funciones": 6,
+   "hasta": "2027-01-27",
+   "ultimaPublicada": "2027-01-27",
+   "revisado": "2026-12-29T21:43:58.564Z"
+  },
+  "recoleta": {
+   "ok": true,
+   "funciones": 0,
+   "hasta": null,
+   "ultimaPublicada": null,
+   "revisado": "2026-12-29T21:43:58.621Z"
   },
   "lugones": {
    "ok": false,
@@ -19,26 +40,12 @@
    "aviso": "Nos reencontramos con más cine en febrero de 2027",
    "error": "complejoteatral.gob.ar: HTTP 403"
   },
-  "amorina": {
-   "ok": true,
-   "funciones": 2,
-   "hasta": "2026-12-31",
-   "ultimaPublicada": "2026-12-31",
-   "revisado": "2026-12-29T20:15:06.908Z"
-  },
-  "trilce": {
-   "ok": true,
-   "funciones": 6,
-   "hasta": "2027-01-27",
-   "ultimaPublicada": "2027-01-27",
-   "revisado": "2026-12-29T20:15:06.924Z"
-  },
   "mado": {
    "ok": true,
    "funciones": 61,
    "hasta": "2027-01-24",
    "ultimaPublicada": "2027-01-24",
-   "revisado": "2026-12-29T20:15:07.013Z"
+   "revisado": "2026-12-29T21:43:58.865Z"
   },
   "cc25": {
    "ok": false,
@@ -53,14 +60,7 @@
    "funciones": 1,
    "hasta": "2027-01-16",
    "ultimaPublicada": "2027-01-16",
-   "revisado": "2026-12-29T20:15:07.272Z"
-  },
-  "recoleta": {
-   "ok": true,
-   "funciones": 0,
-   "hasta": null,
-   "ultimaPublicada": null,
-   "revisado": "2026-12-29T20:15:07.417Z"
+   "revisado": "2026-12-29T21:43:59.286Z"
   },
   "palacio": {
    "ok": false,
@@ -72,36 +72,36 @@
    "funciones": 21,
    "hasta": "2027-01-29",
    "ultimaPublicada": "2027-02-03",
-   "revisado": "2026-12-29T20:15:08.076Z"
-  },
-  "cosmos": {
-   "ok": true,
-   "funciones": 16,
-   "hasta": "2026-12-30",
-   "ultimaPublicada": "2026-12-30",
-   "revisado": "2026-12-29T20:15:08.118Z"
+   "revisado": "2026-12-29T21:43:59.593Z"
   },
   "arthaus": {
    "ok": true,
    "funciones": 0,
    "hasta": null,
    "ultimaPublicada": "2026-12-05",
-   "revisado": "2026-12-29T20:15:08.561Z",
+   "revisado": "2026-12-29T21:43:59.847Z",
    "aviso": "Reabre el 21 de enero"
+  },
+  "cosmos": {
+   "ok": true,
+   "funciones": 16,
+   "hasta": "2026-12-30",
+   "ultimaPublicada": "2026-12-30",
+   "revisado": "2026-12-29T21:43:59.886Z"
   },
   "gaumont": {
    "ok": true,
-   "funciones": 91,
+   "funciones": 89,
    "hasta": "2027-01-06",
    "ultimaPublicada": "2027-01-06",
-   "revisado": "2026-12-29T20:15:11.504Z"
+   "revisado": "2026-12-29T21:44:03.945Z"
   },
   "cacodelphia": {
    "ok": true,
    "funciones": 66,
    "hasta": "2027-01-28",
    "ultimaPublicada": "2027-01-30",
-   "revisado": "2026-12-29T20:15:38.127Z"
+   "revisado": "2026-12-29T21:44:30.229Z"
   }
  },
  "pelis": {
@@ -993,28 +993,6 @@
    "poster": "https://firebasestorage.googleapis.com/v0/b/cinexo-lastipas.appspot.com/o/Peliculas%2F372001%2F6469%2Fprimario.png?alt=media",
    "frase": "Mabel no suelta las cenizas del marido, y la familia decide intervenir en Navidad."
   },
-  "yendo": {
-   "titulo": "Yendo",
-   "dir": "Ezequiel Tronconi",
-   "pais": "Argentina",
-   "anio": 2026,
-   "dur": 82,
-   "genero": "Comedia",
-   "clasif": "SP",
-   "poster": "https://firebasestorage.googleapis.com/v0/b/cinexo-lastipas.appspot.com/o/Peliculas%2F372001%2F6456%2Fprimario.png?alt=media",
-   "frase": "Siete argentinos pasan las fiestas en Madrid. Nada sale como estaba planeado."
-  },
-  "el-agua-nunca-dolio": {
-   "titulo": "El agua nunca dolió",
-   "dir": "Ana Clara Bustelo",
-   "pais": "Argentina, Uruguay, España",
-   "anio": 2026,
-   "dur": 72,
-   "genero": "Drama",
-   "clasif": "G",
-   "poster": "https://firebasestorage.googleapis.com/v0/b/cinexo-lastipas.appspot.com/o/Peliculas%2F372001%2F6455%2Fprimario.png?alt=media",
-   "frase": "Juana tiene nueve años, es 2001 y está internada en un hospital donde falta todo."
-  },
   "la-casa": {
    "titulo": "La casa",
    "anio": 2026,
@@ -1084,6 +1062,17 @@
    "frase": "«Rosebud»: el Festival Caligari proyecta la obra maestra de Welles.",
    "lb": "citizen-kane"
   },
+  "el-agua-nunca-dolio": {
+   "titulo": "El agua nunca dolió",
+   "dir": "Ana Clara Bustelo",
+   "pais": "Argentina, Uruguay, España",
+   "anio": 2026,
+   "dur": 72,
+   "genero": "Drama",
+   "clasif": "G",
+   "poster": "https://firebasestorage.googleapis.com/v0/b/cinexo-lastipas.appspot.com/o/Peliculas%2F372001%2F6455%2Fprimario.png?alt=media",
+   "frase": "Juana tiene nueve años, es 2001 y está internada en un hospital donde falta todo."
+  },
   "hangar-rojo": {
    "titulo": "Hangar rojo",
    "dir": "Juan Pablo Sallato",
@@ -1121,6 +1110,17 @@
    "trailer": "https://www.youtube.com/watch?v=zsbdEFivPgo",
    "frase": "Dos agentes de la CIA esperan en la Isla de Pascua lo que está por pasar en Chile.",
    "lb": "wild-horse-nine"
+  },
+  "yendo": {
+   "titulo": "Yendo",
+   "dir": "Ezequiel Tronconi",
+   "pais": "Argentina",
+   "anio": 2026,
+   "dur": 82,
+   "genero": "Comedia",
+   "clasif": "SP",
+   "poster": "https://firebasestorage.googleapis.com/v0/b/cinexo-lastipas.appspot.com/o/Peliculas%2F372001%2F6456%2Fprimario.png?alt=media",
+   "frase": "Siete argentinos pasan las fiestas en Madrid. Nada sale como estaba planeado."
   },
   "los-vencedores": {
    "titulo": "Los vencedores",
@@ -1369,16 +1369,6 @@
    "src": "cosmos"
   },
   {
-   "c": "gaumont",
-   "p": "el-agua-nunca-dolio",
-   "f": "2026-12-29",
-   "h": "16:30",
-   "formato": "2D",
-   "compra": "https://www.cinegaumont.ar/es-AR/programacion/6455",
-   "precio": "$8.600 general",
-   "src": "gaumont"
-  },
-  {
    "c": "cacodelphia",
    "p": "tierra-de-mi-padre",
    "f": "2026-12-29",
@@ -1428,16 +1418,6 @@
    "compra": "https://cineartecacodelphia.com.ar/pelicula/86/4515e70843c8a74070e8ec614b16b003",
    "precio": "$8.000 general",
    "src": "cacodelphia"
-  },
-  {
-   "c": "gaumont",
-   "p": "yendo",
-   "f": "2026-12-29",
-   "h": "17:30",
-   "formato": "2D",
-   "compra": "https://www.cinegaumont.ar/es-AR/programacion/6456",
-   "precio": "$8.600 general",
-   "src": "gaumont"
   },
   {
    "c": "gaumont",
