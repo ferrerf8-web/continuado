@@ -18,24 +18,29 @@
  },
  "tiempos-de-ilusion": {
   "genero": "Comedia",
-  "frase": "Tener trece años en un suburbio de París, en 1985, con toda la música de la época."
+  "frase": "Tener trece años en un suburbio de París, en 1985, con toda la música de la época.",
+  "orig": "Juste une illusion"
  },
  "el-gran-arco": {
   "genero": "Drama",
-  "frase": "Un arquitecto casi desconocido gana el concurso del siglo y tiene que construir el Arco de La Défense."
+  "frase": "Un arquitecto casi desconocido gana el concurso del siglo y tiene que construir el Arco de La Défense.",
+  "orig": "L'Inconnu de la Grande Arche"
  },
  "la-pequena-hermana": {
   "genero": "Drama",
-  "frase": "Fátima entra a la universidad y busca cómo hacer convivir la fe, la familia y el deseo."
+  "frase": "Fátima entra a la universidad y busca cómo hacer convivir la fe, la familia y el deseo.",
+  "orig": "La Petite Dernière"
  },
  "padre-madre-hermana-hermano": {
   "dir": "Jim Jarmusch",
   "genero": "Drama",
-  "frase": "Tres reencuentros familiares, en tres países, con todo lo que nadie se anima a decir."
+  "frase": "Tres reencuentros familiares, en tres países, con todo lo que nadie se anima a decir.",
+  "orig": "Father Mother Sister Brother"
  },
  "el-heroe-de-berlin": {
   "genero": "Comedia",
-  "frase": "Un dueño de videoclub se vuelve héroe nacional por una hazaña que no fue tan así."
+  "frase": "Un dueño de videoclub se vuelve héroe nacional por una hazaña que no fue tan así.",
+  "orig": "Der Held vom Bahnhof Friedrichstraße"
  },
  "la-cena": {
   "genero": "Comedia",
@@ -43,11 +48,13 @@
  },
  "cronicas-de-un-affair": {
   "genero": "Romance",
-  "frase": "Prometieron que era solo una aventura. El problema es lo bien que la pasan."
+  "frase": "Prometieron que era solo una aventura. El problema es lo bien que la pasan.",
+  "orig": "Chronique d'une liaison passagère"
  },
  "los-colores-del-tiempo": {
   "genero": "Comedia",
-  "frase": "Una casa heredada en Normandía abre la puerta al París de los impresionistas."
+  "frase": "Una casa heredada en Normandía abre la puerta al París de los impresionistas.",
+  "orig": "La Venue de l'avenir"
  },
  "ciudad-de-maria": {
   "genero": "Documental",
@@ -71,7 +78,8 @@
  },
  "sofia-y-la-educacion-sexual": {
   "genero": "Drama",
-  "frase": "Una rareza portuguesa filmada al filo de la Revolución de los Claveles."
+  "frase": "Una rareza portuguesa filmada al filo de la Revolución de los Claveles.",
+  "orig": "Sofia e a Educação Sexual"
  },
  "ciudadano-peligroso-vida-y-epoca-de-abraham-polonsky": {
   "titulo": "Ciudadano peligroso: vida y época de Abraham Polonsky",
@@ -271,7 +279,8 @@
  "el-amor": {
   "titulo": "El amor (primera parte)",
   "genero": "Romance",
-  "frase": "Una pareja, del flechazo a la separación, filmada por cuatro directores."
+  "frase": "Una pareja, del flechazo a la separación, filmada por cuatro directores.",
+  "orig": ""
  },
  "amanecer": {
   "titulo": "Amanecer",
@@ -298,7 +307,8 @@
  "pinocho-sin-cuerdas": {
   "anio": 2026,
   "genero": "Terror",
-  "frase": "El muñeco quiere ser un nene de verdad y va a conseguir las partes que le faltan."
+  "frase": "El muñeco quiere ser un nene de verdad y va a conseguir las partes que le faltan.",
+  "orig": "Pinocchio: Unstrung"
  },
  "el-ultimo-viaje-a-china": {
   "titulo": "El último viaje a China",
@@ -390,7 +400,8 @@
   "anio": 2026,
   "genero": "Comedia negra",
   "frase": "Dos agentes de la CIA esperan en la Isla de Pascua lo que está por pasar en Chile.",
-  "dur": 118
+  "dur": 118,
+  "orig": "Wild Horse Nine"
  },
  "los-vencedores": {
   "anio": 2026,
@@ -457,7 +468,8 @@
   "pais": "Bélgica",
   "anio": 2026,
   "genero": "Drama",
-  "frase": "Dos soldados encuentran amor y teatro en medio de las trincheras."
+  "frase": "Dos soldados encuentran amor y teatro en medio de las trincheras.",
+  "orig": "Coward"
  },
  "el-ser-querido": {
   "dir": "Rodrigo Sorogoyen",
@@ -472,21 +484,24 @@
   "pais": "Estados Unidos",
   "anio": 2026,
   "genero": "Ciencia ficción",
-  "frase": "Paul Atreides ya es emperador, y ahora tiene que vivir con eso."
+  "frase": "Paul Atreides ya es emperador, y ahora tiene que vivir con eso.",
+  "orig": "Dune: Part Three"
  },
  "puedes-verlo-todo": {
   "dir": "Nathan Fielder y Lance Oppenheim",
   "pais": "Estados Unidos",
   "anio": 2026,
   "genero": "Documental",
-  "frase": "Elizabeth Holmes abre la puerta de su casa a las cámaras un mes antes de ir presa."
+  "frase": "Elizabeth Holmes abre la puerta de su casa a las cámaras un mes antes de ir presa.",
+  "orig": "You Can See Everything"
  },
  "minotauro": {
   "dir": "Andréi Zviáguintsev",
   "pais": "Francia",
   "anio": 2026,
   "genero": "Drama",
-  "frase": "Un empresario ruso pierde el control de su matrimonio, de su empresa y de su país."
+  "frase": "Un empresario ruso pierde el control de su matrimonio, de su empresa y de su país.",
+  "orig": "Минотавр"
  },
  "biografia-de-jorge-luis-borges": {
   "titulo": "Biografía de Jorge Luis Borges",
@@ -501,7 +516,8 @@
   "pais": "Polonia",
   "anio": 2026,
   "genero": "Drama",
-  "frase": "Thomas Mann y su hija Erika cruzan en auto una Alemania partida en dos."
+  "frase": "Thomas Mann y su hija Erika cruzan en auto una Alemania partida en dos.",
+  "orig": "Fatherland"
  },
  "la-odisea": {
   "titulo": "La Odisea",
@@ -509,6 +525,90 @@
   "pais": "Reino Unido",
   "anio": 2026,
   "genero": "Épica",
-  "frase": "Odiseo quiere volver a casa. Los dioses tienen otros planes."
+  "frase": "Odiseo quiere volver a casa. Los dioses tienen otros planes.",
+  "orig": "The Odyssey"
+ },
+ "el-ciudadano": {
+  "orig": "Citizen Kane",
+  "poster": "https://commons.wikimedia.org/wiki/Special:FilePath/Citizen%20Kane%20poster%2C%201941%20%28Style%20B%2C%20unrestored%29.jpg?width=640"
+ },
+ "la-soga": {
+  "orig": "Rope",
+  "genero": "Suspenso",
+  "frase": "Dos amigos matan a un compañero y sirven la cena sobre el baúl donde lo escondieron."
+ },
+ "intriga-internacional": {
+  "orig": "North by Northwest",
+  "genero": "Suspenso",
+  "frase": "A un publicista lo confunden con un espía y tiene que cruzar medio país para salvarse.",
+  "poster": "https://commons.wikimedia.org/wiki/Special:FilePath/Northbynorthwest1.jpg?width=640"
+ },
+ "psicosis": {
+  "orig": "Psycho",
+  "genero": "Suspenso",
+  "frase": "Una secretaria huye con plata robada y para a dormir en el motel equivocado.",
+  "poster": "https://commons.wikimedia.org/wiki/Special:FilePath/Psycho%20%281960%29%20theatrical%20poster%20%28retouched%29.jpg?width=640"
+ },
+ "la-ventana-indiscreta": {
+  "orig": "Rear Window",
+  "genero": "Suspenso",
+  "frase": "Un fotógrafo con la pierna enyesada mira a los vecinos y cree haber visto un crimen.",
+  "poster": "https://commons.wikimedia.org/wiki/Special:FilePath/Rear%20Window%20film%20poster.jpg?width=640"
+ },
+ "el-hombre-equivocado": {
+  "orig": "The Wrong Man",
+  "genero": "Suspenso",
+  "frase": "Un músico es detenido por robos que cometió otro hombre muy parecido.",
+  "poster": "https://commons.wikimedia.org/wiki/Special:FilePath/The-Wrong-Man-poster.jpg?width=640"
+ },
+ "marnie": {
+  "orig": "Marnie",
+  "genero": "Suspenso",
+  "frase": "Una ladrona compulsiva queda atrapada en un matrimonio con el hombre que la descubrió."
+ },
+ "tuyo-es-mi-corazon": {
+  "orig": "Notorious",
+  "genero": "Suspenso",
+  "frase": "La hija de un espía nazi se infiltra en Río de Janeiro, y el agente que la envía se enamora de ella.",
+  "poster": "https://commons.wikimedia.org/wiki/Special:FilePath/Notorious%20%281946%20film%20poster%29.jpg?width=640"
+ },
+ "vertigo": {
+  "orig": "Vertigo",
+  "genero": "Suspenso",
+  "frase": "Un detective con miedo a las alturas se obsesiona con la mujer a la que tiene que seguir.",
+  "poster": "https://commons.wikimedia.org/wiki/Special:FilePath/Vertigomovie.jpg?width=640"
+ },
+ "los-pajaros": {
+  "orig": "The Birds",
+  "genero": "Suspenso",
+  "frase": "En un pueblo de la costa, los pájaros empiezan a atacar a la gente sin explicación.",
+  "poster": "https://commons.wikimedia.org/wiki/Special:FilePath/The%20Birds%20original%20poster.jpg?width=640"
+ },
+ "cuentame-tu-vida": {
+  "orig": "Spellbound",
+  "genero": "Suspenso",
+  "frase": "Una psicoanalista esconde a un hombre sin memoria al que acusan de asesinato."
+ },
+ "la-llamada-fatal": {
+  "orig": "Dial M for Murder",
+  "genero": "Suspenso",
+  "frase": "Un extenista planea el asesinato perfecto de su esposa, y algo sale mal.",
+  "poster": "https://commons.wikimedia.org/wiki/Special:FilePath/Dial%20M%20For%20Murder.jpg?width=640"
+ },
+ "para-atrapar-al-ladron": {
+  "orig": "To Catch a Thief",
+  "genero": "Suspenso",
+  "frase": "Un ladrón de joyas retirado tiene que atrapar a quien lo está imitando en la Riviera."
+ },
+ "el-hombre-que-sabia-demasiado": {
+  "orig": "The Man Who Knew Too Much",
+  "genero": "Suspenso",
+  "frase": "Un matrimonio de vacaciones en Marruecos se entera de un atentado, y le secuestran al hijo.",
+  "poster": "https://commons.wikimedia.org/wiki/Special:FilePath/The%20Man%20Who%20Knew%20Too%20Much%20%281956%20film%29.jpg?width=640"
+ },
+ "trama-macabra": {
+  "orig": "Family Plot",
+  "genero": "Suspenso",
+  "frase": "Una falsa vidente y su novio buscan a un heredero que se dedica a secuestrar."
  }
 }
