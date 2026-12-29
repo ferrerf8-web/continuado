@@ -55,6 +55,8 @@ const deco = s => s.replace(/&#x([\da-f]+);/gi, (_, h) => String.fromCodePoint(p
 const texto = h => deco(String(h ?? '').replace(/<(script|style)[\s\S]*?<\/\1>/gi, '').replace(/<br\s*\/?>|<\/(p|div|li|h\d|tr)>/gi, '\n').replace(/<[^>]+>/g, '')).replace(/[ \t\u00a0]+/g, ' ').replace(/\s*\n\s*/g, '\n').trim();
 const clave = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const hora = s => { const m = String(s).match(/(\d{1,2})[:.](\d{2})/); return m ? m[1].padStart(2, '0') + ':' + m[2] : null; };
+// 8600 o "$8.600,00" → "$8.600"
+const pesos = n => { n = typeof n === 'number' ? n : parseFloat(String(n ?? '').replace(/[^\d.,]/g, '').replace(/[.,](?=\d{3}(?!\d))/g, '').replace(',', '.')); return n > 0 ? '$' + String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g, '.') : null; };
 const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
 const fecha = (d, m, a) => `${a}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
 // "22/1" sin año: el más cercano a hoy
@@ -76,10 +78,19 @@ const FUENTES = {
       const sched = await bajar(compra).then(h => json(flight(h), 'schedule')).catch(() => null);
       if (!sched) { fallas++; return []; }
       const peli = { titulo: p.peliculas_nombre, dur: +p.peliculas_duracion, genero: p.peliculas_genero, dir: p.director, pais: paises[p.peliculas_codigo], sinopsis: p.peliculas_sinopsis, clasif: p.peliculas_clasificacion, poster: /NoDisponible/.test(p.imagen || 'NoDisponible') ? null : p.imagen };
-      return sched.flatMap(d => (d.funciones || []).map(f => ({ peli, f: d.fecha, h: hora(f.hora), formato: f.formato, idioma: f.subtitulada === '1' ? 'Subtitulada' : null, compra, agotada: !!(f.agotada || d.agotada) })));
+      return sched.flatMap(d => (d.funciones || []).map(f => ({ peli, f: d.fecha, h: hora(f.hora), formato: f.formato, idioma: f.subtitulada === '1' ? 'Subtitulada' : null, compra, agotada: !!(f.agotada || d.agotada), venta: `${base}/compra?cid=${f.idUltracine}&fid=${f._id}&pid=${p.peliculas_codigo}` })));
     });
     if (fallas > prog.films.length / 2) throw new Error(`${fallas} de ${prog.films.length} películas sin horarios`);
-    return r.flat();
+    // El precio es el mismo para todas las películas y cambia por día (2x1): alcanza con abrir una función de cada fecha.
+    const fs = r.flat(), precios = {};
+    await enTandas([...new Set(fs.map(x => x.f))].filter(f => f >= hoy && f <= hasta), async f => {
+      for (const x of fs.filter(x => x.f === f && !x.agotada).sort((a, b) => b.h.localeCompare(a.h)).slice(0, 2)) {
+        const ts = await bajar(x.venta).then(h => json(flight(h), 'tarifas')).catch(() => null); if (!Array.isArray(ts)) continue;
+        const de = n => pesos(ts.find(t => t.descripcion?.trim().toUpperCase() === n)?.precio), g = de('GENERAL'), dos = de('2X1');
+        if (g) { precios[f] = `${g} general` + (dos ? ` · ${dos} cada una con 2x1` : ''); break; }
+      }
+    });
+    return fs.map(({ venta, ...x }) => ({ ...x, precio: precios[x.f] }));
   },
   async cacodelphia() {
     const api = 'https://apiv2.gaf.adro.studio';
@@ -89,7 +100,8 @@ const FUENTES = {
       const { data: d } = await bajar(`${api}/movie/86/${p.pref}`, 'json');
       const m = d.movie, yt = String(m.urlTrailer || '').match(/(?:embed\/|v=|youtu\.be\/)([\w-]{11})/);
       const peli = { titulo: m.nombre, dur: +m.Duracion, sinopsis: m.descripcion, clasif: m.Condicion, poster: m.poster, trailer: yt ? 'https://www.youtube.com/watch?v=' + yt[1] : null };
-      return (d.showtimes || []).filter(s => s.mostrar === '1').map(s => ({ peli, f: s.fechaHora.date.slice(0, 10), h: s.fechaHora.date.slice(11, 16), formato: s.formato, idioma: { Subt: 'Subtitulada', Cast: 'En castellano' }[s.lenguaje] || null, compra: `https://cineartecacodelphia.com.ar/pelicula/86/${p.pref}`, agotada: s.disponibles <= 0, quedan: s.disponibles > 0 && s.disponibles <= 15 ? s.disponibles : undefined }));
+      // El precio cambia según el día y la función.
+      return enTandas((d.showtimes || []).filter(s => s.mostrar === '1'), async s => ({ peli, f: s.fechaHora.date.slice(0, 10), h: s.fechaHora.date.slice(11, 16), formato: s.formato, idioma: { Subt: 'Subtitulada', Cast: 'En castellano' }[s.lenguaje] || null, compra: `https://cineartecacodelphia.com.ar/pelicula/86/${p.pref}`, agotada: s.disponibles <= 0, quedan: s.disponibles > 0 && s.disponibles <= 15 ? s.disponibles : undefined, precio: await bajar(`${api}/tickets/86/${s.fref}`, 'json').then(t => t.tickets.map(x => [pesos(x.precio), x.detalle?.trim().toLowerCase()]).filter(x => x[0]).map(x => x.filter(Boolean).join(' ')).join(' · ')).catch(() => null) || undefined }), 2);
     })).flat();
   },
   async cosmos() {
@@ -103,9 +115,11 @@ const FUENTES = {
       const [pais, dur] = texto(c.match(/lightText">([\s\S]*?)<\/p>/)?.[1]).split('/').map(s => s.trim());
       const ficha = await bajar(base + 'pelicula?idPelicula=' + id).then(texto).catch(() => '');
       const peli = { titulo: texto(c.match(/card-title">([\s\S]*?)<\/h4>/)?.[1]), dir: texto(c.match(/direccion">([\s\S]*?)<\/p>/)?.[1]).replace(/^Dirección:\s*/, ''), pais, dur: parseInt(dur) || +(ficha.match(/Duración: (\d+)/)?.[1] || 0), anio: +(ficha.match(/Año: (\d{4})/)?.[1] || 0), sinopsis: ficha.match(/\d+m\n([^\n]{60,})/)?.[1], poster: url(c.match(/card-img-top" src="([^"]+)/)?.[1], base) };
+      const general = pesos(ficha.match(/Entrada general: *(\$[\d.]+)/)?.[1]), menor = pesos(ficha.match(/Estudiantes[^\n]*jubilad[^\n:]*: *(\$[\d.]+)/i)?.[1]), uba = pesos(ficha.match(/Comunidad UBA: *(\$[\d.]+)/)?.[1]);
+      const precio = general && `${general} general` + (menor ? ` · ${menor} estudiantes, jubilados${uba === menor ? ' y comunidad UBA' : ''}` : '');
       const out = []; let dias = [];
       for (const t of pie.match(/Ju|Vi|S[áa]|Do|Lu|Ma|Mi|\d{1,2}:\d{2}/g) || []) {
-        if (t.includes(':')) { for (const d of dias) out.push({ peli, f: masDias(jueves, OF[d]), h: hora(t), info: base + 'pelicula?idPelicula=' + id }); dias.usada = 1; }
+        if (t.includes(':')) { for (const d of dias) out.push({ peli, f: masDias(jueves, OF[d]), h: hora(t), info: base + 'pelicula?idPelicula=' + id, precio }); dias.usada = 1; }
         else { if (dias.usada) dias = []; dias.push(t); }
       }
       return out;
@@ -114,13 +128,16 @@ const FUENTES = {
   async malba() {
     const h = await bajar('https://malba.org.ar/cine/');
     if (!/malba\.org\.ar\/evento/.test(h)) throw new Error('cambió la página de cine');
+    // Los precios del cine están en la página de visitas; las funciones con música en vivo cuestan distinto.
+    const v = await bajar('https://malba.org.ar/visitar/').then(texto).catch(() => ''), tarifa = re => { const m = v.match(re); return m ? `${pesos(m[1])} general · ${pesos(m[2])} estudiantes y jubilados` : null; };
+    const comun = tarifa(/\nCine\nGeneral\n(\$[\d.]+)\nEstudiantes y jubilados\n(\$[\d.]+)/), musica = tarifa(/\nFunciones con música en vivo\n(\$[\d.]+)\nFunciones con música en vivo estudiantes y jubilados\n(\$[\d.]+)/);
     const out = [];
     for (const l of new Set([...h.matchAll(/href="(https:\/\/malba\.org\.ar\/evento\/[^"]+)"/g)].map(m => m[1]))) {
       const i = h.indexOf(l), tr = h.slice(i, i + 3500), t = texto(tr.slice(tr.indexOf('>') + 1));
       const poster = null, dir = t.match(/(?:^|\n)De ([^\n]+)/)?.[1];
       for (const m of t.slice(0, 900).matchAll(/(\d{1,2}) de (\w+)(?: de (\d{4}))? a las (\d{1,2}[:.]\d{2})/g)) {
         const mes = MESES.indexOf(m[2].toLowerCase()) + 1; if (!mes) continue;
-        out.push({ peli: { titulo: t.split('\n')[0], dir, poster }, f: m[3] ? fecha(m[1], mes, m[3]) : fechaCerca(m[1], mes), h: hora(m[4]), compra: l });
+        out.push({ peli: { titulo: t.split('\n')[0], dir, poster }, f: m[3] ? fecha(m[1], mes, m[3]) : fechaCerca(m[1], mes), h: hora(m[4]), compra: l, precio: /música en vivo/i.test(t.slice(0, 900)) ? musica : comun });
       }
     }
     return out;
@@ -165,7 +182,7 @@ const FUENTES = {
   },
   async amorina() {
     const base = 'https://www.amorina.club', ev = await bajar(base + '/upcoming-events.json', 'json');
-    return ev.flatMap(e => e.films.map(p => ({ peli: { titulo: p.title, anio: p.year, poster: url(p.poster, base) }, f: e.date, h: hora(p.time), compra: base + '/#cartelera', ciclo: e.films.length > 1 ? 'Doble programa' : null })));
+    return ev.flatMap(e => e.films.map(p => ({ peli: { titulo: p.title, anio: p.year, poster: url(p.poster, base) }, f: e.date, h: hora(p.time), compra: base + '/#cartelera', gratis: e.freeAdmission === true, precio: pesos(e.priceArs), ciclo: e.films.length > 1 ? 'Doble programa' : null })));
   },
   async palacio() {
     // Cada ciclo trae una "Agenda" (día, hora y película) y después la "Programación" con las fichas.
