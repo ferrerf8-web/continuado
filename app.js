@@ -115,6 +115,7 @@ function dibujar() {
   for (const v of [...$('viejos').children]) if (!poner(v, +v.dataset.u) && corte.s * (pos - v.dataset.u) > 0) v.remove();
   if (corte && !$('viejos').firstChild) corte = null;
   if (!quieto) $('logo-rollo').style.transform = `rotate(${(-va * 72).toFixed(1)}deg)`;
+  sonar(va, n, rollo.length ? rollo[cerca(pos)].f : null);
   if (rebobina || !rollo.length) return;
   const c = cerca(pos), suelta = drag || rueda; if (suelta) ponerDia(rollo[c].f);
   if (c !== actual && (suelta || c === meta)) elegir(c);
@@ -185,6 +186,46 @@ function rebobinar() {
   const cuadroAtras = t => { const u = Math.min(1, Math.max(0, (t - t0) / dura)); pos = mano = guia = de * (1 - curva(u)); dibujar(); if (u < 1) corre = requestAnimationFrame(cuadroAtras); else listo(); };
   dibujar(); corre = requestAnimationFrame(cuadroAtras); setTimeout(listo, dura + 500);
 }
+
+/* ---------- sonido ---------- */
+// Un carrete de verdad: cada perforación que pasa por los dientes hace un clic, y a más velocidad se suma el roce de la película.
+// Todo se genera acá, sin archivos. Los navegadores solo dejan sonar después del primer toque.
+let son = null, callado = false, vaAntes = null, tAntes = 0, diaAntes = null;
+try { callado = localStorage.getItem('brandy-sonido') === 'no'; } catch {}
+function crearSonido(c) {
+  const sr = c.sampleRate, sal = c.createGain(), lim = c.createDynamicsCompressor(); sal.gain.value = .5; sal.connect(lim).connect(c.destination);
+  const clics = Array.from({ length: 6 }, () => {
+    const b = c.createBuffer(1, Math.round(sr * .06), sr), d = b.getChannelData(0), f = .92 + Math.random() * .16; let r = 0;
+    for (let i = 0; i < d.length; i++) { const t = i / sr; r += (Math.random() * 2 - 1 - r) * .55; d[i] = Math.min(1, t / .0004) * (r * .8 * Math.exp(-t / .0022) + .2 * Math.sin(6.283 * 1850 * f * t) * Math.exp(-t / .005) + .1 * Math.sin(6.283 * 3100 * f * t) * Math.exp(-t / .003) + .42 * Math.sin(6.283 * 210 * f * t) * Math.exp(-t / .013)); }
+    return b;
+  });
+  const b = c.createBuffer(1, sr * 2, sr), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+  const n = c.createBufferSource(), bp = c.createBiquadFilter(), roza = c.createGain(); n.buffer = b; n.loop = true; bp.type = 'bandpass'; bp.frequency.value = 1100; bp.Q.value = .6; roza.gain.value = 0; n.connect(bp).connect(roza).connect(sal); n.start();
+  const clic = (t, g, tono = 1) => { const s = c.createBufferSource(), v = c.createGain(); s.buffer = clics[Math.random() * clics.length | 0]; s.playbackRate.value = tono * (.96 + Math.random() * .08); v.gain.value = g * (.85 + Math.random() * .3); s.connect(v).connect(sal); s.start(t); };
+  return { c, clic, roza };
+}
+function despertar() {
+  if (callado) return;
+  try {
+    if (!son) { if (navigator.audioSession) navigator.audioSession.type = 'ambient'; son = crearSonido(new (window.AudioContext || window.webkitAudioContext)()); }
+    if (son.c.state !== 'running') son.c.resume();
+  } catch {}
+}
+for (const t of ['pointerdown', 'pointerup', 'click', 'keydown']) addEventListener(t, despertar, true);
+document.addEventListener('visibilitychange', () => { if (document.hidden) son?.c.suspend(); });
+function sonar(va, n, f) {
+  const t = performance.now(), dt = Math.min(.05, Math.max(.008, (t - tAntes) / 1000)), a = vaAntes, fa = diaAntes; vaAntes = va; tAntes = t; diaAntes = f;
+  if (callado || a == null || son?.c.state !== 'running') return;
+  const d = Math.abs(va - a); if (!d || d > 3) return;
+  const v = d / dt, ya = son.c.currentTime, dientes = n * 2, pasan = Math.abs(Math.floor(va * dientes + .5) - Math.floor(a * dientes + .5)), k = Math.min(4, pasan);
+  for (let i = 0; i < k; i++) son.clic(ya + i * dt / k, (.24 + .42 * Math.min(1, v / 5)) * (k > 1 ? .75 : 1));
+  // El paso de un día a otro suena más grave, como un diente grande.
+  if (roce && f && fa && f !== fa) son.clic(ya, 1.1, .55);
+  const g = son.roza.gain; g.cancelScheduledValues(ya); g.setTargetAtTime(.16 * Math.min(1, v / 14), ya, .03); g.setTargetAtTime(0, ya + .07, .05);
+}
+const botonSonido = () => { $('sonido').setAttribute('aria-pressed', !callado); $('sonido').title = callado ? 'Activar el sonido' : 'Silenciar'; };
+$('sonido').onclick = () => { callado = !callado; try { localStorage.setItem('brandy-sonido', callado ? 'no' : 'si'); } catch {} if (callado) son?.c.suspend(); else despertar(); botonSonido(); };
+botonSonido();
 
 /* ---------- contenido ---------- */
 const cuadro = (r, i) => `<button type="button" class="cuadro" data-i="${i}" aria-label="${esc(nombre(D.pelis[r.p]))}, ${esc(r.xs[0].h)}"><span class="hora"><span>${esc(r.xs[0].h)}</span><span>${esc(r.xs[0].cine.corto)}</span></span>${afiche(r.p)}</button>`;
