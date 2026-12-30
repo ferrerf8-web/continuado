@@ -1,14 +1,28 @@
 {
- "generado": "2026-12-30T00:49:45.915Z",
- "desde": "2026-12-29",
- "hasta": "2027-01-29",
+ "generado": "2026-12-30T11:58:44.972Z",
+ "desde": "2026-12-30",
+ "hasta": "2027-01-30",
  "fuentes": {
   "malba": {
    "ok": true,
    "funciones": 0,
    "hasta": null,
    "ultimaPublicada": "2027-03-05",
-   "revisado": "2026-12-30T00:49:10.920Z"
+   "revisado": "2026-12-30T11:58:12.973Z"
+  },
+  "amorina": {
+   "ok": true,
+   "funciones": 6,
+   "hasta": "2026-12-31",
+   "ultimaPublicada": "2026-12-31",
+   "revisado": "2026-12-30T11:58:13.766Z"
+  },
+  "trilce": {
+   "ok": true,
+   "funciones": 6,
+   "hasta": "2027-01-27",
+   "ultimaPublicada": "2027-01-27",
+   "revisado": "2026-12-30T11:58:13.776Z"
   },
   "lugones": {
    "ok": false,
@@ -19,26 +33,26 @@
    "aviso": "Nos reencontramos con más cine en febrero de 2027",
    "error": "complejoteatral.gob.ar: HTTP 403"
   },
-  "amorina": {
+  "lucida": {
    "ok": true,
-   "funciones": 2,
-   "hasta": "2026-12-31",
-   "ultimaPublicada": "2026-12-31",
-   "revisado": "2026-12-30T00:49:12.066Z"
+   "funciones": 1,
+   "hasta": "2027-01-16",
+   "ultimaPublicada": "2027-01-16",
+   "revisado": "2026-12-30T11:58:13.897Z"
   },
   "recoleta": {
    "ok": true,
    "funciones": 0,
    "hasta": null,
    "ultimaPublicada": null,
-   "revisado": "2026-12-30T00:49:12.205Z"
+   "revisado": "2026-12-30T11:58:14.037Z"
   },
-  "trilce": {
+  "mado": {
    "ok": true,
-   "funciones": 6,
-   "hasta": "2027-01-27",
-   "ultimaPublicada": "2027-01-27",
-   "revisado": "2026-12-30T00:49:12.319Z"
+   "funciones": 61,
+   "hasta": "2027-01-24",
+   "ultimaPublicada": "2027-01-24",
+   "revisado": "2026-12-30T11:58:14.065Z"
   },
   "cc25": {
    "ok": false,
@@ -48,60 +62,47 @@
    "revisado": "2026-12-29T15:39:09.204Z",
    "error": "cc25.org: HTTP 403"
   },
-  "mado": {
-   "ok": true,
-   "funciones": 61,
-   "hasta": "2027-01-24",
-   "ultimaPublicada": "2027-01-24",
-   "revisado": "2026-12-30T00:49:12.414Z"
-  },
-  "lucida": {
-   "ok": true,
-   "funciones": 1,
-   "hasta": "2027-01-16",
-   "ultimaPublicada": "2027-01-16",
-   "revisado": "2026-12-30T00:49:12.853Z"
-  },
   "palacio": {
    "ok": false,
    "error": "palaciolibertad.gob.ar: HTTP 403",
    "funciones": 0
-  },
-  "caligari": {
-   "ok": true,
-   "funciones": 26,
-   "hasta": "2027-02-03",
-   "ultimaPublicada": "2027-02-03",
-   "revisado": "2026-12-30T00:49:13.254Z"
-  },
-  "cosmos": {
-   "ok": true,
-   "funciones": 16,
-   "hasta": "2026-12-30",
-   "ultimaPublicada": "2026-12-30",
-   "revisado": "2026-12-30T00:49:13.501Z"
   },
   "arthaus": {
    "ok": true,
    "funciones": 0,
    "hasta": null,
    "ultimaPublicada": "2026-12-05",
-   "revisado": "2026-12-30T00:49:13.636Z",
+   "revisado": "2026-12-30T11:58:15.131Z",
    "aviso": "Reabre el 21 de enero"
+  },
+  "cosmos": {
+   "ok": true,
+   "funciones": 8,
+   "hasta": "2026-12-30",
+   "ultimaPublicada": "2026-12-30",
+   "revisado": "2026-12-30T11:58:15.394Z"
+  },
+  "caligari": {
+   "ok": false,
+   "funciones": 26,
+   "hasta": "2027-02-03",
+   "ultimaPublicada": "2027-02-03",
+   "revisado": "2026-12-30T00:49:13.254Z",
+   "error": "caligari.com.ar: fetch failed"
   },
   "gaumont": {
    "ok": true,
-   "funciones": 87,
+   "funciones": 83,
    "hasta": "2027-01-06",
    "ultimaPublicada": "2027-01-06",
-   "revisado": "2026-12-30T00:49:17.232Z"
+   "revisado": "2026-12-30T11:58:16.337Z"
   },
   "cacodelphia": {
    "ok": true,
-   "funciones": 66,
-   "hasta": "2027-01-28",
+   "funciones": 60,
+   "hasta": "2027-01-30",
    "ultimaPublicada": "2027-01-30",
-   "revisado": "2026-12-30T00:49:45.448Z"
+   "revisado": "2026-12-30T11:58:44.579Z"
   }
  },
  "pelis": {
@@ -126,12 +127,41 @@
    "frase": "Un modisto obsesivo, una musa que no obedece y un amor servido con hongos.",
    "lb": "phantom-thread"
   },
+  "rocky": {
+   "titulo": "Rocky",
+   "anio": 1976,
+   "poster": "https://www.amorina.club/assets/posters/diciembre-2026/rocky-poster.webp"
+  },
+  "when-harry-met-sally": {
+   "titulo": "When Harry Met Sally…",
+   "anio": 1989,
+   "poster": "https://www.amorina.club/assets/posters/diciembre-2026/when-harry-met-sally-poster.webp"
+  },
+  "the-apartment": {
+   "titulo": "The Apartment",
+   "anio": 1960,
+   "poster": "https://www.amorina.club/assets/posters/diciembre-2026/the-apartment-poster.webp"
+  },
+  "cafe-society": {
+   "titulo": "Café Society",
+   "anio": 2016,
+   "poster": "https://www.amorina.club/assets/posters/diciembre-2026/cafe-society-poster.webp"
+  },
   "pena-sin-cadenas-pelicula-sorpresa": {
    "titulo": "Peña sin cadenas: película sorpresa",
    "dir": "Presenta Fernando Martín Peña",
    "dur": 120,
    "genero": "Sorpresa",
    "frase": "Una película en fílmico que nadie sabe cuál es hasta que se apaga la luz."
+  },
+  "la-10-de-c4": {
+   "titulo": "La 10 de C4",
+   "dir": "Hernán Jabes",
+   "pais": "Venezuela",
+   "anio": 2015,
+   "genero": "Documental musical",
+   "poster": "https://serv1.evento-simple.com/imagenes/productores/639/eventos/396/286_xl.jpg",
+   "frase": "C4 Trío celebra diez años de música venezolana. Función solidaria."
   },
   "ciudad-de-maria": {
    "titulo": "Ciudad de María",
@@ -664,14 +694,99 @@
    "frase": "Cien años de una de las películas más hermosas del mundo, restaurada y con música en vivo.",
    "lb": "sunrise-a-song-of-two-humans"
   },
-  "la-10-de-c4": {
-   "titulo": "La 10 de C4",
-   "dir": "Hernán Jabes",
-   "pais": "Venezuela",
-   "anio": 2015,
-   "genero": "Documental musical",
-   "poster": "https://serv1.evento-simple.com/imagenes/productores/639/eventos/396/286_xl.jpg",
-   "frase": "C4 Trío celebra diez años de música venezolana. Función solidaria."
+  "tiempos-de-ilusion": {
+   "titulo": "Tiempos de ilusión",
+   "orig": "Juste une illusion",
+   "dir": "Olivier Nakache y Éric Toledano",
+   "pais": "Francia",
+   "anio": 2026,
+   "dur": 119,
+   "genero": "Comedia",
+   "poster": "posters/tiempos-de-ilusion.jpg",
+   "frase": "Tener trece años en un suburbio de París, en 1985, con toda la música de la época.",
+   "lb": "juste-une-illusion-2026"
+  },
+  "el-gran-arco": {
+   "titulo": "El gran arco",
+   "orig": "L'Inconnu de la Grande Arche",
+   "dir": "Stéphan Demoustier",
+   "pais": "Francia",
+   "anio": 2025,
+   "dur": 107,
+   "genero": "Drama",
+   "poster": "posters/el-gran-arco.jpg",
+   "frase": "Un arquitecto casi desconocido gana el concurso del siglo y tiene que construir el Arco de La Défense.",
+   "lb": "the-great-arch-2025"
+  },
+  "la-pequena-hermana": {
+   "titulo": "La pequeña hermana",
+   "orig": "La Petite Dernière",
+   "dir": "Hafsia Herzi",
+   "pais": "Francia",
+   "anio": 2025,
+   "dur": 108,
+   "genero": "Drama",
+   "poster": "posters/la-pequena-hermana.jpg",
+   "frase": "Fátima entra a la universidad y busca cómo hacer convivir la fe, la familia y el deseo.",
+   "lb": "the-little-sister-2025"
+  },
+  "padre-madre-hermana-hermano": {
+   "titulo": "Padre madre hermana hermano",
+   "orig": "Father Mother Sister Brother",
+   "dir": "Jim Jarmusch",
+   "pais": "Estados Unidos",
+   "anio": 2025,
+   "dur": 110,
+   "genero": "Drama",
+   "poster": "posters/padre-madre-hermana-hermano.jpg",
+   "frase": "Tres reencuentros familiares, en tres países, con todo lo que nadie se anima a decir.",
+   "lb": "father-mother-sister-brother"
+  },
+  "el-heroe-de-berlin": {
+   "titulo": "El héroe de Berlín",
+   "orig": "Der Held vom Bahnhof Friedrichstraße",
+   "dir": "Wolfgang Becker y Achim von Borries",
+   "pais": "Alemania",
+   "anio": 2025,
+   "genero": "Comedia",
+   "poster": "posters/el-heroe-de-berlin.jpg",
+   "frase": "Un dueño de videoclub se vuelve héroe nacional por una hazaña que no fue tan así.",
+   "lb": "der-held-vom-bahnhof-friedrichstrae"
+  },
+  "la-cena": {
+   "titulo": "La cena",
+   "dir": "Manuel Gómez Pereira",
+   "pais": "España",
+   "anio": 2025,
+   "dur": 106,
+   "genero": "Comedia",
+   "poster": "https://cosmos.uba.ar/uploads/36e4939d0c032a1cd7726f88f3f86fc3.jpg",
+   "frase": "Franco quiere festejar en el Palace, y en la cocina los republicanos preparan una fuga.",
+   "lb": "the-dinner-2025"
+  },
+  "cronicas-de-un-affair": {
+   "titulo": "Crónicas de un affair",
+   "orig": "Chronique d'une liaison passagère",
+   "dir": "Emmanuel Mouret",
+   "pais": "Francia",
+   "anio": 2022,
+   "dur": 100,
+   "genero": "Romance",
+   "poster": "posters/cronicas-de-un-affair.jpg",
+   "frase": "Prometieron que era solo una aventura. El problema es lo bien que la pasan.",
+   "lb": "diary-of-a-fleeting-affair"
+  },
+  "los-colores-del-tiempo": {
+   "titulo": "Los colores del tiempo",
+   "orig": "La Venue de l'avenir",
+   "dir": "Cédric Klapisch",
+   "pais": "Francia",
+   "anio": 2025,
+   "dur": 126,
+   "genero": "Comedia",
+   "poster": "posters/los-colores-del-tiempo.jpg",
+   "frase": "Una casa heredada en Normandía abre la puerta al París de los impresionistas.",
+   "lb": "colours-of-time"
   },
   "intriga-internacional": {
    "titulo": "Intriga internacional",
@@ -841,123 +956,14 @@
    "lb": "family-plot",
    "poster": "posters/trama-macabra.jpg"
   },
-  "tiempos-de-ilusion": {
-   "titulo": "Tiempos de ilusión",
-   "orig": "Juste une illusion",
-   "dir": "Olivier Nakache y Éric Toledano",
-   "pais": "Francia",
-   "anio": 2026,
-   "dur": 119,
-   "genero": "Comedia",
-   "poster": "posters/tiempos-de-ilusion.jpg",
-   "frase": "Tener trece años en un suburbio de París, en 1985, con toda la música de la época.",
-   "lb": "juste-une-illusion-2026"
-  },
-  "el-gran-arco": {
-   "titulo": "El gran arco",
-   "orig": "L'Inconnu de la Grande Arche",
-   "dir": "Stéphan Demoustier",
-   "pais": "Francia",
-   "anio": 2025,
-   "dur": 107,
-   "genero": "Drama",
-   "poster": "posters/el-gran-arco.jpg",
-   "frase": "Un arquitecto casi desconocido gana el concurso del siglo y tiene que construir el Arco de La Défense.",
-   "lb": "the-great-arch-2025"
-  },
-  "la-pequena-hermana": {
-   "titulo": "La pequeña hermana",
-   "orig": "La Petite Dernière",
-   "dir": "Hafsia Herzi",
-   "pais": "Francia",
-   "anio": 2025,
-   "dur": 108,
-   "genero": "Drama",
-   "poster": "posters/la-pequena-hermana.jpg",
-   "frase": "Fátima entra a la universidad y busca cómo hacer convivir la fe, la familia y el deseo.",
-   "lb": "the-little-sister-2025"
-  },
-  "padre-madre-hermana-hermano": {
-   "titulo": "Padre madre hermana hermano",
-   "orig": "Father Mother Sister Brother",
-   "dir": "Jim Jarmusch",
-   "pais": "Estados Unidos",
-   "anio": 2025,
-   "dur": 110,
-   "genero": "Drama",
-   "poster": "posters/padre-madre-hermana-hermano.jpg",
-   "frase": "Tres reencuentros familiares, en tres países, con todo lo que nadie se anima a decir.",
-   "lb": "father-mother-sister-brother"
-  },
-  "el-heroe-de-berlin": {
-   "titulo": "El héroe de Berlín",
-   "orig": "Der Held vom Bahnhof Friedrichstraße",
-   "dir": "Wolfgang Becker y Achim von Borries",
-   "pais": "Alemania",
-   "anio": 2025,
-   "genero": "Comedia",
-   "poster": "posters/el-heroe-de-berlin.jpg",
-   "frase": "Un dueño de videoclub se vuelve héroe nacional por una hazaña que no fue tan así.",
-   "lb": "der-held-vom-bahnhof-friedrichstrae"
-  },
-  "la-cena": {
-   "titulo": "La cena",
-   "dir": "Manuel Gómez Pereira",
-   "pais": "España",
-   "anio": 2025,
-   "dur": 106,
-   "genero": "Comedia",
-   "poster": "https://cosmos.uba.ar/uploads/36e4939d0c032a1cd7726f88f3f86fc3.jpg",
-   "frase": "Franco quiere festejar en el Palace, y en la cocina los republicanos preparan una fuga.",
-   "lb": "the-dinner-2025"
-  },
-  "cronicas-de-un-affair": {
-   "titulo": "Crónicas de un affair",
-   "orig": "Chronique d'une liaison passagère",
-   "dir": "Emmanuel Mouret",
-   "pais": "Francia",
-   "anio": 2022,
-   "dur": 100,
-   "genero": "Romance",
-   "poster": "posters/cronicas-de-un-affair.jpg",
-   "frase": "Prometieron que era solo una aventura. El problema es lo bien que la pasan.",
-   "lb": "diary-of-a-fleeting-affair"
-  },
-  "los-colores-del-tiempo": {
-   "titulo": "Los colores del tiempo",
-   "orig": "La Venue de l'avenir",
-   "dir": "Cédric Klapisch",
-   "pais": "Francia",
-   "anio": 2025,
-   "dur": 126,
-   "genero": "Comedia",
-   "poster": "posters/los-colores-del-tiempo.jpg",
-   "frase": "Una casa heredada en Normandía abre la puerta al París de los impresionistas.",
-   "lb": "colours-of-time"
-  },
-  "pinocho-sin-cuerdas": {
-   "titulo": "Pinocho sin cuerdas",
-   "orig": "Pinocchio: Unstrung",
-   "dir": "Rhys Frake-Waterfield",
-   "pais": "Reino Unido",
-   "anio": 2026,
-   "dur": 82,
-   "genero": "Terror",
-   "clasif": "R-17",
-   "poster": "posters/pinocho-sin-cuerdas.jpg",
-   "frase": "El muñeco quiere ser un nene de verdad y va a conseguir las partes que le faltan.",
-   "lb": "pinocchio-unstrung"
-  },
-  "el-ultimo-viaje-a-china": {
-   "titulo": "El último viaje a China",
-   "dir": "Alejandro Maci",
+  "una-cancion-para-mi-tierra": {
+   "titulo": "Una canción para mi tierra",
+   "dir": "Mauricio Albornoz",
    "pais": "Argentina",
-   "anio": 2024,
-   "dur": 81,
+   "dur": 96,
    "genero": "Documental",
    "clasif": "G",
-   "poster": "https://firebasestorage.googleapis.com/v0/b/cinexo-lastipas.appspot.com/o/Peliculas%2F372001%2F5285%2Fprimario.png?alt=media",
-   "frase": "Soledad Silveyra visita a Carlos Perciavalle para recordar juntos a China Zorrilla."
+   "poster": "https://firebasestorage.googleapis.com/v0/b/cinexo-lastipas.appspot.com/o/Peliculas%2F372001%2F5267%2Fprimario.png?alt=media"
   },
   "prince": {
    "titulo": "Prince",
@@ -971,28 +977,6 @@
    "frase": "Un mayordomo hereda la obligación de cuidar al perro, y con él, la casa.",
    "lb": "prince-2026"
   },
-  "la-casa": {
-   "titulo": "La casa",
-   "anio": 2026,
-   "dur": 108,
-   "genero": "Suspenso",
-   "clasif": "R-13",
-   "poster": "https://firebasestorage.googleapis.com/v0/b/cinexo-lastipas.appspot.com/o/Peliculas%2F372001%2F6347%2Fprimario.png?alt=media",
-   "trailer": "https://www.youtube.com/watch?v=20B0K5FX4kE",
-   "frase": "Hugo vende su casa con la condición de vivir ahí hasta morir. Los compradores tienen apuro.",
-   "dir": "Gustavo Triviño",
-   "pais": "Argentina",
-   "lb": "la-casa-2025"
-  },
-  "una-cancion-para-mi-tierra": {
-   "titulo": "Una canción para mi tierra",
-   "dir": "Mauricio Albornoz",
-   "pais": "Argentina",
-   "dur": 96,
-   "genero": "Documental",
-   "clasif": "G",
-   "poster": "https://firebasestorage.googleapis.com/v0/b/cinexo-lastipas.appspot.com/o/Peliculas%2F372001%2F5267%2Fprimario.png?alt=media"
-  },
   "recen-por-mi-la-historia-de-francisco": {
    "titulo": "Recen por mí: la historia de Francisco",
    "dir": "Facundo Bartucci",
@@ -1003,17 +987,6 @@
    "clasif": "G",
    "poster": "https://firebasestorage.googleapis.com/v0/b/cinexo-lastipas.appspot.com/o/Peliculas%2F372001%2F6422%2Fprimario.png?alt=media",
    "frase": "La vida del papa Francisco contada desde su trabajo con los más pobres."
-  },
-  "escritor": {
-   "titulo": "Escritor",
-   "dir": "Paula de Luque",
-   "pais": "Argentina",
-   "anio": 2025,
-   "dur": 94,
-   "genero": "Drama",
-   "clasif": "R-13",
-   "poster": "https://firebasestorage.googleapis.com/v0/b/cinexo-lastipas.appspot.com/o/Peliculas%2F372001%2F6468%2Fprimario.png?alt=media",
-   "frase": "«Hay un fusilado que vive»: Rodolfo Walsh investiga lo que va a ser Operación Masacre."
   },
   "caballo-salvaje-nueve": {
    "titulo": "Caballo salvaje nueve",
@@ -1039,6 +1012,17 @@
    "clasif": "SP",
    "poster": "https://firebasestorage.googleapis.com/v0/b/cinexo-lastipas.appspot.com/o/Peliculas%2F372001%2F6469%2Fprimario.png?alt=media",
    "frase": "Mabel no suelta las cenizas del marido, y la familia decide intervenir en Navidad."
+  },
+  "escritor": {
+   "titulo": "Escritor",
+   "dir": "Paula de Luque",
+   "pais": "Argentina",
+   "anio": 2025,
+   "dur": 94,
+   "genero": "Drama",
+   "clasif": "R-13",
+   "poster": "https://firebasestorage.googleapis.com/v0/b/cinexo-lastipas.appspot.com/o/Peliculas%2F372001%2F6468%2Fprimario.png?alt=media",
+   "frase": "«Hay un fusilado que vive»: Rodolfo Walsh investiga lo que va a ser Operación Masacre."
   },
   "el-ciudadano": {
    "titulo": "El ciudadano",
@@ -1074,6 +1058,19 @@
    "clasif": "G",
    "poster": "https://firebasestorage.googleapis.com/v0/b/cinexo-lastipas.appspot.com/o/Peliculas%2F372001%2F6455%2Fprimario.png?alt=media",
    "frase": "Juana tiene nueve años, es 2001 y está internada en un hospital donde falta todo."
+  },
+  "la-casa": {
+   "titulo": "La casa",
+   "anio": 2026,
+   "dur": 108,
+   "genero": "Suspenso",
+   "clasif": "R-13",
+   "poster": "https://firebasestorage.googleapis.com/v0/b/cinexo-lastipas.appspot.com/o/Peliculas%2F372001%2F6347%2Fprimario.png?alt=media",
+   "trailer": "https://www.youtube.com/watch?v=20B0K5FX4kE",
+   "frase": "Hugo vende su casa con la condición de vivir ahí hasta morir. Los compradores tienen apuro.",
+   "dir": "Gustavo Triviño",
+   "pais": "Argentina",
+   "lb": "la-casa-2025"
   },
   "bichos-del-mar": {
    "titulo": "Bichos del mar",
@@ -1162,6 +1159,17 @@
    "clasif": "R-17",
    "poster": "https://firebasestorage.googleapis.com/v0/b/cinexo-lastipas.appspot.com/o/Peliculas%2F372001%2F6397%2Fprimario.png?alt=media"
   },
+  "el-ultimo-viaje-a-china": {
+   "titulo": "El último viaje a China",
+   "dir": "Alejandro Maci",
+   "pais": "Argentina",
+   "anio": 2024,
+   "dur": 81,
+   "genero": "Documental",
+   "clasif": "G",
+   "poster": "https://firebasestorage.googleapis.com/v0/b/cinexo-lastipas.appspot.com/o/Peliculas%2F372001%2F5285%2Fprimario.png?alt=media",
+   "frase": "Soledad Silveyra visita a Carlos Perciavalle para recordar juntos a China Zorrilla."
+  },
   "la-frecuencia-kirlian": {
    "titulo": "La frecuencia Kirlian",
    "dir": "Cristian Ponce",
@@ -1229,6 +1237,17 @@
    "poster": "https://apiv2.gaf.adro.studio/uploads/86/poster/6b33d5d591c7c5.23911457.webp",
    "frase": "Espías, frío y guerra fría: el corazón de la película más larga del cine argentino.",
    "lb": "la-flor"
+  },
+  "la-flor-parte-3": {
+   "titulo": "La flor, parte 3",
+   "dir": "Mariano Llinás",
+   "pais": "Argentina",
+   "anio": 2018,
+   "dur": 290,
+   "genero": "Aventura",
+   "clasif": "R-13",
+   "poster": "https://apiv2.gaf.adro.studio/uploads/86/poster/6b33d5e8c798f3.89865763.webp",
+   "frase": "El final de la odisea de Llinás."
   },
   "cobarde": {
    "titulo": "Cobarde",
@@ -1341,196 +1360,6 @@
   }
  },
  "funciones": [
-  {
-   "c": "cosmos",
-   "p": "cronicas-de-un-affair",
-   "f": "2026-12-29",
-   "h": "14:50",
-   "info": "https://cosmos.uba.ar/pelicula?idPelicula=458",
-   "precio": "$4.500 general · $2.500 estudiantes, jubilados y comunidad UBA",
-   "src": "cosmos"
-  },
-  {
-   "c": "cosmos",
-   "p": "el-gran-arco",
-   "f": "2026-12-29",
-   "h": "15:00",
-   "info": "https://cosmos.uba.ar/pelicula?idPelicula=467",
-   "precio": "$4.500 general · $2.500 estudiantes, jubilados y comunidad UBA",
-   "src": "cosmos"
-  },
-  {
-   "c": "cacodelphia",
-   "p": "tierra-de-mi-padre",
-   "f": "2026-12-29",
-   "h": "16:40",
-   "formato": "2D",
-   "idioma": "Subtitulada",
-   "compra": "https://cineartecacodelphia.com.ar/pelicula/86/64fa21f92eb1fed46ba09c7e6b260126",
-   "precio": "$8.000 general",
-   "src": "cacodelphia"
-  },
-  {
-   "c": "cosmos",
-   "p": "los-colores-del-tiempo",
-   "f": "2026-12-29",
-   "h": "16:40",
-   "info": "https://cosmos.uba.ar/pelicula?idPelicula=452",
-   "precio": "$4.500 general · $2.500 estudiantes, jubilados y comunidad UBA",
-   "src": "cosmos"
-  },
-  {
-   "c": "cacodelphia",
-   "p": "la-casa",
-   "f": "2026-12-29",
-   "h": "17:00",
-   "formato": "2D",
-   "idioma": "En castellano",
-   "compra": "https://cineartecacodelphia.com.ar/pelicula/86/7be7b0e65822d06fdda9533f438dd2ec",
-   "precio": "$8.000 general",
-   "src": "cacodelphia"
-  },
-  {
-   "c": "cosmos",
-   "p": "el-heroe-de-berlin",
-   "f": "2026-12-29",
-   "h": "17:00",
-   "info": "https://cosmos.uba.ar/pelicula?idPelicula=464",
-   "precio": "$4.500 general · $2.500 estudiantes, jubilados y comunidad UBA",
-   "src": "cosmos"
-  },
-  {
-   "c": "cacodelphia",
-   "p": "puedes-verlo-todo",
-   "f": "2026-12-29",
-   "h": "17:20",
-   "formato": "2D",
-   "idioma": "Subtitulada",
-   "compra": "https://cineartecacodelphia.com.ar/pelicula/86/4515e70843c8a74070e8ec614b16b003",
-   "precio": "$8.000 general",
-   "src": "cacodelphia"
-  },
-  {
-   "c": "cacodelphia",
-   "p": "minotauro",
-   "f": "2026-12-29",
-   "h": "18:20",
-   "formato": "2D",
-   "idioma": "Subtitulada",
-   "compra": "https://cineartecacodelphia.com.ar/pelicula/86/854b74e841215006587e1e6b0784661e",
-   "precio": "$8.000 general",
-   "src": "cacodelphia"
-  },
-  {
-   "c": "cosmos",
-   "p": "la-cena",
-   "f": "2026-12-29",
-   "h": "18:55",
-   "info": "https://cosmos.uba.ar/pelicula?idPelicula=461",
-   "precio": "$4.500 general · $2.500 estudiantes, jubilados y comunidad UBA",
-   "src": "cosmos"
-  },
-  {
-   "c": "cosmos",
-   "p": "la-pequena-hermana",
-   "f": "2026-12-29",
-   "h": "19:00",
-   "info": "https://cosmos.uba.ar/pelicula?idPelicula=466",
-   "precio": "$4.500 general · $2.500 estudiantes, jubilados y comunidad UBA",
-   "src": "cosmos"
-  },
-  {
-   "c": "cacodelphia",
-   "p": "la-odisea",
-   "f": "2026-12-29",
-   "h": "20:00",
-   "formato": "2D",
-   "idioma": "Subtitulada",
-   "compra": "https://cineartecacodelphia.com.ar/pelicula/86/b826247e2e88418d7596d9a960109407",
-   "precio": "$8.000 general",
-   "src": "cacodelphia"
-  },
-  {
-   "c": "gaumont",
-   "p": "el-ultimo-viaje-a-china",
-   "f": "2026-12-29",
-   "h": "20:30",
-   "formato": "2D",
-   "compra": "https://www.cinegaumont.ar/es-AR/programacion/5285",
-   "precio": "$8.600 general",
-   "src": "gaumont"
-  },
-  {
-   "c": "cacodelphia",
-   "p": "duna-parte-tres",
-   "f": "2026-12-29",
-   "h": "20:40",
-   "formato": "2D",
-   "idioma": "Subtitulada",
-   "compra": "https://cineartecacodelphia.com.ar/pelicula/86/73ddb6d63b7648e16fc429d51fe87b83",
-   "precio": "$8.000 general",
-   "src": "cacodelphia"
-  },
-  {
-   "c": "cacodelphia",
-   "p": "caballo-salvaje-nueve",
-   "f": "2026-12-29",
-   "h": "20:50",
-   "formato": "2D",
-   "idioma": "Subtitulada",
-   "compra": "https://cineartecacodelphia.com.ar/pelicula/86/5133b98e60bdec56d1bf6d3d27c36a6c",
-   "precio": "$8.000 general",
-   "src": "cacodelphia"
-  },
-  {
-   "c": "cosmos",
-   "p": "tiempos-de-ilusion",
-   "f": "2026-12-29",
-   "h": "20:50",
-   "info": "https://cosmos.uba.ar/pelicula?idPelicula=468",
-   "precio": "$4.500 general · $2.500 estudiantes, jubilados y comunidad UBA",
-   "src": "cosmos"
-  },
-  {
-   "c": "cosmos",
-   "p": "padre-madre-hermana-hermano",
-   "f": "2026-12-29",
-   "h": "21:00",
-   "info": "https://cosmos.uba.ar/pelicula?idPelicula=465",
-   "precio": "$4.500 general · $2.500 estudiantes, jubilados y comunidad UBA",
-   "src": "cosmos"
-  },
-  {
-   "c": "gaumont",
-   "p": "pinocho-sin-cuerdas",
-   "f": "2026-12-29",
-   "h": "22:00",
-   "formato": "2D",
-   "idioma": "Subtitulada",
-   "compra": "https://www.cinegaumont.ar/es-AR/programacion/6470",
-   "precio": "$8.600 general",
-   "src": "gaumont"
-  },
-  {
-   "c": "gaumont",
-   "p": "la-casa",
-   "f": "2026-12-29",
-   "h": "22:15",
-   "formato": "2D",
-   "compra": "https://www.cinegaumont.ar/es-AR/programacion/6347",
-   "precio": "$8.600 general",
-   "src": "gaumont"
-  },
-  {
-   "c": "gaumont",
-   "p": "prince",
-   "f": "2026-12-29",
-   "h": "22:30",
-   "formato": "2D",
-   "compra": "https://www.cinegaumont.ar/es-AR/programacion/6441",
-   "precio": "$8.600 general",
-   "src": "gaumont"
-  },
   {
    "c": "gaumont",
    "p": "bichos-del-mar",
@@ -1832,11 +1661,51 @@
   },
   {
    "c": "amorina",
+   "p": "when-harry-met-sally",
+   "f": "2026-12-31",
+   "h": "01:00",
+   "compra": "https://www.amorina.club/#cartelera",
+   "precio": "$25.000",
+   "ciclo": "Doble programa",
+   "src": "amorina"
+  },
+  {
+   "c": "amorina",
+   "p": "the-apartment",
+   "f": "2026-12-31",
+   "h": "02:45",
+   "compra": "https://www.amorina.club/#cartelera",
+   "precio": "$25.000",
+   "ciclo": "Doble programa",
+   "src": "amorina"
+  },
+  {
+   "c": "amorina",
+   "p": "cafe-society",
+   "f": "2026-12-31",
+   "h": "05:00",
+   "compra": "https://www.amorina.club/#cartelera",
+   "precio": "$25.000",
+   "ciclo": "Doble programa",
+   "src": "amorina"
+  },
+  {
+   "c": "amorina",
    "p": "el-hilo-fantasma",
    "f": "2026-12-31",
    "h": "19:00",
    "compra": "https://www.amorina.club/#cartelera",
-   "gratis": true,
+   "precio": "$25.000",
+   "ciclo": "Doble programa",
+   "src": "amorina"
+  },
+  {
+   "c": "amorina",
+   "p": "rocky",
+   "f": "2026-12-31",
+   "h": "21:20",
+   "compra": "https://www.amorina.club/#cartelera",
+   "precio": "$25.000",
    "ciclo": "Doble programa",
    "src": "amorina"
   },
@@ -4035,6 +3904,17 @@
    "info": "https://caligari.com.ar/autores/",
    "pronto": true,
    "src": "caligari"
+  },
+  {
+   "c": "cacodelphia",
+   "p": "la-flor-parte-3",
+   "f": "2027-01-30",
+   "h": "11:00",
+   "formato": "2D",
+   "idioma": "En castellano",
+   "compra": "https://cineartecacodelphia.com.ar/pelicula/86/d9f841ffacddb90a9c5c8e70890add41",
+   "precio": "$15.000 general",
+   "src": "cacodelphia"
   },
   {
    "c": "gaumont",
