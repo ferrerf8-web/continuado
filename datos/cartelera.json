@@ -1,28 +1,28 @@
 {
- "generado": "2026-12-31T11:59:18.544Z",
- "desde": "2026-12-31",
- "hasta": "2027-01-31",
+ "generado": "2027-01-01T11:57:52.459Z",
+ "desde": "2027-01-01",
+ "hasta": "2027-02-01",
  "fuentes": {
   "malba": {
    "ok": true,
    "funciones": 4,
    "hasta": "2027-01-30",
    "ultimaPublicada": "2027-03-05",
-   "revisado": "2026-12-31T11:58:33.913Z"
+   "revisado": "2027-01-01T11:57:22.771Z"
   },
   "trilce": {
    "ok": true,
    "funciones": 6,
    "hasta": "2027-01-27",
    "ultimaPublicada": "2027-01-27",
-   "revisado": "2026-12-31T11:58:34.865Z"
+   "revisado": "2027-01-01T11:57:23.940Z"
   },
   "amorina": {
    "ok": true,
-   "funciones": 5,
-   "hasta": "2026-12-31",
+   "funciones": 0,
+   "hasta": null,
    "ultimaPublicada": "2026-12-31",
-   "revisado": "2026-12-31T11:58:34.908Z"
+   "revisado": "2027-01-01T11:57:23.977Z"
   },
   "lugones": {
    "ok": false,
@@ -38,14 +38,14 @@
    "funciones": 61,
    "hasta": "2027-01-24",
    "ultimaPublicada": "2027-01-24",
-   "revisado": "2026-12-31T11:58:35.114Z"
+   "revisado": "2027-01-01T11:57:24.140Z"
   },
   "recoleta": {
    "ok": true,
    "funciones": 0,
    "hasta": null,
    "ultimaPublicada": null,
-   "revisado": "2026-12-31T11:58:35.151Z"
+   "revisado": "2027-01-01T11:57:24.195Z"
   },
   "cc25": {
    "ok": false,
@@ -65,14 +65,21 @@
    "funciones": 26,
    "hasta": "2027-02-03",
    "ultimaPublicada": "2027-02-03",
-   "revisado": "2026-12-31T11:58:35.936Z"
+   "revisado": "2027-01-01T11:57:25.113Z"
+  },
+  "lucida": {
+   "ok": true,
+   "funciones": 6,
+   "hasta": "2027-01-31",
+   "ultimaPublicada": "2027-02-14",
+   "revisado": "2027-01-01T11:57:25.207Z"
   },
   "arthaus": {
    "ok": true,
    "funciones": 0,
    "hasta": null,
    "ultimaPublicada": null,
-   "revisado": "2026-12-31T11:58:36.029Z",
+   "revisado": "2027-01-01T11:57:25.227Z",
    "aviso": "Reabre el 21 de enero"
   },
   "cosmos": {
@@ -88,21 +95,14 @@
    "funciones": 69,
    "hasta": "2027-01-06",
    "ultimaPublicada": "2027-01-06",
-   "revisado": "2026-12-31T11:58:37.015Z"
-  },
-  "lucida": {
-   "ok": true,
-   "funciones": 6,
-   "hasta": "2027-01-31",
-   "ultimaPublicada": "2027-02-14",
-   "revisado": "2026-12-31T11:58:37.798Z"
+   "revisado": "2027-01-01T11:57:26.240Z"
   },
   "cacodelphia": {
    "ok": true,
    "funciones": 56,
    "hasta": "2027-01-30",
    "ultimaPublicada": "2027-01-30",
-   "revisado": "2026-12-31T11:59:18.284Z"
+   "revisado": "2027-01-01T11:57:52.024Z"
   }
  },
  "pelis": {
@@ -128,37 +128,6 @@
    "dur": 120,
    "genero": "Sorpresa",
    "frase": "Una película en fílmico que nadie sabe cuál es hasta que se apaga la luz."
-  },
-  "el-hilo-fantasma": {
-   "titulo": "El hilo fantasma",
-   "orig": "Phantom Thread",
-   "dir": "Paul Thomas Anderson",
-   "pais": "Estados Unidos",
-   "anio": 2017,
-   "genero": "Drama",
-   "poster": "posters/el-hilo-fantasma.jpg",
-   "frase": "Un modisto obsesivo, una musa que no obedece y un amor servido con hongos.",
-   "lb": "phantom-thread"
-  },
-  "rocky": {
-   "titulo": "Rocky",
-   "anio": 1976,
-   "poster": "https://www.amorina.club/assets/posters/diciembre-2026/rocky-poster.webp"
-  },
-  "when-harry-met-sally": {
-   "titulo": "When Harry Met Sally…",
-   "anio": 1989,
-   "poster": "https://www.amorina.club/assets/posters/diciembre-2026/when-harry-met-sally-poster.webp"
-  },
-  "the-apartment": {
-   "titulo": "The Apartment",
-   "anio": 1960,
-   "poster": "https://www.amorina.club/assets/posters/diciembre-2026/the-apartment-poster.webp"
-  },
-  "cafe-society": {
-   "titulo": "Café Society",
-   "anio": 2016,
-   "poster": "https://www.amorina.club/assets/posters/diciembre-2026/cafe-society-poster.webp"
   },
   "ciudad-de-maria": {
    "titulo": "Ciudad de María",
@@ -859,6 +828,38 @@
    "lb": "family-plot",
    "poster": "posters/trama-macabra.jpg"
   },
+  "balane-3": {
+   "titulo": "Balane 3",
+   "dir": "Ico Costa - 98min - 2025",
+   "poster": "https://serv1.evento-simple.com/imagenes/productores/639/eventos/418/301_xl.jpg"
+  },
+  "la-10-de-c4": {
+   "titulo": "La 10 de C4",
+   "dir": "Hernán Jabes",
+   "pais": "Venezuela",
+   "anio": 2015,
+   "genero": "Documental musical",
+   "poster": "https://serv1.evento-simple.com/imagenes/productores/639/eventos/396/286_xl.jpg",
+   "frase": "C4 Trío celebra diez años de música venezolana. Función solidaria."
+  },
+  "o-palacio-dos-cidadaos": {
+   "titulo": "O palácio dos cidadãos",
+   "poster": "https://serv1.evento-simple.com/imagenes/productores/639/eventos/419/302_xl.jpg"
+  },
+  "sombras": {
+   "titulo": "Sombras",
+   "poster": "https://serv1.evento-simple.com/imagenes/productores/639/eventos/420/306_xl.jpg"
+  },
+  "holofiction": {
+   "titulo": "Holofiction",
+   "dir": "Michal Kosakowski - 98min - 2025",
+   "poster": "https://serv1.evento-simple.com/imagenes/productores/639/eventos/424/HOLOFICTION_307_xl.jpg"
+  },
+  "meninas-exemplares": {
+   "titulo": "Meninas exemplares",
+   "dir": "João Botelho - 87 min - 2025",
+   "poster": "https://serv1.evento-simple.com/imagenes/productores/639/eventos/421/304_xl.jpg"
+  },
   "el-partido": {
    "titulo": "El partido",
    "dir": "Juan Cabral y Santiago Franco",
@@ -894,6 +895,17 @@
    "poster": "https://firebasestorage.googleapis.com/v0/b/cinexo-lastipas.appspot.com/o/Peliculas%2F372001%2F6422%2Fprimario.png?alt=media",
    "frase": "La vida del papa Francisco contada desde su trabajo con los más pobres."
   },
+  "escritor": {
+   "titulo": "Escritor",
+   "dir": "Paula de Luque",
+   "pais": "Argentina",
+   "anio": 2025,
+   "dur": 94,
+   "genero": "Drama",
+   "clasif": "R-13",
+   "poster": "https://firebasestorage.googleapis.com/v0/b/cinexo-lastipas.appspot.com/o/Peliculas%2F372001%2F6468%2Fprimario.png?alt=media",
+   "frase": "«Hay un fusilado que vive»: Rodolfo Walsh investiga lo que va a ser Operación Masacre."
+  },
   "caballo-salvaje-nueve": {
    "titulo": "Caballo salvaje nueve",
    "orig": "Wild Horse Nine",
@@ -918,17 +930,6 @@
    "clasif": "SP",
    "poster": "https://firebasestorage.googleapis.com/v0/b/cinexo-lastipas.appspot.com/o/Peliculas%2F372001%2F6469%2Fprimario.png?alt=media",
    "frase": "Mabel no suelta las cenizas del marido, y la familia decide intervenir en Navidad."
-  },
-  "escritor": {
-   "titulo": "Escritor",
-   "dir": "Paula de Luque",
-   "pais": "Argentina",
-   "anio": 2025,
-   "dur": 94,
-   "genero": "Drama",
-   "clasif": "R-13",
-   "poster": "https://firebasestorage.googleapis.com/v0/b/cinexo-lastipas.appspot.com/o/Peliculas%2F372001%2F6468%2Fprimario.png?alt=media",
-   "frase": "«Hay un fusilado que vive»: Rodolfo Walsh investiga lo que va a ser Operación Masacre."
   },
   "yendo": {
    "titulo": "Yendo",
@@ -1057,38 +1058,6 @@
    "poster": "https://firebasestorage.googleapis.com/v0/b/cinexo-lastipas.appspot.com/o/Peliculas%2F372001%2F5272%2Fprimario.png?alt=media",
    "frase": "Una radio de madrugada transmite desde un pueblo donde pasan cosas raras.",
    "lb": "the-kirlian-frequency"
-  },
-  "balane-3": {
-   "titulo": "Balane 3",
-   "dir": "Ico Costa - 98min - 2025",
-   "poster": "https://serv1.evento-simple.com/imagenes/productores/639/eventos/418/301_xl.jpg"
-  },
-  "la-10-de-c4": {
-   "titulo": "La 10 de C4",
-   "dir": "Hernán Jabes",
-   "pais": "Venezuela",
-   "anio": 2015,
-   "genero": "Documental musical",
-   "poster": "https://serv1.evento-simple.com/imagenes/productores/639/eventos/396/286_xl.jpg",
-   "frase": "C4 Trío celebra diez años de música venezolana. Función solidaria."
-  },
-  "o-palacio-dos-cidadaos": {
-   "titulo": "O palácio dos cidadãos",
-   "poster": "https://serv1.evento-simple.com/imagenes/productores/639/eventos/419/302_xl.jpg"
-  },
-  "sombras": {
-   "titulo": "Sombras",
-   "poster": "https://serv1.evento-simple.com/imagenes/productores/639/eventos/420/306_xl.jpg"
-  },
-  "holofiction": {
-   "titulo": "Holofiction",
-   "dir": "Michal Kosakowski - 98min - 2025",
-   "poster": "https://serv1.evento-simple.com/imagenes/productores/639/eventos/424/HOLOFICTION_307_xl.jpg"
-  },
-  "meninas-exemplares": {
-   "titulo": "Meninas exemplares",
-   "dir": "João Botelho - 87 min - 2025",
-   "poster": "https://serv1.evento-simple.com/imagenes/productores/639/eventos/421/304_xl.jpg"
   },
   "la-flor-parte-3": {
    "titulo": "La flor, parte 3",
@@ -1241,56 +1210,6 @@
   }
  },
  "funciones": [
-  {
-   "c": "amorina",
-   "p": "when-harry-met-sally",
-   "f": "2026-12-31",
-   "h": "01:00",
-   "compra": "https://www.amorina.club/#cartelera",
-   "precio": "$25.000",
-   "ciclo": "Doble programa",
-   "src": "amorina"
-  },
-  {
-   "c": "amorina",
-   "p": "the-apartment",
-   "f": "2026-12-31",
-   "h": "02:45",
-   "compra": "https://www.amorina.club/#cartelera",
-   "precio": "$25.000",
-   "ciclo": "Doble programa",
-   "src": "amorina"
-  },
-  {
-   "c": "amorina",
-   "p": "cafe-society",
-   "f": "2026-12-31",
-   "h": "05:00",
-   "compra": "https://www.amorina.club/#cartelera",
-   "precio": "$25.000",
-   "ciclo": "Doble programa",
-   "src": "amorina"
-  },
-  {
-   "c": "amorina",
-   "p": "el-hilo-fantasma",
-   "f": "2026-12-31",
-   "h": "19:00",
-   "compra": "https://www.amorina.club/#cartelera",
-   "precio": "$25.000",
-   "ciclo": "Doble programa",
-   "src": "amorina"
-  },
-  {
-   "c": "amorina",
-   "p": "rocky",
-   "f": "2026-12-31",
-   "h": "21:20",
-   "compra": "https://www.amorina.club/#cartelera",
-   "precio": "$25.000",
-   "ciclo": "Doble programa",
-   "src": "amorina"
-  },
   {
    "c": "gaumont",
    "p": "bichos-del-mar",
@@ -2741,7 +2660,7 @@
    "formato": "2D",
    "idioma": "En castellano",
    "compra": "https://cineartecacodelphia.com.ar/pelicula/86/00d54d0e3a86e81c0001b26933fde73a",
-   "quedan": 9,
+   "quedan": 8,
    "precio": "$15.000 general",
    "src": "cacodelphia"
   },
