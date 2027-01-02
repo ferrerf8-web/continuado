@@ -1,28 +1,35 @@
 {
- "generado": "2027-01-01T11:57:52.459Z",
- "desde": "2027-01-01",
- "hasta": "2027-02-01",
+ "generado": "2027-01-02T11:51:21.113Z",
+ "desde": "2027-01-02",
+ "hasta": "2027-02-02",
  "fuentes": {
   "malba": {
    "ok": true,
    "funciones": 4,
    "hasta": "2027-01-30",
    "ultimaPublicada": "2027-03-05",
-   "revisado": "2027-01-01T11:57:22.771Z"
+   "revisado": "2027-01-02T11:50:41.503Z"
   },
   "trilce": {
    "ok": true,
    "funciones": 6,
    "hasta": "2027-01-27",
    "ultimaPublicada": "2027-01-27",
-   "revisado": "2027-01-01T11:57:23.940Z"
+   "revisado": "2027-01-02T11:50:42.369Z"
   },
   "amorina": {
    "ok": true,
    "funciones": 0,
    "hasta": null,
    "ultimaPublicada": "2026-12-31",
-   "revisado": "2027-01-01T11:57:23.977Z"
+   "revisado": "2027-01-02T11:50:42.450Z"
+  },
+  "recoleta": {
+   "ok": true,
+   "funciones": 0,
+   "hasta": null,
+   "ultimaPublicada": null,
+   "revisado": "2027-01-02T11:50:42.599Z"
   },
   "lugones": {
    "ok": false,
@@ -38,14 +45,7 @@
    "funciones": 61,
    "hasta": "2027-01-24",
    "ultimaPublicada": "2027-01-24",
-   "revisado": "2027-01-01T11:57:24.140Z"
-  },
-  "recoleta": {
-   "ok": true,
-   "funciones": 0,
-   "hasta": null,
-   "ultimaPublicada": null,
-   "revisado": "2027-01-01T11:57:24.195Z"
+   "revisado": "2027-01-02T11:50:42.682Z"
   },
   "cc25": {
    "ok": false,
@@ -65,22 +65,7 @@
    "funciones": 26,
    "hasta": "2027-02-03",
    "ultimaPublicada": "2027-02-03",
-   "revisado": "2027-01-01T11:57:25.113Z"
-  },
-  "lucida": {
-   "ok": true,
-   "funciones": 6,
-   "hasta": "2027-01-31",
-   "ultimaPublicada": "2027-02-14",
-   "revisado": "2027-01-01T11:57:25.207Z"
-  },
-  "arthaus": {
-   "ok": true,
-   "funciones": 0,
-   "hasta": null,
-   "ultimaPublicada": null,
-   "revisado": "2027-01-01T11:57:25.227Z",
-   "aviso": "Reabre el 21 de enero"
+   "revisado": "2027-01-02T11:50:43.446Z"
   },
   "cosmos": {
    "ok": false,
@@ -90,19 +75,34 @@
    "revisado": "2026-12-30T11:58:15.394Z",
    "error": "Cannot read properties of undefined (reading 'normalize')"
   },
+  "arthaus": {
+   "ok": true,
+   "funciones": 0,
+   "hasta": null,
+   "ultimaPublicada": null,
+   "revisado": "2027-01-02T11:50:43.668Z",
+   "aviso": "Reabre el 21 de enero"
+  },
+  "lucida": {
+   "ok": true,
+   "funciones": 6,
+   "hasta": "2027-01-31",
+   "ultimaPublicada": "2027-02-14",
+   "revisado": "2027-01-02T11:50:43.685Z"
+  },
   "gaumont": {
    "ok": true,
    "funciones": 69,
    "hasta": "2027-01-06",
    "ultimaPublicada": "2027-01-06",
-   "revisado": "2027-01-01T11:57:26.240Z"
+   "revisado": "2027-01-02T11:50:47.562Z"
   },
   "cacodelphia": {
    "ok": true,
    "funciones": 56,
    "hasta": "2027-01-30",
    "ultimaPublicada": "2027-01-30",
-   "revisado": "2027-01-01T11:57:52.024Z"
+   "revisado": "2027-01-02T11:51:20.340Z"
   }
  },
  "pelis": {
